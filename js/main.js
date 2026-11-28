@@ -1114,7 +1114,14 @@
     const now = new Date();
     const day = now.getDay();
     const hour = now.getHours() + now.getMinutes() / 60;
-    const fmt = (h) => { const hh = Math.floor(h); const suffix = hh >= 12 ? 'pm' : 'am'; return `${((hh + 11) % 12) + 1}${suffix}`; };
+    const fmt = (h) => {
+    const hh = Math.floor(h);
+    const mm = Math.round((h % 1) * 60);
+    const period = hh >= 12 ? 'chiều' : 'sáng';
+    const hour12 = ((hh + 11) % 12) + 1;
+
+    return `${hour12}:${String(mm).padStart(2, '0')} ${period}`;
+};
     const rows = $$('tr[data-day]', table);
     const rowFor = (d) => rows.find((r) => r.dataset.day.split(',').includes(String(d)));
     const today = rowFor(day);
@@ -1128,9 +1135,9 @@
     const close = Number(today.dataset.close);
     let text;
     let isOpen = false;
-    if (hour >= open && hour < close) { isOpen = true; text = `Open now, until ${fmt(close)}`; }
-    else if (hour < open) text = `Closed now, opens at ${fmt(open)} today`;
-    else { const tmr = rowFor((day + 1) % 7); text = `Closed now, opens at ${fmt(Number(tmr.dataset.open))} tomorrow`; }
+    if (hour >= open && hour < close) { isOpen = true; text = `Đang mở cửa, sẽ đóng cửa vào ${fmt(close)}`; }
+    else if (hour < open) text = `Đã đóng cửa, mở cửa vào${fmt(open)} hôm nay`;
+    else { const tmr = rowFor((day + 1) % 7); text = `Đã đóng cửa, mở cửa vào ${fmt(Number(tmr.dataset.open))} ngày mai`; }
     $$('[data-open-status]').forEach((el) => {
       el.textContent = text;
       el.classList.toggle('is-open', isOpen);
