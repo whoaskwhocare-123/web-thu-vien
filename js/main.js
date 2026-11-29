@@ -548,7 +548,7 @@
       const height = 72 + (h % 22);
       const lean = i % 17 === 11 ? ' is-leaning' : '';
       const { cloth, ink } = spineColours(b.cover.bg);
-      return `<span class="spine${lean}" style="--bg:${cloth};--fg:${ink};--ac:${b.cover.ac};--w:${width}px;--h:${height}%"><span>${esc(b.title)}</span></span>`;
+      return `<span class="spine${lean}" style="--bg:${cloth};--fg:${ink};--ac:${b.cover.ac};--w:${width}px;--h:${height}%"></span>`;
     }).join('');
   }
 
