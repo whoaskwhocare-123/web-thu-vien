@@ -533,16 +533,23 @@ section[tabindex="-1"]:focus { outline: none; }
 /* ==========================================================================
    6. HERO
    ========================================================================== */
-.hero { padding: 3.5rem 0 5rem; overflow: hidden; }
+.hero {
+  padding: 3.5rem 0 5rem;
+  overflow: hidden;
+  background-color: var(--primary);
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .08) 0 1px, transparent 1px 14px);
+  color: #f1dfd8;
+}
+.hero .eyebrow { color: #f3d98b; }
 .hero-title {
   font-size: clamp(2.2rem, 4.2vw, 4.5rem);
-  line-height: 1.02;
+  line-height: 1.12;
   letter-spacing: -.025em;
   margin-bottom: 1.4rem;
-  color: var(--ink);
+  color: #fff;
 }
-.hero-title em { font-weight: 400; color: var(--primary); }
-.hero-lead { font-size: 1.14rem; max-width: 34rem; color: var(--ink-2); margin-bottom: 2rem; }
+.hero-title em { font-weight: 400; color: #f3d98b; }
+.hero-lead { font-size: 1.14rem; max-width: 34rem; color: #f1dfd8; margin-bottom: 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2.5rem; }
 
 .hero-facts {

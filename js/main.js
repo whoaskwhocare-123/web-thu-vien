@@ -1118,9 +1118,8 @@
     const hh = Math.floor(h);
     const mm = Math.round((h % 1) * 60);
     const period = hh >= 12 ? 'chiều' : 'sáng';
-    const hour12 = ((hh + 11) % 12) + 1;
 
-    return `${hour12}:${String(mm).padStart(2, '0')} ${period}`;
+    return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${period}`;
 };
     const rows = $$('tr[data-day]', table);
     const rowFor = (d) => rows.find((r) => r.dataset.day.split(',').includes(String(d)));
