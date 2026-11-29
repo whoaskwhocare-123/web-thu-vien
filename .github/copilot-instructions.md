@@ -1,7 +1,7 @@
 # Hướng dẫn cho AI – Website quản lý thư viện (bản mẫu)
 
 ## Dự án
-Website quản lý thư viện trường học: tra cứu, mượn, trả, gia hạn sách, thẻ thư viện, khoản phạt. Có 3 vai trò: bạn đọc (`bandoc`), thủ thư (`thuthu`), quản trị viên (`admin`).
+Website quản lý Thư viện số: tra cứu, mượn, trả, gia hạn sách, thẻ thư viện, khoản phạt. Có 3 vai trò: bạn đọc (`bandoc`), thủ thư (`thuthu`), quản trị viên (`admin`).
 Đây là **bản mẫu chạy trên trình duyệt**: dữ liệu giả, lưu bằng `localStorage`, chưa có backend.
 
 ## Công nghệ và giới hạn

@@ -3,7 +3,7 @@
 Tài liệu tổng hợp quy tắc bảo vệ code/giao diện, prompt nền AI và yêu cầu nghiệp vụ cốt lõi theo báo cáo đồ án Website Quản lý Thư viện. Mọi thành viên và AI cần đọc trước khi làm nhiệm vụ.
 
 ## 1. Mục tiêu và phạm vi
-Website thư viện trường học hỗ trợ tra cứu tài nguyên, tài khoản bạn đọc, mượn-trả-gia hạn-đặt trước sách, quản lý kho, thông báo, vi phạm, báo cáo và quản trị.
+Website Thư viện số hỗ trợ tra cứu tài nguyên, tài khoản bạn đọc, mượn-trả-gia hạn-đặt trước sách, quản lý kho, thông báo, vi phạm, báo cáo và quản trị.
 
 Ba vai trò:
 - **Bạn đọc:** tra cứu/xem sách, quản lý tài khoản và thẻ, yêu cầu mượn, theo dõi mượn, gia hạn, đặt trước, xem thông báo và vi phạm.
@@ -120,7 +120,7 @@ Sau khi code:
 
 ## 7. Prompt nền AI — copy dùng trước khi giao nhiệm vụ
 
-Bạn là AI hỗ trợ phát triển dự án Website Quản lý Thư viện trường học.
+Bạn là AI hỗ trợ phát triển dự án Website Quản lý Thư viện số.
 
 Trước tiên hãy đọc docs/quy-tac-ai.md, README, tài liệu nghiệp vụ và code hiện tại có liên quan. Tuân thủ yêu cầu báo cáo, công nghệ, cấu trúc repository và quy tắc nhóm.
 

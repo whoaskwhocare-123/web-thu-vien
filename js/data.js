@@ -51,17 +51,32 @@
       { id: "TH0004", userId: "DG00105", status: "Chờ duyệt", requestedAt: d(-2), issuedAt: null, expiresAt: null, fee: 20000 }
     ],
 
-    categories: ["Công nghệ thông tin", "Toán – Lý", "Kinh tế", "Ngoại ngữ", "Tài liệu số"],
+    categories: [
+      "Văn học",
+      "Giáo trình – Tài liệu học tập",
+      "Công nghệ – Tin học",
+      "Khoa học tự nhiên",
+      "Khoa học xã hội",
+      "Lịch sử",
+      "Tâm lý – Kỹ năng sống",
+      "Kinh tế – Quản trị",
+      "Ngoại ngữ",
+      "Trinh thám",
+      "Khoa học viễn tưởng",
+      "Thơ",
+      "Ẩm thực",
+      "Khác"
+    ],
 
     titles: [
-      { id: "T001", title: "Nhập môn Công nghệ phần mềm", authors: ["Nguyễn Văn An"], publisher: "NXB Giáo dục", year: 2022, isbn: "9780000000011", category: "Công nghệ thông tin", price: 85000, summary: "Giáo trình nhập môn về quy trình và phân tích thiết kế phần mềm.", cover: null, digitalUrl: null },
-      { id: "T002", title: "Cơ sở dữ liệu", authors: ["Trần Thị Bình"], publisher: "NXB Đại học Quốc gia", year: 2021, isbn: "9780000000028", category: "Công nghệ thông tin", price: 95000, summary: "Mô hình quan hệ, SQL và thiết kế cơ sở dữ liệu.", cover: null, digitalUrl: null },
-      { id: "T003", title: "Lập trình Web", authors: ["Lê Minh Cường"], publisher: "NXB Thông tin và Truyền thông", year: 2023, isbn: "9780000000035", category: "Công nghệ thông tin", price: 120000, summary: "HTML, CSS, JavaScript và xây dựng website.", cover: null, digitalUrl: null },
-      { id: "T004", title: "Cấu trúc dữ liệu và giải thuật", authors: ["Phạm Quốc Dũng"], publisher: "NXB Giáo dục", year: 2020, isbn: "9780000000042", category: "Công nghệ thông tin", price: 110000, summary: "Các cấu trúc dữ liệu cơ bản và phân tích độ phức tạp.", cover: null, digitalUrl: null },
-      { id: "T005", title: "Giải tích 1", authors: ["Hoàng Thị Em"], publisher: "NXB Đại học Quốc gia", year: 2019, isbn: "9780000000059", category: "Toán – Lý", price: 70000, summary: "Giới hạn, đạo hàm, tích phân hàm một biến.", cover: null, digitalUrl: null },
-      { id: "T006", title: "Kinh tế vi mô", authors: ["Vũ Văn Giang"], publisher: "NXB Kinh tế", year: 2021, isbn: "9780000000066", category: "Kinh tế", price: 90000, summary: "Cung cầu, hành vi người tiêu dùng và doanh nghiệp.", cover: null, digitalUrl: null },
+      { id: "T001", title: "Nhập môn Công nghệ phần mềm", authors: ["Nguyễn Văn An"], publisher: "NXB Giáo dục", year: 2022, isbn: "9780000000011", category: "Công nghệ – Tin học", price: 85000, summary: "Giáo trình nhập môn về quy trình và phân tích thiết kế phần mềm.", cover: null, digitalUrl: null },
+      { id: "T002", title: "Cơ sở dữ liệu", authors: ["Trần Thị Bình"], publisher: "NXB Đại học Quốc gia", year: 2021, isbn: "9780000000028", category: "Công nghệ – Tin học", price: 95000, summary: "Mô hình quan hệ, SQL và thiết kế cơ sở dữ liệu.", cover: null, digitalUrl: null },
+      { id: "T003", title: "Lập trình Web", authors: ["Lê Minh Cường"], publisher: "NXB Thông tin và Truyền thông", year: 2023, isbn: "9780000000035", category: "Công nghệ – Tin học", price: 120000, summary: "HTML, CSS, JavaScript và xây dựng website.", cover: null, digitalUrl: null },
+      { id: "T004", title: "Cấu trúc dữ liệu và giải thuật", authors: ["Phạm Quốc Dũng"], publisher: "NXB Giáo dục", year: 2020, isbn: "9780000000042", category: "Công nghệ – Tin học", price: 110000, summary: "Các cấu trúc dữ liệu cơ bản và phân tích độ phức tạp.", cover: null, digitalUrl: null },
+      { id: "T005", title: "Giải tích 1", authors: ["Hoàng Thị Em"], publisher: "NXB Đại học Quốc gia", year: 2019, isbn: "9780000000059", category: "Khoa học tự nhiên", price: 70000, summary: "Giới hạn, đạo hàm, tích phân hàm một biến.", cover: null, digitalUrl: null },
+      { id: "T006", title: "Kinh tế vi mô", authors: ["Vũ Văn Giang"], publisher: "NXB Kinh tế", year: 2021, isbn: "9780000000066", category: "Kinh tế – Quản trị", price: 90000, summary: "Cung cầu, hành vi người tiêu dùng và doanh nghiệp.", cover: null, digitalUrl: null },
       { id: "T007", title: "Tiếng Anh chuyên ngành CNTT", authors: ["Đỗ Thị Hạnh"], publisher: "NXB Giáo dục", year: 2022, isbn: "9780000000073", category: "Ngoại ngữ", price: 65000, summary: "Từ vựng và đọc hiểu tiếng Anh chuyên ngành.", cover: null, digitalUrl: null },
-      { id: "T008", title: "Hướng dẫn nghiên cứu khoa học (bản số)", authors: ["Bộ môn Phương pháp"], publisher: "Thư viện trường", year: 2024, isbn: "", category: "Tài liệu số", price: 0, summary: "Tài liệu số xem trực tuyến, không cần mượn.", cover: null, digitalUrl: "tai-lieu/nghien-cuu-khoa-hoc.pdf" }
+      { id: "T008", title: "Hướng dẫn nghiên cứu khoa học (bản số)", authors: ["Bộ môn Phương pháp"], publisher: "Thư viện số", year: 2024, isbn: "", category: "Khoa học xã hội", price: 0, summary: "Tài liệu số xem trực tuyến, không cần mượn.", cover: null, digitalUrl: "tai-lieu/nghien-cuu-khoa-hoc.pdf" }
     ],
 
     copies: [
@@ -105,7 +120,7 @@
 
     announcements: [
       { id: "N001", title: "Thư viện mở cửa trở lại sau kỳ nghỉ", category: "Thông báo", content: "Thư viện phục vụ bình thường từ thứ Hai.", createdAt: d(-5), author: "TT001" },
-      { id: "N002", title: "Sách mới học kỳ này", category: "Sách mới", content: "Thư viện vừa nhập thêm giáo trình Công nghệ thông tin.", createdAt: d(-3), author: "TT001" },
+      { id: "N002", title: "Sách mới học kỳ này", category: "Sách mới", content: "Thư viện vừa nhập thêm giáo trình Công nghệ – Tin học.", createdAt: d(-3), author: "TT001" },
       { id: "N003", title: "Bảo trì hệ thống cuối tuần", category: "Bảo trì", content: "Website tạm ngừng từ 22:00 thứ Bảy đến 06:00 Chủ nhật.", createdAt: d(-1), author: "AD001" }
     ],
 

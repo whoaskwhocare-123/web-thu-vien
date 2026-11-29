@@ -534,6 +534,10 @@ section[tabindex="-1"]:focus { outline: none; }
    6. HERO
    ========================================================================== */
 .hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
   padding: 3.5rem 0 5rem;
   overflow: hidden;
   background-color: var(--primary);
@@ -1185,8 +1189,8 @@ section[tabindex="-1"]:focus { outline: none; }
   background: radial-gradient(circle at 100% 100%, rgba(255, 255, 255, .14), transparent 55%);
 }
 .genre-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); color: var(--tile-fg); }
-.genre-name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.15; max-width: 70%; }
-.genre-desc { margin-top: .4rem; font-size: .86rem; opacity: .85; max-width: 72%; line-height: 1.4; }
+.genre-name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.15; max-width: 82%; }
+.genre-desc { margin-top: .4rem; font-size: .86rem; opacity: .85; max-width: 82%; line-height: 1.4; }
 .genre-go { margin-top: auto; padding-top: 1rem; font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: .35rem; }
 .genre-go svg { width: 16px; height: 16px; transition: transform .2s ease; }
 .genre-tile:hover .genre-go svg { transform: translateX(4px); }
@@ -1875,6 +1879,10 @@ form.is-sent .form-fields { display: none; }
 .filter-group legend,
 .filter-title { float: left; width: 100%; margin-bottom: .75rem; font-family: var(--font-body); font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
 .filter-option { display: flex; align-items: center; gap: .6rem; padding: .28rem 0; font-size: .95rem; cursor: pointer; }
+.filter-group--genres .filter-option { align-items: flex-start; }
+.filter-group--genres .filter-option .form-check-input { margin-top: .18rem; }
+.filter-group--genres .filter-name { flex: 1; min-width: 0; line-height: 1.35; }
+.filter-group--genres .count { flex: none; align-self: center; }
 .filter-option .form-check-input { margin: 0; flex: none; width: 1.1em; height: 1.1em; }
 .filter-option .count { margin-left: auto; font-size: .78rem; color: var(--ink-3); background: var(--paper-2); border-radius: 999px; padding: .05rem .5rem; }
 .filter-switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .35rem 0; font-size: .95rem; }

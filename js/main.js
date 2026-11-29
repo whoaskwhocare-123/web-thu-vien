@@ -27,14 +27,20 @@
   const FORMATS = { hb: 'Hardback', pb: 'Paperback', eb: 'Ebook' };
 
   const GENRES = [
-    { id: 'fiction', name: 'Literary Fiction', kicker: 'A Novel' },
-    { id: 'crime', name: 'Crime & Mystery', kicker: 'A Mystery' },
-    { id: 'sff', name: 'Sci-Fi & Fantasy', kicker: 'A Novel' },
-    { id: 'history', name: 'History & Biography', kicker: '' },
-    { id: 'poetry', name: 'Poetry', kicker: 'Poems' },
-    { id: 'nature', name: 'Nature & Travel', kicker: '' },
-    { id: 'food', name: 'Food & Drink', kicker: 'Recipes' },
-    { id: 'kids', name: 'Children’s', kicker: '' }
+    { id: 'fiction', name: 'Văn học', kicker: 'Văn học' },
+    { id: 'textbooks', name: 'Giáo trình – Tài liệu học tập', kicker: 'Giáo trình' },
+    { id: 'technology', name: 'Công nghệ – Tin học', kicker: 'Tin học' },
+    { id: 'nature', name: 'Khoa học tự nhiên', kicker: 'Khoa học' },
+    { id: 'social-sciences', name: 'Khoa học xã hội', kicker: 'Xã hội' },
+    { id: 'history', name: 'Lịch sử', kicker: 'Lịch sử' },
+    { id: 'life-skills', name: 'Tâm lý – Kỹ năng sống', kicker: 'Kỹ năng sống' },
+    { id: 'economics', name: 'Kinh tế – Quản trị', kicker: 'Kinh tế' },
+    { id: 'languages', name: 'Ngoại ngữ', kicker: 'Ngoại ngữ' },
+    { id: 'crime', name: 'Trinh thám', kicker: 'Trinh thám' },
+    { id: 'sff', name: 'Khoa học viễn tưởng', kicker: 'Viễn tưởng' },
+    { id: 'poetry', name: 'Thơ', kicker: 'Thơ' },
+    { id: 'food', name: 'Ẩm thực', kicker: 'Ẩm thực' },
+    { id: 'other', name: 'Khác', kicker: 'Khác' }
   ];
 
   const STAFF = {
@@ -82,7 +88,7 @@
       cover: { l: 'sun', bg: '#eadcc2', fg: '#2a211c', ac: '#c4553a', f: 'italic' }
     },
     {
-      id: 'pip-and-the-paper-moon', title: 'Pip and the Paper Moon', author: 'Hazel Ottaway', genre: 'kids',
+      id: 'pip-and-the-paper-moon', title: 'Pip and the Paper Moon', author: 'Hazel Ottaway', genre: 'fiction',
       price: { hb: 14.99, pb: 7.99 }, stock: true, isNew: true, signed: true,
       rating: 4.9, reviews: 37, pages: 32, publisher: 'Bramble Books', published: '2026-09-18', isbn: '978-1-555-16914-5',
       blurb: 'Pip folds a moon out of paper to light the way home for a lost little owl.',
@@ -148,7 +154,7 @@
       cover: { l: 'tile', bg: '#b8741a', fg: '#2a1d14', ac: '#8f5512', a2: '#f4ead5', f: 'serif' }
     },
     {
-      id: 'the-badger-who-borrowed-books', title: 'The Badger Who Borrowed Books', author: 'Milo Pennington', genre: 'kids',
+      id: 'the-badger-who-borrowed-books', title: 'The Badger Who Borrowed Books', author: 'Milo Pennington', genre: 'fiction',
       price: { hb: 13.99, pb: 7.99 }, stock: true,
       rating: 4.9, reviews: 44, pages: 32, publisher: 'Bramble Books', published: '2026-05-07', isbn: '978-1-555-17160-5',
       pick: { by: 'Mags', note: 'Read it at Saturday storytime and forty small people went completely silent. An instant bedtime classic.' },
@@ -221,7 +227,7 @@
       cover: { l: 'frame', bg: '#5a2e4a', fg: '#f4ead5', ac: '#d9a441', f: 'italic' }
     },
     {
-      id: 'the-owl-who-ran-a-bookshop', title: 'The Owl Who Ran a Bookshop', author: 'Poppy Linwood', genre: 'kids',
+      id: 'the-owl-who-ran-a-bookshop', title: 'The Owl Who Ran a Bookshop', author: 'Poppy Linwood', genre: 'fiction',
       price: { hb: 12.99, pb: 6.99 }, stock: true,
       rating: 4.8, reviews: 35, pages: 32, publisher: 'Bramble Books', published: '2026-02-26', isbn: '978-1-555-17694-5',
       blurb: 'Every night after closing, the owl opens the shop for creatures who read by moonlight.',
@@ -229,7 +235,7 @@
       cover: { l: 'sun', bg: '#243b6b', fg: '#f6efe1', ac: '#f3d98b', f: 'italic' }
     },
     {
-      id: 'walking-the-salt-road', title: 'Walking the Salt Road', author: 'Imogen Farrah', genre: 'nature',
+      id: 'walking-the-salt-road', title: 'Walking the Salt Road', author: 'Imogen Farrah', genre: 'other',
       price: { hb: 25, pb: 16.99, eb: 10.99 }, stock: true,
       rating: 4.5, reviews: 24, pages: 320, publisher: 'Northgate Books', published: '2026-03-26', isbn: '978-1-555-15603-9',
       blurb: 'Four hundred miles on foot along an old trade path, from the salt pans to the mountains.',
@@ -285,7 +291,7 @@
       cover: { l: 'split', bg: '#0f3b36', fg: '#f4ead5', ac: '#e2725b', f: 'serif' }
     },
     {
-      id: 'captain-sprockets-cloud-machine', title: 'Captain Sprocket’s Cloud Machine', author: 'Fatima Yusuf', genre: 'kids',
+      id: 'captain-sprockets-cloud-machine', title: 'Captain Sprocket’s Cloud Machine', author: 'Fatima Yusuf', genre: 'fiction',
       price: { hb: 15.99, pb: 8.99, eb: 5.99 }, stock: true,
       rating: 4.7, reviews: 28, pages: 176, publisher: 'Bramble Books', published: '2026-03-05', isbn: '978-1-555-17420-0',
       blurb: 'An inventor, a very stubborn goat and a machine that makes rain on demand.',
@@ -293,6 +299,11 @@
       cover: { l: 'rainbow', bg: '#1d2d4f', fg: '#fff6e0', ac: '#f2c14e', a2: '#e2725b', a3: '#9cc3d5', f: 'sans' }
     }
   ];
+
+  const genreIds = new Set(GENRES.map((g) => g.id));
+  BOOKS.forEach((book) => {
+    if (!genreIds.has(book.genre)) book.genre = 'other';
+  });
 
   const REVIEWS = [
     { name: 'Ruth A.', rating: 5, date: '2026-09-12', title: 'Read it in two sittings', text: 'Started it on the bus home and finished it at two in the morning. The kind of book you immediately want to press into someone else’s hands.' },
@@ -305,8 +316,8 @@
     { name: 'Benedict K.', rating: 5, date: '2026-07-14', title: 'Ordered Monday, collected Wednesday', text: 'Asked at the counter, collected two days later with a bookmark tucked inside. The book itself is a joy.', all: true },
     { name: 'Yara S.', rating: 4, date: '2026-07-02', title: 'A quiet, generous book', text: 'Nothing explodes and nobody shouts, and I loved it for that. Perfect for a wet weekend with the heating on.', genres: ['fiction', 'poetry', 'nature', 'history', 'food'] },
     { name: 'Hugh B.', rating: 5, date: '2026-06-21', title: 'Kept me guessing', text: 'I was sure I had it worked out by the middle. I had not. Very satisfying, and fair to the reader all the way through.', genres: ['crime', 'sff'] },
-    { name: 'Nadia R.', rating: 5, date: '2026-06-12', title: 'Asked for every single night', text: 'We have read it at bedtime every night for a fortnight. I can now recite it, and I still like it, which says a lot.', genres: ['kids'] },
-    { name: 'Tomás V.', rating: 4, date: '2026-06-03', title: 'So much to look at', text: 'The pictures reward a second and third look. Our four-year-old keeps finding new details on every page.', genres: ['kids'] },
+    { name: 'Nadia R.', rating: 5, date: '2026-06-12', title: 'Asked for every single night', text: 'We have read it at bedtime every night for a fortnight. I can now recite it, and I still like it, which says a lot.', bookIds: ['pip-and-the-paper-moon', 'the-badger-who-borrowed-books', 'the-owl-who-ran-a-bookshop', 'captain-sprockets-cloud-machine'] },
+    { name: 'Tomás V.', rating: 4, date: '2026-06-03', title: 'So much to look at', text: 'The pictures reward a second and third look. Our four-year-old keeps finding new details on every page.', bookIds: ['pip-and-the-paper-moon', 'the-badger-who-borrowed-books', 'the-owl-who-ran-a-bookshop', 'captain-sprockets-cloud-machine'] },
     { name: 'Aoife C.', rating: 5, date: '2026-05-25', title: 'Already cooking from it', text: 'Three recipes in and every one has worked first time. The notes between the recipes are as good as the food.', genres: ['food'] },
     { name: 'Priyanka D.', rating: 4, date: '2026-05-16', title: 'Lines I keep coming back to', text: 'I have folded down the corners of half the pages. A few poems did not land for me; the ones that did will stay a long time.', genres: ['poetry'] }
   ];
@@ -319,7 +330,7 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const money = (n) => SHOP.currency + Number(n).toFixed(2);
   const bookById = (id) => BOOKS.find((b) => b.id === id);
-  const genreById = (id) => GENRES.find((g) => g.id === id);
+  const genreById = (id) => GENRES.find((g) => g.id === id) || GENRES.find((g) => g.id === 'other');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const formatOrder = ['pb', 'hb', 'eb'];          // preferred default format
   const displayOrder = ['hb', 'pb', 'eb'];         // order formats are listed in
@@ -900,7 +911,7 @@
      7. BOOK DETAIL PAGE (book.html?id=…)
      ========================================================================== */
   function reviewsFor(book) {
-    const fits = (r) => (r.genres ? r.genres.includes(book.genre) : (r.all || book.genre !== 'kids'));
+    const fits = (r) => (r.bookIds ? r.bookIds.includes(book.id) : (r.genres ? r.genres.includes(book.genre) : true));
     return REVIEWS.filter(fits)
       .sort((a, b) => hash(book.id + a.name) - hash(book.id + b.name))
       .slice(0, 4)

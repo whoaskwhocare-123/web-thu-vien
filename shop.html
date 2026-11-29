@@ -4,8 +4,8 @@
   <script>document.documentElement.classList.add('js')</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tìm sách — Thư viện trường</title>
-  <meta name="description" content="Xem tài liệu the Thư viện trường catalogue: filter tác giả genre, format, price and stock, then order for delivery or free collection from Wren Street.">
+  <title>Tìm sách — Thư viện số</title>
+  <meta name="description" content="Xem tài liệu the Thư viện số catalogue: filter tác giả genre, format, price and stock, then order for delivery or free collection from Wren Street.">
   <meta name="theme-color" content="#f5eee1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%237b1e2c'/%3E%3Cpath d='M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z M22 26.6c-.2-6.2 1-11.6 4-16.4' fill='none' stroke='%23f5eee1' stroke-width='2'/%3E%3C/svg%3E">
 
@@ -19,18 +19,11 @@
 <body>
   <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
 
-  <!-- ============================ ANNOUNCEMENT ============================ -->
-  <aside class="announce" aria-label="Thông báo thư viện">
-    <div class="container">
-      <p>Thông tin mới từ thư viện<span class="sep" aria-hidden="true">&#10086;</span><a href="index.html#events">Chào mừng bạn đến với thư viện trường</a></p>
-    </div>
-  </aside>
-
   <!-- ============================ HEADER ============================ -->
   <header class="site-header" data-header>
     <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
       <div class="container">
-        <a class="brand" href="index.html" aria-label="Thư viện trường, home">
+        <a class="brand" href="index.html" aria-label="Thư viện số, home">
           <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
             <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
             <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -47,7 +40,7 @@
             </g>
           </svg>
           <span>
-            <span class="brand-name">Thư viện trường</span>
+            <span class="brand-name">Thư viện số</span>
             <span class="brand-sub">Thư viện</span>
           </span>
         </a>
@@ -111,16 +104,22 @@
             </div>
             <div class="offcanvas-body d-block">
               <form class="filters-panel" data-filters aria-label="Lọc tài liệu">
-                <fieldset class="filter-group">
+                <fieldset class="filter-group filter-group--genres">
                   <legend>Thể loại</legend>
-                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="fiction"> Văn học <span class="count" data-genre-count="fiction">5</span></label>
-                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="crime"> Trinh thám <span class="count" data-genre-count="crime">5</span></label>
-                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="sff"> Khoa học – Viễn tưởng <span class="count" data-genre-count="sff">4</span></label>
-                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="history"> Lịch sử <span class="count" data-genre-count="history">3</span></label>
-                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="poetry"> Thơ <span class="count" data-genre-count="poetry">3</span></label>
-                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="nature"> Tự nhiên <span class="count" data-genre-count="nature">3</span></label>
-                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="food"> Ẩm thực <span class="count" data-genre-count="food">3</span></label>
-                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="kids"> Thiếu nhi <span class="count" data-genre-count="kids">4</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="fiction"> <span class="filter-name">Văn học</span> <span class="count" data-genre-count="fiction">9</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="textbooks"> <span class="filter-name">Giáo trình – Tài liệu học tập</span> <span class="count" data-genre-count="textbooks">0</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="technology"> <span class="filter-name">Công nghệ – Tin học</span> <span class="count" data-genre-count="technology">0</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="nature"> <span class="filter-name">Khoa học tự nhiên</span> <span class="count" data-genre-count="nature">2</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="social-sciences"> <span class="filter-name">Khoa học xã hội</span> <span class="count" data-genre-count="social-sciences">0</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="history"> <span class="filter-name">Lịch sử</span> <span class="count" data-genre-count="history">3</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="life-skills"> <span class="filter-name">Tâm lý – Kỹ năng sống</span> <span class="count" data-genre-count="life-skills">0</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="economics"> <span class="filter-name">Kinh tế – Quản trị</span> <span class="count" data-genre-count="economics">0</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="languages"> <span class="filter-name">Ngoại ngữ</span> <span class="count" data-genre-count="languages">0</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="crime"> <span class="filter-name">Trinh thám</span> <span class="count" data-genre-count="crime">5</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="sff"> <span class="filter-name">Khoa học viễn tưởng</span> <span class="count" data-genre-count="sff">4</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="poetry"> <span class="filter-name">Thơ</span> <span class="count" data-genre-count="poetry">3</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="food"> <span class="filter-name">Ẩm thực</span> <span class="count" data-genre-count="food">3</span></label>
+                  <label class="filter-option"><input class="form-check-input" type="checkbox" name="genre" value="other"> <span class="filter-name">Khác</span> <span class="count" data-genre-count="other">1</span></label>
                 </fieldset>
                 <fieldset class="filter-group">
                   <legend>Định dạng</legend>
@@ -217,7 +216,7 @@
       <div class="container">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="index.html" aria-label="Thư viện trường, home">
+            <a class="brand" href="index.html" aria-label="Thư viện số, home">
               <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
             <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
             <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -234,11 +233,11 @@
             </g>
           </svg>
               <span>
-                <span class="brand-name">Thư viện trường</span>
+                <span class="brand-name">Thư viện số</span>
                 <span class="brand-sub">Thư viện</span>
               </span>
             </a>
-            <p class="footer-about">Thư viện trường phục vụ học tập, giảng dạy, nghiên cứu và đọc mở rộng.</p>
+            <p class="footer-about">Thư viện số phục vụ học tập, giảng dạy, nghiên cứu và đọc mở rộng.</p>
           </div>
           <div class="footer-col">
             <h2>Tìm sách</h2>
@@ -246,7 +245,7 @@
               <li><a href="shop.html">Tất cả sách</a></li>
               <li><a href="index.html#new">Sách mới nhập</a></li>
               <li><a href="shop.html?picks=1">Thủ thư giới thiệu</a></li>
-              <li><a href="shop.html?genre=kids">Sách thiếu nhi</a></li>
+              <li><a href="shop.html?genre=other">Khác</a></li>
               <li><a href="shop.html?stock=1">Còn sách</a></li>
             </ul>
           </div>
@@ -262,7 +261,7 @@
           <div class="footer-col">
             <h2>Địa chỉ</h2>
             <address class="footer-address">
-              Thư viện trường<br>
+              Thư viện số<br>
               <a href="tel:+15550142270">(555) 014-2270</a><br>
               <a href="mailto:hello@example.com">hello@example.com</a><br>
               Thứ Hai – Thứ Sáu: 7:00 – 17:00
@@ -270,7 +269,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <p class="m-0">&copy; <span data-year>2026</span> Thư viện trường. Bản quyền thuộc thư viện.</p>
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
           <p class="m-0">Thiết kế mẫu: <a href="https://uicookies.com/">Thư viện template</a></p>
         </div>
       </div>
