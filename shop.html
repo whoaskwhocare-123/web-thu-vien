@@ -63,7 +63,7 @@
             <li class="nav-item"><a class="nav-link" href="index.html#new">Sách mới nhập</a></li>
             <li class="nav-item"><a class="nav-link" href="index.html#events">Tin tức & Sự kiện</a></li>
             <li class="nav-item"><a class="nav-link" href="index.html#book-club">Câu lạc bộ đọc sách</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#visit">Giới thiệu</a></li>
+            <li class="nav-item"><a class="nav-link" href="ve-chung-toi.html">Về chúng tôi</a></li>
           </ul>
           <form class="nav-search" action="shop.html" method="get" role="search">
             <label class="visually-hidden" for="nav-q">Tìm sách</label>
@@ -143,10 +143,6 @@
                   <div class="form-check form-switch filter-switch p-0">
                     <label class="form-check-label" for="f-stock">Còn sách</label>
                     <input class="form-check-input" type="checkbox" role="switch" id="f-stock" name="stock">
-                  </div>
-                  <div class="form-check form-switch filter-switch p-0">
-                    <label class="form-check-label" for="f-picks">Thủ thư giới thiệu</label>
-                    <input class="form-check-input" type="checkbox" role="switch" id="f-picks" name="picks">
                   </div>
                 </fieldset>
                 <button type="button" class="btn btn-outline-ink btn-sm w-100 mt-4" data-clear-filters>Xóa bộ lọc</button>
@@ -240,31 +236,34 @@
             <p class="footer-about">Thư viện số phục vụ học tập, giảng dạy, nghiên cứu và đọc mở rộng.</p>
           </div>
           <div class="footer-col">
-            <h2>Tìm sách</h2>
-            <ul class="footer-links">
-              <li><a href="shop.html">Tất cả sách</a></li>
-              <li><a href="index.html#new">Sách mới nhập</a></li>
-              <li><a href="shop.html?picks=1">Thủ thư giới thiệu</a></li>
-              <li><a href="shop.html?genre=other">Khác</a></li>
-              <li><a href="shop.html?stock=1">Còn sách</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
             <h2>Thư viện</h2>
             <ul class="footer-links">
               <li><a href="index.html#events">Tin tức & Sự kiện</a></li>
               <li><a href="index.html#book-club">Câu lạc bộ đọc sách</a></li>
               <li><a href="index.html#newsletter">Bản tin thư viện</a></li>
-              <li><a href="index.html#visit">Giờ mở cửa</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h2>Địa chỉ</h2>
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
             <address class="footer-address">
               Thư viện số<br>
               <a href="tel:+15550142270">(555) 014-2270</a><br>
-              <a href="mailto:hello@example.com">hello@example.com</a><br>
-              Thứ Hai – Thứ Sáu: 7:00 – 17:00
+              <a href="mailto:hello@example.com">hello@example.com</a>
             </address>
           </div>
         </div>
@@ -296,8 +295,8 @@
           <g fill="#93a687"><ellipse cx="56" cy="66" rx="5" ry="2" transform="rotate(-30 56 66)"/><ellipse cx="66" cy="63" rx="5" ry="2" transform="rotate(25 66 63)"/><ellipse cx="57" cy="74" rx="4.6" ry="1.9" transform="rotate(-25 57 74)"/><ellipse cx="67.5" cy="72" rx="4.4" ry="1.8" transform="rotate(30 67.5 72)"/></g>
         </svg>
         <h3>Danh sách sách muốn mượn đang trống</h3>
-        <p>Hãy bắt đầu từ gợi ý của thủ thư.</p>
-        <a class="btn btn-primary" href="shop.html?picks=1">Xem sách thủ thư giới thiệu</a>
+        <p>Hãy bắt đầu bằng cách tra cứu sách trong danh mục.</p>
+        <a class="btn btn-primary" href="shop.html">Xem danh mục sách</a>
       </div>
     </div>
     <div class="cart-footer" data-cart-footer hidden>

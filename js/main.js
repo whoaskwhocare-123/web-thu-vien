@@ -396,7 +396,6 @@
   function badgesHTML(b) {
     return [
       b.isNew ? '<span class="tag tag--new">New</span>' : '',
-      b.pick ? '<span class="tag tag--pick">Staff pick</span>' : '',
       b.signed ? '<span class="tag tag--signed">Signed</span>' : ''
     ].join('');
   }
@@ -775,7 +774,6 @@
     minRange.value = Math.max(floor, Number(params.get('min')) || floor);
     maxRange.value = Math.min(ceil, Number(params.get('max')) || ceil);
     if (params.get('stock') === '1') $('[name="stock"]', form).checked = true;
-    if (params.get('picks') === '1') $('[name="picks"]', form).checked = true;
     if (search) search.value = params.get('q') || '';
     if (sort && params.get('sort') && $(`option[value="${CSS.escape(params.get('sort'))}"]`, sort)) sort.value = params.get('sort');
 
@@ -786,7 +784,6 @@
       min: Number(minRange.value),
       max: Number(maxRange.value),
       stock: $('[name="stock"]', form).checked,
-      picks: $('[name="picks"]', form).checked,
       sort: sort ? sort.value : 'featured'
     });
 
@@ -810,7 +807,6 @@
       const hi = Math.max(s.min, s.max);
       if (!fmts.some((f) => b.price[f] >= lo && b.price[f] <= hi)) return false;
       if (s.stock && !b.stock) return false;
-      if (s.picks && !b.pick) return false;
       if (s.q) {
         const hay = `${b.title} ${b.author} ${genreById(b.genre).name} ${b.publisher}`.toLowerCase();
         if (!s.q.split(/\s+/).every((word) => hay.includes(word))) return false;
@@ -845,11 +841,10 @@
       s.formats.forEach((f) => list.push(chipHTML(FORMATS[f], 'format', f)));
       if (s.min > floor || s.max < ceil) list.push(chipHTML(`${SHOP.currency}${Math.min(s.min, s.max)}–${SHOP.currency}${Math.max(s.min, s.max)}`, 'price', ''));
       if (s.stock) list.push(chipHTML('In stock', 'stock', ''));
-      if (s.picks) list.push(chipHTML('Staff picks', 'picks', ''));
       chips.innerHTML = list.join('') + (list.length > 1 ? '<button type="button" class="chip chip--clear" data-clear-filters>Clear all</button>' : '');
       chips.hidden = list.length === 0;
       if (badge) {
-        const n = s.genres.size + s.formats.size + (s.min > floor || s.max < ceil ? 1 : 0) + (s.stock ? 1 : 0) + (s.picks ? 1 : 0);
+        const n = s.genres.size + s.formats.size + (s.min > floor || s.max < ceil ? 1 : 0) + (s.stock ? 1 : 0);
         badge.textContent = n;
         badge.hidden = n === 0;
       }
@@ -862,7 +857,6 @@
       if (s.min > floor) p.set('min', s.min);
       if (s.max < ceil) p.set('max', s.max);
       if (s.stock) p.set('stock', '1');
-      if (s.picks) p.set('picks', '1');
       if (s.sort !== 'featured') p.set('sort', s.sort);
       const qs = p.toString();
       try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')); } catch (e) { /* file:// */ }
@@ -898,7 +892,7 @@
       if (key === 'q' && search) search.value = '';
       if (key === 'genre' || key === 'format') { const cb = $(`input[name="${key}"][value="${CSS.escape(value)}"]`, form); if (cb) cb.checked = false; }
       if (key === 'price') { minRange.value = floor; maxRange.value = ceil; }
-      if (key === 'stock' || key === 'picks') $(`[name="${key}"]`, form).checked = false;
+      if (key === 'stock') $(`[name="${key}"]`, form).checked = false;
       apply();
       if (countEl) countEl.focus();
     });
@@ -977,17 +971,6 @@
       ['Language', 'English']
     ];
     $('[data-details]', root).innerHTML = rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('');
-
-    // Bookseller's note
-    const note = $('[data-pick]', root);
-    if (note) {
-      note.hidden = !book.pick;
-      if (book.pick) {
-        const who = STAFF[book.pick.by];
-        $('[data-pick-note]', note).innerHTML = `\u201c${book.pick.note}\u201d`;
-        $('[data-pick-by]', note).textContent = `— ${who.name.split(' ')[0]}, ${who.role.toLowerCase()}`;
-      }
-    }
 
     // Reviews
     const spread = ratingSpread(book);
