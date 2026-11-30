@@ -119,7 +119,10 @@ Hệ thống chưa gửi email hoặc SMS thật. Mã xác thực của bạn l�
 <label class="form-label" for="fp-pass">Mật khẩu mới</label>
 <div class="auth-pass">
 <input class="form-control" id="fp-pass" name="password" type="password" autocomplete="new-password" required aria-describedby="fp-pass-error">
-<button type="button" class="auth-toggle" aria-controls="fp-pass" aria-pressed="false">Hiện</button>
+<button type="button" class="auth-toggle" aria-label="Hiện mật khẩu" aria-controls="fp-pass" aria-pressed="false">
+<svg data-eye-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg data-eye-closed viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path d="M3 21 21 3"/></svg>
+</button>
 </div>
 <span class="form-error" id="fp-pass-error"></span>
 </div>
@@ -127,7 +130,10 @@ Hệ thống chưa gửi email hoặc SMS thật. Mã xác thực của bạn l�
 <label class="form-label" for="fp-pass2">Xác nhận mật khẩu mới</label>
 <div class="auth-pass">
 <input class="form-control" id="fp-pass2" name="confirm" type="password" autocomplete="new-password" required aria-describedby="fp-pass2-error">
-<button type="button" class="auth-toggle" aria-controls="fp-pass2" aria-pressed="false">Hiện</button>
+<button type="button" class="auth-toggle" aria-label="Hiện mật khẩu" aria-controls="fp-pass2" aria-pressed="false">
+<svg data-eye-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg data-eye-closed viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path d="M3 21 21 3"/></svg>
+</button>
 </div>
 <span class="form-error" id="fp-pass2-error"></span>
 </div>
@@ -218,6 +224,7 @@ Thứ Hai – Thứ Sáu: 7:00 – 17:00
 <script src="js/store.js"></script>
 <script src="js/services/tai-khoan.js"></script>
 <script src="js/main.js"></script>
+<script src="js/password-toggle.js"></script>
 <script src="js/pages/quen-mat-khau.js"></script>
 </body>
 </html>

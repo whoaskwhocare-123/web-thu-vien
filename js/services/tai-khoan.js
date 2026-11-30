@@ -65,6 +65,82 @@
   var TaiKhoan = {
     validPassword: validPassword,
 
+    register: function (name, email, password, confirm) {
+      name = String(name || "").trim();
+      email = String(email || "").trim().toLowerCase();
+      if (!name) return { ok: false, field: "name", msg: "Vui lòng nhập họ và tên." };
+      if (!isEmail(email)) return { ok: false, field: "email", msg: "Email chưa đúng định dạng." };
+
+      var db = Store.load();
+      var domain = email.slice(email.lastIndexOf("@") + 1);
+      var allowedDomains = db.settings && db.settings.allowedEmailDomains;
+      if (!Array.isArray(allowedDomains) || !allowedDomains.some(function (item) {
+        return String(item).toLowerCase() === domain;
+      })) {
+        return { ok: false, field: "email", msg: "Vui lòng sử dụng email thuộc tên miền của trường." };
+      }
+      if (db.users.some(function (user) { return user.email.toLowerCase() === email; })) {
+        return { ok: false, field: "email", msg: "Email này đã được đăng ký." };
+      }
+      if (!validPassword(password)) {
+        return { ok: false, field: "password", msg: "Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số." };
+      }
+      if (password !== confirm) {
+        return { ok: false, field: "confirm", msg: "Xác nhận mật khẩu không khớp." };
+      }
+
+      var user = {
+        id: Store.nextId(db.users, "DG", 5),
+        name: name,
+        email: email,
+        password: password,
+        role: C.ROLE.READER,
+        status: C.USER_STATUS.PENDING,
+        createdAt: new Date().toISOString(),
+        failedLogins: 0,
+        lockedUntil: null,
+        borrowLocked: false
+      };
+      db.users.push(user);
+      Store.save(db);
+
+      var code = TaiKhoan.requestCode(email, "activate");
+      if (!code.ok) {
+        db.users = db.users.filter(function (item) { return item.id !== user.id; });
+        Store.save(db);
+        return code;
+      }
+      return {
+        ok: true,
+        msg: "Đã tạo tài khoản. Vui lòng nhập mã xác thực để kích hoạt.",
+        data: { email: email, demo: code.demo, wait: code.wait }
+      };
+    },
+
+    activate: function (identifier, code) {
+      var verified = TaiKhoan.verifyCode(identifier, code, "activate");
+      if (!verified.ok) return verified;
+
+      var db = Store.load();
+      var user = findUser(db, identifier);
+      if (!user || user.status !== C.USER_STATUS.PENDING) {
+        return { ok: false, msg: "Tài khoản không còn ở trạng thái chờ kích hoạt." };
+      }
+
+      user.status = C.USER_STATUS.ACTIVE;
+      db.logs = db.logs || [];
+      db.logs.push({
+        id: Store.nextId(db.logs, "LG", 5),
+        at: new Date().toISOString(),
+        userId: user.id,
+        action: "Kích hoạt tài khoản",
+        detail: "Kích hoạt bằng mã xác thực"
+      });
+      Store.save(db);
+      write(CODES_KEY, read(CODES_KEY).filter(function (item) { return item.id !== verified.ticket; }));
+      return { ok: true, msg: "Tài khoản đã được kích hoạt. Bạn có thể đăng nhập." };
+    },
+
     /* Yêu cầu mã xác thực. Luôn trả thông báo chung để không lộ tài khoản có tồn tại hay không.
        Riêng chế độ mô phỏng: nếu tài khoản hợp lệ thì trả thêm result.demo.code để hiển thị trên màn hình. */
     requestCode: function (identifier, purpose) {

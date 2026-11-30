@@ -1,4 +1,4 @@
-/* Trang đăng nhập (dang-nhap.html). Chỉ xử lý giao diện, mọi nghiệp vụ nằm trong Auth (js/store.js). */
+/* Trang đăng nhập: giao diện dùng Auth (js/store.js) cho nghiệp vụ xác thực. */
 (function () {
   "use strict";
   var form = document.getElementById("login-form");
@@ -22,17 +22,6 @@
     el.classList.toggle("is-invalid", on);
     el.setAttribute("aria-invalid", on ? "true" : "false");
   }
-
-  // Nút Hiện/Ẩn mật khẩu
-  Array.prototype.forEach.call(document.querySelectorAll(".auth-toggle[aria-controls]"), function (btn) {
-    btn.addEventListener("click", function () {
-      var input = document.getElementById(btn.getAttribute("aria-controls"));
-      var show = input.type === "password";
-      input.type = show ? "text" : "password";
-      btn.textContent = show ? "Ẩn" : "Hiện";
-      btn.setAttribute("aria-pressed", show ? "true" : "false");
-    });
-  });
 
   // Đã đăng nhập sẵn
   var current = Auth.current();

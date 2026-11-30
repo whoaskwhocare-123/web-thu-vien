@@ -68,17 +68,6 @@
     }, 1000);
   }
 
-  // Nút Hiện/Ẩn mật khẩu
-  Array.prototype.forEach.call(document.querySelectorAll(".auth-toggle[aria-controls]"), function (btn) {
-    btn.addEventListener("click", function () {
-      var input = $(btn.getAttribute("aria-controls"));
-      var show = input.type === "password";
-      input.type = show ? "text" : "password";
-      btn.textContent = show ? "Ẩn" : "Hiện";
-      btn.setAttribute("aria-pressed", show ? "true" : "false");
-    });
-  });
-
   // Bước 1: gửi mã
   steps[1].addEventListener("submit", function (e) {
     e.preventDefault();
