@@ -1,3 +1,8 @@
+QUAN TRỌNG: các file trong gói này KHÔNG chạy một mình. Chúng phải nằm trong thư mục dự án,
+cùng chỗ với index.html, css/style.css, js/data.js, js/store.js, js/main.js. Nếu mở dang-nhap.html
+từ thư mục giải nén của gói này thì trang sẽ thiếu giao diện và đăng nhập không chuyển trang được
+(bản v2 sẽ hiện cảnh báo thay vì im lặng).
+
 ĐĂNG NHẬP VÀ QUÊN MẬT KHẨU – HƯỚNG DẪN ĐƯA VÀO KHO (nhánh nhanh-A)
 
 1. Giải nén file zip này ra một thư mục tạm.

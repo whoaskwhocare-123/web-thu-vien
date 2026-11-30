@@ -55,11 +55,14 @@
 <li class="nav-item"><a class="nav-link" href="index.html#new">Sách mới nhập</a></li>
 <li class="nav-item"><a class="nav-link" href="index.html#events">Tin tức &amp; Sự kiện</a></li>
 <li class="nav-item"><a class="nav-link" href="index.html#visit">Giới thiệu</a></li>
+<li class="nav-item ms-lg-3"><a class="nav-link" href="dang-nhap.html">Đăng nhập</a></li>
+<li class="nav-item"><a class="nav-link" href="dang-ky.html">Đăng ký</a></li>
 </ul>
-<div class="header-auth" aria-label="Tài khoản">
-<a class="header-auth-link" href="dang-ky.html">Đăng ký</a>
-<a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
-</div>
+<form class="nav-search" action="shop.html" method="get" role="search">
+<label class="visually-hidden" for="nav-q">Tìm sách</label>
+<input id="nav-q" name="q" type="search" placeholder="Tên sách hoặc tác giả" autocomplete="off">
+<button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+</form>
 </div>
 </div>
 </nav>
@@ -76,7 +79,7 @@
 <div class="auth-alert" id="fp-alert" role="alert" hidden></div>
 
 <!-- Bước 1: nhập email hoặc số điện thoại -->
-<form id="fp-step1" novalidate aria-labelledby="fp-title">
+<form id="fp-step1" novalidate aria-labelledby="fp-title" onsubmit="if(!window.__forgotReady){event.preventDefault();alert('Chưa tải được các tệp script của trang (js/data.js, js/store.js, js/pages). Hãy kiểm tra đường dẫn thư mục và mở trang bằng Live Server.');}">
 <p class="auth-lead">Nhập email hoặc số điện thoại đã đăng ký. Hệ thống sẽ gửi mã xác thực gồm 6 chữ số.</p>
 <div class="mb-3">
 <label class="form-label" for="fp-ident">Email hoặc số điện thoại</label>
@@ -89,7 +92,7 @@
 </form>
 
 <!-- Bước 2: nhập mã xác thực -->
-<form id="fp-step2" novalidate hidden aria-labelledby="fp-title">
+<form id="fp-step2" novalidate hidden aria-labelledby="fp-title" onsubmit="if(!window.__forgotReady){event.preventDefault();alert('Chưa tải được các tệp script của trang (js/data.js, js/store.js, js/pages). Hãy kiểm tra đường dẫn thư mục và mở trang bằng Live Server.');}">
 <p class="auth-lead" id="fp-sent"></p>
 <div class="auth-demo" id="fp-demo" role="status" hidden>
 <span class="auth-demo-label">MÔ PHỎNG (BẢN MẪU)</span>
@@ -110,7 +113,7 @@ Hệ thống chưa gửi email hoặc SMS thật. Mã xác thực của bạn l�
 </form>
 
 <!-- Bước 3: đặt mật khẩu mới -->
-<form id="fp-step3" novalidate hidden aria-labelledby="fp-title">
+<form id="fp-step3" novalidate hidden aria-labelledby="fp-title" onsubmit="if(!window.__forgotReady){event.preventDefault();alert('Chưa tải được các tệp script của trang (js/data.js, js/store.js, js/pages). Hãy kiểm tra đường dẫn thư mục và mở trang bằng Live Server.');}">
 <p class="auth-lead">Mã xác thực hợp lệ. Hãy đặt mật khẩu mới gồm ít nhất 8 ký tự, có cả chữ và số.</p>
 <div class="mb-3">
 <label class="form-label" for="fp-pass">Mật khẩu mới</label>

@@ -3,6 +3,7 @@
   "use strict";
   var form = document.getElementById("login-form");
   if (!form || !window.Auth) return;
+  window.__authReady = true; // báo cho form biết script đã nạp đủ (xem thuộc tính onsubmit trong dang-nhap.html)
 
   var email = document.getElementById("login-email");
   var pass = document.getElementById("login-password");

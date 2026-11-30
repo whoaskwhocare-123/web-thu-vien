@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   if (!window.TaiKhoan) return;
+  window.__forgotReady = true; // báo cho các form biết script đã nạp đủ (xem thuộc tính onsubmit trong quen-mat-khau.html)
   function $(id) { return document.getElementById(id); }
 
   var steps = { 1: $("fp-step1"), 2: $("fp-step2"), 3: $("fp-step3"), 4: $("fp-done") };
