@@ -46,10 +46,6 @@
         </a>
 
         <div class="header-actions order-lg-last">
-          <button class="cart-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart" aria-label="Mở danh sách sách muốn mượn" data-cart-button>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-            <span class="cart-count is-empty" data-cart-count aria-hidden="true">0</span>
-          </button>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
             <span class="toggler-bar"></span>
             <span class="toggler-bar"></span>
@@ -65,11 +61,10 @@
             <li class="nav-item"><a class="nav-link" href="#events">Câu lạc bộ đọc sách</a></li>
             <li class="nav-item"><a class="nav-link" href="ve-chung-toi.html">Về chúng tôi</a></li>
           </ul>
-          <form class="nav-search" action="shop.html" method="get" role="search">
-            <label class="visually-hidden" for="nav-q">Tra cứu</label>
-            <input id="nav-q" name="q" type="search" placeholder="Tên sách hoặc tác giả" autocomplete="off">
-            <button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-          </form>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-ky.html">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
         </div>
       </div>
     </nav>
