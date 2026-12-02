@@ -61,10 +61,6 @@
       "Tâm lý – Kỹ năng sống",
       "Kinh tế – Quản trị",
       "Ngoại ngữ",
-      "Trinh thám",
-      "Khoa học viễn tưởng",
-      "Thơ",
-      "Ẩm thực",
       "Khác"
     ],
 

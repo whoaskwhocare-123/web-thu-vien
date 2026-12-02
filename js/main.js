@@ -36,10 +36,6 @@
     { id: 'life-skills', name: 'Tâm lý – Kỹ năng sống', kicker: 'Kỹ năng sống' },
     { id: 'economics', name: 'Kinh tế – Quản trị', kicker: 'Kinh tế' },
     { id: 'languages', name: 'Ngoại ngữ', kicker: 'Ngoại ngữ' },
-    { id: 'crime', name: 'Trinh thám', kicker: 'Trinh thám' },
-    { id: 'sff', name: 'Khoa học viễn tưởng', kicker: 'Viễn tưởng' },
-    { id: 'poetry', name: 'Thơ', kicker: 'Thơ' },
-    { id: 'food', name: 'Ẩm thực', kicker: 'Ẩm thực' },
     { id: 'other', name: 'Khác', kicker: 'Khác' }
   ];
 
@@ -61,7 +57,7 @@
       cover: { l: 'arch', bg: '#1f3a4d', fg: '#f4ead5', ac: '#e3aa3f', f: 'serif' }
     },
     {
-      id: 'nine-days-in-ferrow', title: 'Nine Days in Ferrow', author: 'Sadie Quill', genre: 'crime',
+      id: 'nine-days-in-ferrow', title: 'Nine Days in Ferrow', author: 'Sadie Quill', genre: 'other',
       price: { hb: 24, pb: 14.99, eb: 8.99 }, stock: true,
       rating: 4.8, reviews: 112, pages: 352, publisher: 'Harrow & Finch', published: '2026-03-12', isbn: '978-1-555-11393-3',
       pick: { by: 'Jonah', note: 'Do <u>not</u> read the last page first. Day seven made me put it down and walk a full lap of the shop.' },
@@ -70,7 +66,7 @@
       cover: { l: 'bigtype', bg: '#1c1a19', fg: '#f3ead8', ac: '#d7372f', f: 'black' }
     },
     {
-      id: 'orbit-of-small-things', title: 'Orbit of Small Things', author: 'Kenji Harlowe', genre: 'sff',
+      id: 'orbit-of-small-things', title: 'Orbit of Small Things', author: 'Kenji Harlowe', genre: 'other',
       price: { hb: 27, pb: 17.99, eb: 11.99 }, stock: true, isNew: true,
       rating: 4.6, reviews: 48, pages: 336, publisher: 'Northgate Books', published: '2026-09-11', isbn: '978-1-555-12651-3',
       pick: { by: 'Jonah', note: 'Science fiction for people who swear they don’t like science fiction. I have converted four customers this month.' },
@@ -105,7 +101,7 @@
       cover: { l: 'blob', bg: '#e7dfc6', fg: '#2f3a28', ac: '#5d6e52', a2: '#8fa183', a3: '#c4553a', f: 'serif' }
     },
     {
-      id: 'the-glasshouse-murders', title: 'The Glasshouse Murders', author: 'Rupert Lomax', genre: 'crime',
+      id: 'the-glasshouse-murders', title: 'The Glasshouse Murders', author: 'Rupert Lomax', genre: 'other',
       price: { hb: 25, pb: 15.99, eb: 9.99 }, stock: true, isNew: true,
       rating: 4.4, reviews: 33, pages: 368, publisher: 'Quire Editions', published: '2026-09-02', isbn: '978-1-555-11636-1',
       blurb: 'A botanist is found dead in a locked Victorian glasshouse, and every orchid is a witness.',
@@ -113,7 +109,7 @@
       cover: { l: 'grid', bg: '#1f4e5a', fg: '#f6efe1', ac: '#cfe3d4', f: 'sans' }
     },
     {
-      id: 'weather-for-beginners', title: 'Weather for Beginners', author: 'Saoirse Blunt', genre: 'poetry',
+      id: 'weather-for-beginners', title: 'Weather for Beginners', author: 'Saoirse Blunt', genre: 'other',
       price: { pb: 12.99, eb: 7.99 }, stock: true, isNew: true,
       rating: 4.5, reviews: 18, pages: 96, publisher: 'Low Tide Press', published: '2026-08-28', isbn: '978-1-555-14554-5',
       blurb: 'Poems about forecasts, grandmothers and learning to read a sky.',
@@ -129,7 +125,7 @@
       cover: { l: 'label', bg: '#7b1e2c', fg: '#3a1017', ac: '#efe3c8', f: 'serif' }
     },
     {
-      id: 'pickled-potted-preserved', title: 'Pickled, Potted, Preserved', author: 'Agnes Mulroney', genre: 'food',
+      id: 'pickled-potted-preserved', title: 'Pickled, Potted, Preserved', author: 'Agnes Mulroney', genre: 'other',
       price: { hb: 26, eb: 13.99 }, stock: true,
       rating: 4.8, reviews: 26, pages: 272, publisher: 'Thistle House', published: '2026-06-11', isbn: '978-1-555-16367-9',
       pick: { by: 'Ines', note: 'The damson cheese on page 88 is worth the price alone. My kitchen has smelled of vinegar since August.' },
@@ -146,7 +142,7 @@
       cover: { l: 'dots', bg: '#243b6b', fg: '#f6efe1', ac: '#e8b4a6', f: 'sans' }
     },
     {
-      id: 'moths-of-the-copper-moon', title: 'Moths of the Copper Moon', author: 'Priya Ellingsworth', genre: 'sff',
+      id: 'moths-of-the-copper-moon', title: 'Moths of the Copper Moon', author: 'Priya Ellingsworth', genre: 'other',
       price: { hb: 28, pb: 17.99, eb: 12.99 }, stock: true,
       rating: 4.6, reviews: 58, pages: 464, publisher: 'Northgate Books', published: '2026-01-22', isbn: '978-1-555-12964-4',
       blurb: 'In a city lit only by moths, a lamplighter’s apprentice notices the moon is going out.',
@@ -163,7 +159,7 @@
       cover: { l: 'arch', bg: '#f3d98b', fg: '#2f4a3a', ac: '#2f4a3a', f: 'black' }
     },
     {
-      id: 'the-last-train-to-calder', title: 'The Last Train to Calder', author: 'Victor Almsgrove', genre: 'crime',
+      id: 'the-last-train-to-calder', title: 'The Last Train to Calder', author: 'Victor Almsgrove', genre: 'other',
       price: { hb: 26, pb: 16.99, eb: 10.99 }, stock: true,
       rating: 4.2, reviews: 39, pages: 304, publisher: 'Harrow & Finch', published: '2025-11-13', isbn: '978-1-555-12164-8',
       blurb: 'The night train from the capital arrives in Calder one passenger short.',
@@ -179,7 +175,7 @@
       cover: { l: 'peaks', bg: '#141a33', fg: '#f2e9d0', ac: '#3d5a45', a2: '#5d7a5a', f: 'serif' }
     },
     {
-      id: 'tidal-hymns', title: 'Tidal Hymns', author: 'Amadou Kessler', genre: 'poetry',
+      id: 'tidal-hymns', title: 'Tidal Hymns', author: 'Amadou Kessler', genre: 'other',
       price: { hb: 20, pb: 13.99 }, stock: true, isNew: true, signed: true,
       rating: 4.6, reviews: 15, pages: 112, publisher: 'Low Tide Press', published: '2026-09-25', isbn: '978-1-555-14771-6',
       blurb: 'A debut collection of sea psalms, harbour songs and the long quiet between tides.',
@@ -203,7 +199,7 @@
       cover: { l: 'band', bg: '#1d2d4f', fg: '#e9dcc3', ac: '#e9dcc3', f: 'wide' }
     },
     {
-      id: 'signal-from-lark-station', title: 'Signal from Lark Station', author: 'Mina Solberg', genre: 'sff',
+      id: 'signal-from-lark-station', title: 'Signal from Lark Station', author: 'Mina Solberg', genre: 'other',
       price: { hb: 25, pb: 15.99, eb: 9.99 }, stock: true, isNew: true,
       rating: 4.4, reviews: 31, pages: 296, publisher: 'Quire Editions', published: '2026-08-14', isbn: '978-1-555-13438-9',
       blurb: 'A radio operator at a polar station hears a voice she will record ten years from now.',
@@ -211,7 +207,7 @@
       cover: { l: 'signal', bg: '#e8e1d0', fg: '#1e1916', ac: '#d7372f', a2: '#243b6b', f: 'sans' }
     },
     {
-      id: 'twelve-soups-for-winter', title: 'Twelve Soups for Winter', author: 'Bastien Leroux', genre: 'food',
+      id: 'twelve-soups-for-winter', title: 'Twelve Soups for Winter', author: 'Bastien Leroux', genre: 'other',
       price: { hb: 22, eb: 11.99 }, stock: false,
       rating: 4.4, reviews: 14, pages: 176, publisher: 'Small Hours Press', published: '2025-10-16', isbn: '978-1-555-16585-7',
       blurb: 'Twelve soups, twelve breads and the case for eating the same good thing all week.',
@@ -219,7 +215,7 @@
       cover: { l: 'bigtype', bg: '#7b1e2c', fg: '#f4ead5', ac: '#f3d98b', f: 'sans' }
     },
     {
-      id: 'a-knife-for-mr-pemberton', title: 'A Knife for Mr Pemberton', author: 'Harriet Oduya', genre: 'crime',
+      id: 'a-knife-for-mr-pemberton', title: 'A Knife for Mr Pemberton', author: 'Harriet Oduya', genre: 'other',
       price: { pb: 13.99, eb: 7.99 }, stock: false,
       rating: 4.1, reviews: 46, pages: 288, publisher: 'Quire Editions', published: '2025-06-05', isbn: '978-1-555-11893-8',
       blurb: 'A retired school cook, a village fête and the most polite poisoning in the county.',
@@ -259,7 +255,7 @@
       cover: { l: 'line', bg: '#d9d3c3', fg: '#1e1916', ac: '#7b1e2c', f: 'italic' }
     },
     {
-      id: 'the-weaver-of-tallow-street', title: 'The Weaver of Tallow Street', author: 'Oren Blackwood', genre: 'sff',
+      id: 'the-weaver-of-tallow-street', title: 'The Weaver of Tallow Street', author: 'Oren Blackwood', genre: 'other',
       price: { pb: 16.99, eb: 9.99 }, stock: false,
       rating: 4.2, reviews: 40, pages: 416, publisher: 'Northgate Books', published: '2025-08-21', isbn: '978-1-555-13194-4',
       blurb: 'A weaver who can stitch memories into cloth is hired to unmake a king’s worst day.',
@@ -267,7 +263,7 @@
       cover: { l: 'stripes', bg: '#3b2a4f', fg: '#f4ead5', ac: '#c9707d', f: 'italic' }
     },
     {
-      id: 'field-notes-in-blue-ink', title: 'Field Notes in Blue Ink', author: 'Clover Anand', genre: 'poetry',
+      id: 'field-notes-in-blue-ink', title: 'Field Notes in Blue Ink', author: 'Clover Anand', genre: 'other',
       price: { pb: 12, eb: 6.99 }, stock: false,
       rating: 4.7, reviews: 12, pages: 80, publisher: 'Low Tide Press', published: '2026-06-25', isbn: '978-1-555-15002-0',
       blurb: 'Short poems written in the margins of a botanist’s field notebook, one summer long.',
@@ -275,7 +271,7 @@
       cover: { l: 'graph', bg: '#f3d98b', fg: '#243b6b', ac: '#243b6b', f: 'italic' }
     },
     {
-      id: 'the-slow-kitchen-almanac', title: 'The Slow Kitchen Almanac', author: 'Rosa Petrakis', genre: 'food',
+      id: 'the-slow-kitchen-almanac', title: 'The Slow Kitchen Almanac', author: 'Rosa Petrakis', genre: 'other',
       price: { hb: 32, eb: 14.99 }, stock: true,
       rating: 4.6, reviews: 30, pages: 368, publisher: 'Harrow & Finch', published: '2025-11-06', isbn: '978-1-555-16066-1',
       blurb: 'A year of seasonal cooking from a farmhouse kitchen, one unhurried recipe at a time.',
@@ -283,7 +279,7 @@
       cover: { l: 'label', bg: '#66652b', fg: '#3b3417', ac: '#f1e6cf', f: 'serif' }
     },
     {
-      id: 'death-at-the-bell-and-anchor', title: 'Death at the Bell & Anchor', author: 'Morwenna Kite', genre: 'crime',
+      id: 'death-at-the-bell-and-anchor', title: 'Death at the Bell & Anchor', author: 'Morwenna Kite', genre: 'other',
       price: { pb: 12.99, eb: 6.99 }, stock: true,
       rating: 4.3, reviews: 57, pages: 320, publisher: 'Harrow & Finch', published: '2025-07-10', isbn: '978-1-555-12449-6',
       blurb: 'Quiz night at the harbour pub ends with the landlord at the bottom of the cellar steps.',
@@ -311,15 +307,15 @@
     { name: 'Sunita P.', rating: 4, date: '2026-08-27', title: 'Slow start, glorious finish', text: 'The first fifty pages ask for a little patience. Give it to them. By the halfway mark I was rationing chapters.' },
     { name: 'Owen T.', rating: 5, date: '2026-08-19', title: 'Bought three more as gifts', text: 'Ordered one for me, then came back for my sister, my dad and a friend at work. Wrapped beautifully at the counter, too.', all: true },
     { name: 'Marisol G.', rating: 4, date: '2026-08-11', title: 'Beautifully made', text: 'Lovely paper, a cover that looks good face-out on the shelf and writing to match. One star off only because I wanted more of it.', all: true },
-    { name: 'Felix W.', rating: 5, date: '2026-07-30', title: 'Our book club argued for two hours', text: 'Everyone had a different favourite character and nobody agreed about the ending, which is exactly what you want from a club pick.', genres: ['fiction', 'crime', 'sff', 'history'] },
+    { name: 'Felix W.', rating: 5, date: '2026-07-30', title: 'Our book club argued for two hours', text: 'Everyone had a different favourite character and nobody agreed about the ending, which is exactly what you want from a club pick.', genres: ['fiction', 'history'] },
     { name: 'Grace O.', rating: 3, date: '2026-07-22', title: 'Not quite for me', text: 'Well written and I can see why people love it, but it did not grab me the way I hoped. I would still try the next one.' },
     { name: 'Benedict K.', rating: 5, date: '2026-07-14', title: 'Ordered Monday, collected Wednesday', text: 'Asked at the counter, collected two days later with a bookmark tucked inside. The book itself is a joy.', all: true },
-    { name: 'Yara S.', rating: 4, date: '2026-07-02', title: 'A quiet, generous book', text: 'Nothing explodes and nobody shouts, and I loved it for that. Perfect for a wet weekend with the heating on.', genres: ['fiction', 'poetry', 'nature', 'history', 'food'] },
-    { name: 'Hugh B.', rating: 5, date: '2026-06-21', title: 'Kept me guessing', text: 'I was sure I had it worked out by the middle. I had not. Very satisfying, and fair to the reader all the way through.', genres: ['crime', 'sff'] },
+    { name: 'Yara S.', rating: 4, date: '2026-07-02', title: 'A quiet, generous book', text: 'Nothing explodes and nobody shouts, and I loved it for that. Perfect for a wet weekend with the heating on.', genres: ['fiction', 'nature', 'history'] },
+    { name: 'Hugh B.', rating: 5, date: '2026-06-21', title: 'Kept me guessing', text: 'I was sure I had it worked out by the middle. I had not. Very satisfying, and fair to the reader all the way through.', genres: ['other'] },
     { name: 'Nadia R.', rating: 5, date: '2026-06-12', title: 'Asked for every single night', text: 'We have read it at bedtime every night for a fortnight. I can now recite it, and I still like it, which says a lot.', bookIds: ['pip-and-the-paper-moon', 'the-badger-who-borrowed-books', 'the-owl-who-ran-a-bookshop', 'captain-sprockets-cloud-machine'] },
     { name: 'Tomás V.', rating: 4, date: '2026-06-03', title: 'So much to look at', text: 'The pictures reward a second and third look. Our four-year-old keeps finding new details on every page.', bookIds: ['pip-and-the-paper-moon', 'the-badger-who-borrowed-books', 'the-owl-who-ran-a-bookshop', 'captain-sprockets-cloud-machine'] },
-    { name: 'Aoife C.', rating: 5, date: '2026-05-25', title: 'Already cooking from it', text: 'Three recipes in and every one has worked first time. The notes between the recipes are as good as the food.', genres: ['food'] },
-    { name: 'Priyanka D.', rating: 4, date: '2026-05-16', title: 'Lines I keep coming back to', text: 'I have folded down the corners of half the pages. A few poems did not land for me; the ones that did will stay a long time.', genres: ['poetry'] }
+    { name: 'Aoife C.', rating: 5, date: '2026-05-25', title: 'Already cooking from it', text: 'Three recipes in and every one has worked first time. The notes between the recipes are as good as the food.', genres: ['other'] },
+    { name: 'Priyanka D.', rating: 4, date: '2026-05-16', title: 'Lines I keep coming back to', text: 'I have folded down the corners of half the pages. A few poems did not land for me; the ones that did will stay a long time.', genres: ['other'] }
   ];
   /* @data-end */
 
