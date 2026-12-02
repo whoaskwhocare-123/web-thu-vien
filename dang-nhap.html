@@ -4,7 +4,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đăng nhập – Thư viện trường</title>
+<title>Đăng nhập – Thư viện số</title>
 <meta name="theme-color" content="#f5eee1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,10 +17,10 @@
 <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
 
 <!-- ============================ HEADER ============================ -->
-<header class="site-header" data-header>
-<nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+<header class="site-header auth-site-header" data-header>
+<nav class="navbar" aria-label="Điều hướng tài khoản">
 <div class="container">
-<a class="brand" href="index.html" aria-label="Thư viện trường, trang chủ">
+<a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
 <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
 <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
 <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -37,32 +37,11 @@
 </g>
 </svg>
 <span>
-<span class="brand-name">Thư viện trường</span>
+<span class="brand-name">Thư viện số</span>
 <span class="brand-sub">Thư viện</span>
 </span>
 </a>
-<div class="header-actions order-lg-last">
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở menu">
-<span class="toggler-bar"></span>
-<span class="toggler-bar"></span>
-<span class="toggler-bar"></span>
-</button>
-</div>
-<div class="collapse navbar-collapse" id="main-nav">
-<ul class="navbar-nav mx-lg-auto">
-<li class="nav-item"><a class="nav-link" href="shop.html">Tìm sách</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#new">Sách mới nhập</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#events">Tin tức &amp; Sự kiện</a></li>
-<li class="nav-item"><a class="nav-link" href="index.html#visit">Giới thiệu</a></li>
-<li class="nav-item ms-lg-3"><a class="nav-link" href="dang-nhap.html" aria-current="page">Đăng nhập</a></li>
-<li class="nav-item"><a class="nav-link" href="dang-ky.html">Đăng ký</a></li>
-</ul>
-<form class="nav-search" action="shop.html" method="get" role="search">
-<label class="visually-hidden" for="nav-q">Tìm sách</label>
-<input id="nav-q" name="q" type="search" placeholder="Tên sách hoặc tác giả" autocomplete="off">
-<button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-</form>
-</div>
+<a class="nav-link auth-home-link" href="index.html">Về trang chủ</a>
 </div>
 </nav>
 </header>
@@ -186,7 +165,7 @@ Mã kích hoạt của bạn:
 
 <aside class="auth-promo-panel">
 <div class="auth-promo-content" data-promo-view="login">
-<p class="auth-promo-kicker">Thư viện trường</p>
+<p class="auth-promo-kicker">Thư viện số</p>
 <h2>Chào mừng bạn đọc</h2>
 <p>Khám phá sách, kiến thức và những câu chuyện mới tại thư viện.</p>
 <button class="btn auth-promo-button" type="button" data-auth-mode="register">Đăng ký tài khoản</button>
@@ -212,7 +191,7 @@ Mã kích hoạt của bạn:
 <div class="container">
 <div class="footer-grid">
 <div>
-<a class="brand" href="index.html" aria-label="Thư viện trường, trang chủ">
+<a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
 <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
 <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
 <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -229,11 +208,11 @@ Mã kích hoạt của bạn:
 </g>
 </svg>
 <span>
-<span class="brand-name">Thư viện trường</span>
+<span class="brand-name">Thư viện số</span>
 <span class="brand-sub">Thư viện</span>
 </span>
 </a>
-<p class="footer-about">Thư viện trường phục vụ học tập, giảng dạy, nghiên cứu và đọc mở rộng.</p>
+<p class="footer-about">Thư viện số phục vụ học tập, giảng dạy, nghiên cứu và đọc mở rộng.</p>
 </div>
 <div class="footer-col">
 <h2>Tìm sách</h2>
@@ -255,7 +234,7 @@ Mã kích hoạt của bạn:
 <div class="footer-col">
 <h2>Địa chỉ</h2>
 <address class="footer-address">
-Thư viện trường<br>
+Thư viện số<br>
 <a href="tel:+15550142270">(555) 014-2270</a><br>
 <a href="mailto:hello@example.com">hello@example.com</a><br>
 Thứ Hai – Thứ Sáu: 7:00 – 17:00
@@ -263,7 +242,7 @@ Thứ Hai – Thứ Sáu: 7:00 – 17:00
 </div>
 </div>
 <div class="footer-bottom">
-<p class="m-0">&copy; <span data-year>2026</span> Thư viện trường. Bản quyền thuộc thư viện.</p>
+<p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
 <p class="m-0">Thiết kế mẫu: <a href="https://uicookies.com/">Folio của uiCookies</a></p>
 </div>
 </div>

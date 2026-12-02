@@ -108,18 +108,51 @@ body.login-page-body {
   background-attachment: fixed;
 }
 
+.auth-site-header .navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.auth-site-header .brand { margin-right: auto; }
+.auth-site-header .auth-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .68rem 1.15rem;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -10px rgba(123, 30, 44, .7);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.auth-site-header .auth-home-link:hover {
+  border-color: var(--primary-2);
+  background: var(--primary-2);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
 .auth-page--login {
   display: flex;
   align-items: center;
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
-  padding: clamp(2rem, 5vh, 3.5rem) 0;
+  padding: clamp(1rem, 3vh, 2rem) 0;
   background-color: rgba(18, 12, 10, .24);
 }
 .auth-page--login > .section {
   width: 100%;
   padding: 0;
 }
+.auth-page--login > .section > .container { max-width: 1280px; }
 .auth-page--login .auth-card {
   width: 100%;
   max-width: none;
@@ -314,8 +347,9 @@ body.login-page-body {
   position: relative;
   display: block;
   width: 100%;
-  max-width: none;
-  min-height: 510px;
+  max-width: 1240px;
+  height: 602px;
+  min-height: 602px;
   padding: 0;
   overflow: hidden;
   background: var(--card);
@@ -323,20 +357,20 @@ body.login-page-body {
 }
 .auth-page--login .auth-form-panel {
   position: absolute;
-  inset: 0 50% 0 0;
+  inset: 0 48% 0 0;
   z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 2rem clamp(1.5rem, 3.8vw, 3rem);
-  overflow-y: auto;
+  padding: 1.6rem clamp(2rem, 4vw, 3.75rem);
+  overflow-y: hidden;
   background: var(--card);
   color: var(--ink-2);
   will-change: opacity, transform;
   transition: opacity .4s ease, transform .55s cubic-bezier(.2, .8, .2, 1), visibility .4s ease;
 }
 .auth-page--login .auth-form-panel--register {
-  inset: 0 0 0 50%;
+  inset: 0 0 0 52%;
   opacity: 0;
   visibility: hidden;
   transform: translateX(1rem);
@@ -355,9 +389,13 @@ body.login-page-body {
   font-size: clamp(1.8rem, 3vw, 2.35rem);
   text-align: center;
 }
-.auth-page--login .auth-form-panel .form-label { color: var(--ink); }
+.auth-page--login .auth-form-panel .form-label {
+  margin-bottom: .45rem;
+  color: var(--ink);
+}
 .auth-page--login .auth-form-panel .form-control {
-  height: 50px;
+  width: 100%;
+  height: 52px;
   border: 1px solid var(--line-2);
   border-radius: 999px;
   background: #fff;
@@ -376,11 +414,14 @@ body.login-page-body {
 .auth-page--login .auth-form-panel .auth-field-icon { color: var(--primary); }
 .auth-page--login .auth-form-panel .auth-toggle { color: var(--primary); }
 .auth-page--login .auth-form-panel .auth-toggle:hover { background: var(--primary-tint); }
-.auth-page--login .auth-form-panel .auth-forgot { margin: 0 0 .8rem; }
+.auth-page--login #login-form .mb-3 { margin-bottom: 1rem !important; }
+.auth-page--login #login-form .mb-2 { margin-bottom: .75rem !important; }
+.auth-page--login .auth-form-panel .auth-forgot { margin: 0 0 1.1rem; }
+.auth-page--login #login-form > .btn-primary { min-height: 56px; }
 .auth-page--login .auth-form-panel .auth-forgot a { color: var(--primary); }
 .auth-page--login .auth-form-panel .auth-forgot a:hover { color: var(--primary-2); }
 .auth-page--login .auth-form-panel .auth-divider {
-  margin: 1rem 0 .75rem;
+  margin: .9rem 0 .7rem;
   color: var(--ink-3);
 }
 .auth-page--login .auth-form-panel .auth-divider::before,
@@ -411,11 +452,11 @@ body.login-page-body {
 .auth-page--login .auth-form-panel--register .auth-actions { margin-top: .7rem; }
 .auth-page--login .auth-promo-panel {
   position: absolute;
-  inset: 0 0 0 50%;
+  inset: 0 0 0 52%;
   z-index: 2;
   display: grid;
   place-items: center;
-  padding: 2.5rem clamp(1.5rem, 4vw, 3.5rem);
+  padding: 2.5rem clamp(1.5rem, 3.5vw, 3rem);
   overflow: hidden;
   background-image:
     repeating-linear-gradient(135deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 16px),
@@ -464,7 +505,7 @@ body.login-page-body {
   background: var(--paper);
   color: var(--primary-2);
 }
-.auth-page--login .auth-card.is-register .auth-promo-panel { transform: translateX(-100%); }
+.auth-page--login .auth-card.is-register .auth-promo-panel { transform: translateX(-108.333333%); }
 .auth-page--login .auth-card.is-register .auth-form-panel--login {
   opacity: 0;
   visibility: hidden;
@@ -477,16 +518,22 @@ body.login-page-body {
   transform: none;
   pointer-events: auto;
 }
-.auth-page--login .auth-card.is-register { min-height: 510px; }
+.auth-page--login .auth-card.is-register { min-height: 602px; }
 .auth-page--login .auth-card.is-register .auth-form-panel--register .auth-title { margin-bottom: .8rem; }
 
-@media (min-width: 768px) and (max-width: 991.98px) {
-  .auth-page--login .auth-card.is-register { min-height: 700px; }
-  .auth-page--login .auth-register-fields { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
+  .auth-site-header .navbar { padding: .65rem 0; }
+  .auth-page--login {
+    align-items: flex-start;
+    min-height: calc(100svh - var(--header-h));
+    padding: 1.5rem 0 2rem;
+  }
+  .auth-page--login > .section > .container { max-width: 720px; }
   .auth-page--login .auth-card {
-    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    max-width: 720px;
+    height: auto;
     min-height: 0;
     padding: 0;
     border-radius: 18px;
@@ -497,7 +544,7 @@ body.login-page-body {
     inset: auto;
     width: 100%;
     min-height: 0;
-    padding: 1.8rem 1.5rem;
+    padding: 2rem clamp(1.5rem, 5vw, 3rem);
     overflow: visible;
     opacity: 1;
     visibility: visible;
@@ -514,8 +561,8 @@ body.login-page-body {
     position: relative;
     inset: auto;
     width: 100%;
-    min-height: 190px;
-    padding: 1.8rem 1.5rem;
+    min-height: 210px;
+    padding: 2rem 1.5rem;
     transform: none;
     border-radius: 0 0 18px 18px;
     transition: none;
@@ -526,4 +573,5 @@ body.login-page-body {
 @media (prefers-reduced-motion: reduce) {
   .auth-page--login .auth-promo-panel,
   .auth-page--login .auth-form-panel { transition: none; }
+  .auth-page--login .auth-promo-content.is-entering { animation: none; }
 }
