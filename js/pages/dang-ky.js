@@ -27,6 +27,9 @@
 
   function setMode(mode, moveFocus) {
     var registering = mode === "register";
+    var focused = document.activeElement;
+    if (moveFocus && focused && card.contains(focused)) focused.blur();
+
     card.classList.toggle("is-register", registering);
     Array.prototype.forEach.call(panels, function (panel) {
       var active = panel.getAttribute("data-auth-panel") === mode;
@@ -38,8 +41,16 @@
       var active = view.getAttribute("data-promo-view") === mode;
       view.hidden = !active;
       view.setAttribute("aria-hidden", active ? "false" : "true");
+      view.classList.toggle("is-entering", active);
+      if (active) {
+        window.setTimeout(function () { view.classList.remove("is-entering"); }, 650);
+      }
     });
-    if (moveFocus) (registering ? nameInput : emailInput).focus();
+    if (moveFocus) {
+      window.requestAnimationFrame(function () {
+        (registering ? nameInput : emailInput).focus();
+      });
+    }
   }
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-auth-mode]"), function (button) {

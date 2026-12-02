@@ -332,6 +332,7 @@ body.login-page-body {
   overflow-y: auto;
   background: var(--card);
   color: var(--ink-2);
+  will-change: opacity, transform;
   transition: opacity .4s ease, transform .55s cubic-bezier(.2, .8, .2, 1), visibility .4s ease;
 }
 .auth-page--login .auth-form-panel--register {
@@ -421,9 +422,17 @@ body.login-page-body {
     linear-gradient(145deg, #842633, #651722);
   color: var(--paper);
   text-align: center;
+  will-change: transform;
   transition: transform .65s cubic-bezier(.2, .8, .2, 1);
 }
 .auth-page--login .auth-promo-content { max-width: 360px; }
+.auth-page--login .auth-promo-content.is-entering {
+  animation: auth-promo-enter .5s .12s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes auth-promo-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .auth-page--login .auth-promo-content[hidden] { display: none; }
 .auth-page--login .auth-promo-kicker {
   margin: 0 0 .8rem;
@@ -500,37 +509,6 @@ body.login-page-body {
   .auth-page--login .auth-card:not(.is-register) .auth-form-panel--login,
   .auth-page--login .auth-card.is-register .auth-form-panel--register { display: flex; }
   .auth-page--login .auth-card.is-register .auth-form-panel--login,
-  .auth-page--login .auth-card:not(.is-register) .auth-form-panel--register { display: none; }
-  .auth-page--login .auth-promo-panel {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    min-height: 190px;
-    padding: 1.8rem 1.5rem;
-    transform: none;
-    border-radius: 0 0 18px 18px;
-    transition: none;
-  }
-  .auth-page--login .auth-card.is-register .auth-promo-panel { transform: none; }
-  .auth-page--login .auth-register-fields { grid-template-columns: minmax(0, 1fr); }
-  .auth-page--login .auth-form-panel,
-  .auth-page--login .auth-form-panel--register {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    min-height: 0;
-    padding: 1.8rem 1.5rem;
-    overflow: visible;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    pointer-events: auto;
-    display: none;
-    transition: none;
-  }
-  .auth-page--login .auth-card:not(.is-register) .auth-form-panel--login,
-  .auth-page--login .auth-card.is-register .auth-form-panel--register { display: flex; }
-  .auth-page--login .auth-card.is-register .auth-form-panel--login { display: none; }
   .auth-page--login .auth-card:not(.is-register) .auth-form-panel--register { display: none; }
   .auth-page--login .auth-promo-panel {
     position: relative;
