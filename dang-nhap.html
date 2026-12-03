@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập – Thư viện số</title>
+<meta name="theme-color" content="#f5eee1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/auth.css">
+</head>
+<body class="login-page-body">
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header auth-site-header" data-header>
+<nav class="navbar" aria-label="Điều hướng tài khoản">
+<div class="container">
+<a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+<svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+<rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+<g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+<path d="M22 27.3v7"/>
+<path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+</g>
+<g fill="#a9bb9c">
+<ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+<ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+<ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+<ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+<ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+</g>
+</svg>
+<span>
+<span class="brand-name">Thư viện số</span>
+<span class="brand-sub">Thư viện</span>
+</span>
+</a>
+<a class="nav-link auth-home-link" href="index.html">Về trang chủ</a>
+</div>
+</nav>
+</header>
+
+<main id="main" class="auth-page auth-page--login">
+<section class="section">
+<div class="container">
+<div class="auth-card" data-auth-card>
+<section class="auth-form-panel auth-form-panel--login" data-auth-panel="login" aria-hidden="false">
+<h1 class="auth-title" id="auth-title">Đăng nhập</h1>
+
+<div class="auth-alert auth-alert--info" id="logged-in" role="status" hidden>
+<span data-logged-name></span>
+<div class="auth-actions">
+<a class="btn btn-primary btn-sm" data-home href="index.html">Về trang chủ</a>
+<button class="btn btn-outline-ink btn-sm" type="button" data-logout>Đăng xuất</button>
+</div>
+</div>
+
+<div class="auth-alert" id="login-alert" role="alert" hidden></div>
+
+<form id="login-form" novalidate aria-labelledby="auth-title">
+<div class="mb-3">
+<label class="form-label" for="login-email">Email</label>
+<div class="auth-input-icon">
+<input class="form-control" id="login-email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="ten@truong.edu.vn" required>
+<svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+</div>
+</div>
+<div class="mb-2">
+<label class="form-label" for="login-password">Mật khẩu</label>
+<div class="auth-pass">
+<input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+<button type="button" class="auth-toggle" aria-label="Hiện mật khẩu" aria-controls="login-password" aria-pressed="false">
+<svg data-eye-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg data-eye-closed viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path d="M3 21 21 3"/></svg>
+</button>
+</div>
+</div>
+<p class="auth-forgot"><a href="quen-mat-khau.html" id="forgot-link">Quên mật khẩu?</a></p>
+<button class="btn btn-primary btn-lg w-100" type="submit">Đăng nhập</button>
+</form>
+
+<div class="auth-divider"><span>hoặc</span></div>
+<button type="button" class="btn btn-outline-ink w-100" disabled aria-describedby="google-note">Đăng nhập bằng Google</button>
+<p class="form-fine" id="google-note">Chức năng này chưa được kết nối trong bản mẫu.</p>
+</section>
+
+<section class="auth-form-panel auth-form-panel--register" data-auth-panel="register" aria-labelledby="register-title" aria-hidden="true" inert>
+<h1 class="auth-title" id="register-title">Tạo tài khoản</h1>
+<div class="auth-alert" id="register-alert" role="alert" hidden></div>
+
+<form id="register-form" novalidate aria-labelledby="register-title">
+<div data-register-details>
+<div class="auth-register-fields">
+<div class="auth-register-field">
+<label class="form-label" for="register-name">Họ và tên</label>
+<input class="form-control" id="register-name" name="name" type="text" autocomplete="name" required aria-describedby="register-name-error">
+<span class="form-error" id="register-name-error"></span>
+</div>
+<div class="auth-register-field">
+<label class="form-label" for="register-email">Email trường học</label>
+<input class="form-control" id="register-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="register-email-error">
+<span class="form-error" id="register-email-error"></span>
+</div>
+<div class="auth-register-field">
+<label class="form-label" for="register-password">Mật khẩu</label>
+<div class="auth-pass">
+<input class="form-control" id="register-password" name="password" type="password" autocomplete="new-password" required aria-describedby="register-password-error">
+<button type="button" class="auth-toggle" aria-label="Hiện mật khẩu" aria-controls="register-password" aria-pressed="false">
+<svg data-eye-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg data-eye-closed viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path d="M3 21 21 3"/></svg>
+</button>
+</div>
+<span class="form-error" id="register-password-error"></span>
+</div>
+<div class="auth-register-field">
+<label class="form-label" for="register-confirm">Xác nhận mật khẩu</label>
+<div class="auth-pass">
+<input class="form-control" id="register-confirm" name="confirm" type="password" autocomplete="new-password" required aria-describedby="register-confirm-error">
+<button type="button" class="auth-toggle" aria-label="Hiện mật khẩu" aria-controls="register-confirm" aria-pressed="false">
+<svg data-eye-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg data-eye-closed viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path d="M3 21 21 3"/></svg>
+</button>
+</div>
+<span class="form-error" id="register-confirm-error"></span>
+</div>
+</div>
+<button class="btn btn-primary btn-lg w-100" type="submit">Tạo tài khoản</button>
+<p class="form-fine">Chỉ dùng email thuộc tên miền trường. Mật khẩu gồm ít nhất 8 ký tự, có chữ và số.</p>
+</div>
+
+<div data-register-activation hidden>
+<p class="auth-lead">Nhập mã 6 chữ số để kích hoạt tài khoản: <strong data-activation-email></strong></p>
+<div class="auth-demo" data-activation-demo role="status" hidden>
+<span class="auth-demo-label">MÃ XÁC THỰC BẢN MẪU</span>
+Mã kích hoạt của bạn:
+<strong class="auth-demo-code" data-activation-code></strong>
+<p class="auth-demo-meta">Mã có hiệu lực trong 10 phút.</p>
+</div>
+<div class="mb-3">
+<label class="form-label" for="register-code">Mã kích hoạt (6 chữ số)</label>
+<input class="form-control" id="register-code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required aria-describedby="register-code-error">
+<span class="form-error" id="register-code-error"></span>
+</div>
+<button class="btn btn-primary btn-lg w-100" type="submit">Kích hoạt tài khoản</button>
+<div class="auth-actions">
+<button class="btn btn-outline-ink" type="button" data-resend-code>Gửi lại mã</button>
+<button class="auth-link-btn" type="button" data-register-back>Sửa thông tin đăng ký</button>
+</div>
+</div>
+
+<div class="auth-done" data-register-success role="status" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>
+<h2 class="auth-title">Tài khoản đã được kích hoạt</h2>
+<p class="auth-lead">Bạn có thể đăng nhập bằng email và mật khẩu vừa đăng ký.</p>
+<button class="btn btn-primary btn-lg w-100" type="button" data-auth-mode="login">Đăng nhập</button>
+</div>
+</form>
+</section>
+
+<aside class="auth-promo-panel">
+<div class="auth-promo-content" data-promo-view="login">
+<p class="auth-promo-kicker">Thư viện số</p>
+<h2>Chào mừng bạn đọc</h2>
+<p>Khám phá sách, kiến thức và những câu chuyện mới tại thư viện.</p>
+<button class="btn auth-promo-button" type="button" data-auth-mode="register">Đăng ký tài khoản</button>
+</div>
+<div class="auth-promo-content" data-promo-view="register" aria-hidden="true" hidden>
+<p class="auth-promo-kicker">Đã có tài khoản?</p>
+<h2>Rất vui gặp lại bạn</h2>
+<p>Đăng nhập để tiếp tục tra cứu và sử dụng các dịch vụ thư viện.</p>
+<button class="btn auth-promo-button" type="button" data-auth-mode="login">Đăng nhập</button>
+</div>
+</aside>
+</div>
+</div>
+</section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+<div class="footer-shelf" aria-hidden="true">
+<div class="spines" data-spines></div>
+</div>
+<div class="footer-main">
+<div class="container">
+<div class="footer-grid">
+<div>
+<a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+<svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+<rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+<g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+<path d="M22 27.3v7"/>
+<path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+</g>
+<g fill="#a9bb9c">
+<ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+<ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+<ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+<ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+<ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+</g>
+</svg>
+<span>
+<span class="brand-name">Thư viện số</span>
+<span class="brand-sub">Thư viện</span>
+</span>
+</a>
+<p class="footer-about">Thư viện số phục vụ học tập, giảng dạy, nghiên cứu và đọc mở rộng.</p>
+</div>
+<div class="footer-col">
+<h2>Tìm sách</h2>
+<ul class="footer-links">
+<li><a href="shop.html">Tất cả sách</a></li>
+<li><a href="index.html#new">Sách mới nhập</a></li>
+<li><a href="shop.html?picks=1">Thủ thư giới thiệu</a></li>
+<li><a href="shop.html?genre=kids">Sách thiếu nhi</a></li>
+<li><a href="shop.html?stock=1">Còn sách</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2>Thư viện</h2>
+<ul class="footer-links">
+<li><a href="index.html#events">Tin tức &amp; Sự kiện</a></li>
+<li><a href="index.html#visit">Giờ mở cửa</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2>Địa chỉ</h2>
+<address class="footer-address">
+Thư viện số<br>
+<a href="tel:+15550142270">(555) 014-2270</a><br>
+<a href="mailto:hello@example.com">hello@example.com</a><br>
+Thứ Hai – Thứ Sáu: 7:00 – 17:00
+</address>
+</div>
+</div>
+<div class="footer-bottom">
+<p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+<p class="m-0">Thiết kế mẫu: <a href="https://uicookies.com/">Folio của uiCookies</a></p>
+</div>
+</div>
+</div>
+</footer>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services/tai-khoan.js"></script>
+<script src="js/main.js"></script>
+<script src="js/password-toggle.js"></script>
+<script src="js/pages/dang-nhap.js"></script>
+<script src="js/pages/dang-ky.js"></script>
+</body>
+</html>

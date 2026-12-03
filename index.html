@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thư viện số</title>
-  <meta name="description" content="Thư viện số: tra cứu tài liệu, tìm sách mới, xem gợi ý của thủ thư, đăng ký tham gia hoạt động và quản lý danh sách muốn mượn trực tuyến.">
+  <meta name="description" content="Thư viện số: tra cứu tài liệu, tìm sách mới, đăng ký tham gia hoạt động và quản lý danh sách muốn mượn trực tuyến.">
   <meta name="theme-color" content="#f5eee1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%237b1e2c'/%3E%3Cpath d='M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z M22 26.6c-.2-6.2 1-11.6 4-16.4' fill='none' stroke='%23f5eee1' stroke-width='2'/%3E%3C/svg%3E">
 
@@ -46,10 +46,6 @@
         </a>
 
         <div class="header-actions order-lg-last">
-          <button class="cart-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart" aria-label="Mở danh sách sách muốn mượn" data-cart-button>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-            <span class="cart-count is-empty" data-cart-count aria-hidden="true">0</span>
-          </button>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
             <span class="toggler-bar"></span>
             <span class="toggler-bar"></span>
@@ -59,17 +55,16 @@
 
         <div class="collapse navbar-collapse" id="main-nav">
           <ul class="navbar-nav mx-lg-auto">
-            <li class="nav-item"><a class="nav-link" href="shop.html">Tìm sách</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
             <li class="nav-item"><a class="nav-link" href="#new">Sách mới nhập</a></li>
             <li class="nav-item"><a class="nav-link" href="#events">Tin tức & Sự kiện</a></li>
             <li class="nav-item"><a class="nav-link" href="#events">Câu lạc bộ đọc sách</a></li>
-            <li class="nav-item"><a class="nav-link" href="#visit">Giới thiệu</a></li>
+            <li class="nav-item"><a class="nav-link" href="ve-chung-toi.html">Về chúng tôi</a></li>
           </ul>
-          <form class="nav-search" action="shop.html" method="get" role="search">
-            <label class="visually-hidden" for="nav-q">Tìm sách</label>
-            <input id="nav-q" name="q" type="search" placeholder="Tên sách hoặc tác giả" autocomplete="off">
-            <button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-          </form>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
         </div>
       </div>
     </nav>
@@ -114,21 +109,6 @@
                 <text x="60" y="73" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="14" fill="currentColor">locally</text>
               </svg>
 
-              <article class="hero-pick" aria-labelledaria-label="hero-pick-title">
-                <p class="hero-pick-label"><span class="avatar avatar--sm avatar--rose" aria-hidden="true">HB</span> Thủ thư giới thiệu</p>
-                <div class="hero-pick-body">
-                  <a class="hero-pick-cover" href="book.html?id=the-salt-orchard" tabindex="-1" aria-hidden="true"><div data-cover="the-salt-orchard" class="cover cover--sun " data-f="italic" style="--bg:#eadcc2;--fg:#2a211c;--ac:#c4553a;--ts:13.00cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Tiểu thuyết</span><span class="cover-title"><span>The</span> <span>Salt</span> <span>Orchard</span></span><span class="cover-author">Iris Vantongeren</span></span></div></a>
-                  <div>
-                    <h2 class="hero-pick-title" id="hero-pick-title"><a href="book.html?id=the-salt-orchard">The Salt Orchard</a></h2>
-                    <p class="hero-pick-author">Iris Vantongeren</p>
-                    <p class="note-quote">&ldquo;Tôi đã bỏ lỡ hai chuyến xe buýt vì đọc cuốn này. Những chương miêu tả khu vườn như có mùi mưa.&rdquo;</p>
-                    <div class="hero-pick-foot">
-                      <span class="price">Có thể mượn</span>
-                      <button type="button" class="btn btn-primary btn-sm" data-add="the-salt-orchard" data-format="pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v4M10 14h4"/></svg> Thêm vào sách muốn mượn<span class="visually-hidden">: The Salt Orchard, bìa mềm</span></button>
-                    </div>
-                  </div>
-                </div>
-              </article>
             </div>
           </div>
         </div>
@@ -140,9 +120,9 @@
       <div class="container">
         <div class="section-head section-head--row reveal">
           <div>
-            <p class="eyebrow">Sách mới nhập</p>
-            <h2 class="section-title" id="new-title">Sách mới nhập</h2>
-            <p class="section-lead">Các tài liệu mới được bổ sung vào thư viện.</p>
+            <p class="eyebrow">Sách mới </p>
+            <h2 class="section-title" id="new-title">Vừa được cập nhật lên kệ sách</h2>
+            <p class="section-lead">Những đầu sách mới chờ bạn khám phá</p>
           </div>
           <div class="shelf-nav">
             <button type="button" class="shelf-btn" data-shelf-prev aria-controls="new-track" aria-label="Xem sách mới trước đó"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -191,7 +171,7 @@
       </div>
     </li>
             <li class="shelf-item" style="--s:0.98">
-      <a class="shelf-cover" href="book.html?id=the-glasshouse-murders" tabindex="-1" aria-hidden="true"><div data-cover="the-glasshouse-murders" class="cover cover--grid " data-f="sans" style="--bg:#1f4e5a;--fg:#f6efe1;--ac:#cfe3d4;--ts:13.00cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Trinh thám</span><span class="cover-title"><span>The</span> <span>Glasshouse</span> <span>Murders</span></span><span class="cover-author">Rupert Lomax</span></span></div></a>
+      <a class="shelf-cover" href="book.html?id=the-glasshouse-murders" tabindex="-1" aria-hidden="true"><div data-cover="the-glasshouse-murders" class="cover cover--grid " data-f="sans" style="--bg:#1f4e5a;--fg:#f6efe1;--ac:#cfe3d4;--ts:13.00cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Khác</span><span class="cover-title"><span>The</span> <span>Glasshouse</span> <span>Murders</span></span><span class="cover-author">Rupert Lomax</span></span></div></a>
       <h3 class="shelf-title"><a href="book.html?id=the-glasshouse-murders">The Glasshouse Murders</a></h3>
       <p class="shelf-author">Rupert Lomax</p>
       <div class="shelf-foot">
@@ -200,7 +180,7 @@
       </div>
     </li>
             <li class="shelf-item" style="--s:0.92">
-      <a class="shelf-cover" href="book.html?id=weather-for-beginners" tabindex="-1" aria-hidden="true"><div data-cover="weather-for-beginners" class="cover cover--line " data-f="italic" style="--bg:#9cc3d5;--fg:#1d2d4f;--ac:#1d2d4f;--ts:10.50cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Thơ</span><span class="cover-title"><span>Weather</span> <span>for</span> <span>Beginners</span></span><span class="cover-author">Saoirse Blunt</span></span></div></a>
+      <a class="shelf-cover" href="book.html?id=weather-for-beginners" tabindex="-1" aria-hidden="true"><div data-cover="weather-for-beginners" class="cover cover--line " data-f="italic" style="--bg:#9cc3d5;--fg:#1d2d4f;--ac:#1d2d4f;--ts:10.50cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Khác</span><span class="cover-title"><span>Weather</span> <span>for</span> <span>Beginners</span></span><span class="cover-author">Saoirse Blunt</span></span></div></a>
       <h3 class="shelf-title"><a href="book.html?id=weather-for-beginners">Weather for Beginners</a></h3>
       <p class="shelf-author">Saoirse Blunt</p>
       <div class="shelf-foot">
@@ -227,7 +207,7 @@
       </div>
     </li>
             <li class="shelf-item" style="--s:1.02">
-      <a class="shelf-cover" href="book.html?id=tidal-hymns" tabindex="-1" aria-hidden="true"><div data-cover="tidal-hymns" class="cover cover--waves " data-f="serif" style="--bg:#e9dcc3;--fg:#1f4e5a;--ac:#1f4e5a;--ts:13.00cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Thơ</span><span class="cover-title"><span>Tidal</span> <span>Hymns</span></span><span class="cover-author">Amadou Kessler</span></span></div></a>
+      <a class="shelf-cover" href="book.html?id=tidal-hymns" tabindex="-1" aria-hidden="true"><div data-cover="tidal-hymns" class="cover cover--waves " data-f="serif" style="--bg:#e9dcc3;--fg:#1f4e5a;--ac:#1f4e5a;--ts:13.00cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Khác</span><span class="cover-title"><span>Tidal</span> <span>Hymns</span></span><span class="cover-author">Amadou Kessler</span></span></div></a>
       <h3 class="shelf-title"><a href="book.html?id=tidal-hymns">Tidal Hymns</a></h3>
       <p class="shelf-author">Amadou Kessler</p>
       <div class="shelf-foot">
@@ -313,85 +293,8 @@
       </div>
     </section>
 
-    <!-- ============================ STAFF PICKS ============================ -->
-    <section class="section" id="staff-picks" aria-labelledaria-label="picks-title">
-      <div class="container">
-        <div class="section-head section-head--row reveal">
-          <div>
-            <p class="eyebrow">Thủ thư giới thiệu</p>
-            <h2 class="section-title" id="picks-title">Gợi ý đọc từ thủ thư</h2>
-            <p class="section-lead">Những tài liệu được thủ thư chọn lọc và gợi ý cho bạn đọc.</p>
-          </div>
-          <a class="link-arrow" href="shop.html?picks=1">Xem gợi ý <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div class="row row-cols-1 row-cols-lg-2 g-4">
-          
-            <div class="col">
-              <article class="pick reveal">
-                <a class="pick-cover" href="book.html?id=nine-days-in-ferrow" tabindex="-1" aria-hidden="true"><div data-cover="nine-days-in-ferrow" class="cover cover--bigtype " data-f="black" style="--bg:#1c1a19;--fg:#f3ead8;--ac:#d7372f;--ts:16.23cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Trinh thám</span><span class="cover-title"><span>Nine</span> <span>Days</span> <span>in</span> <span>Ferrow</span></span><span class="cover-author">Sadie Quill</span></span></div></a>
-                <div class="note">
-                  <p class="note-text">&ldquo;<u>Đừng</u> đọc trang cuối trước. Ngày thứ bảy đã khiến tôi đặt cuốn sách xuống và đi một vòng thư viện.&rdquo;</p>
-                  <p class="note-sig"><span>&mdash; Jonah</span> <small>Kệ trinh thám và khoa học viễn tưởng</small></p>
-                </div>
-                <h3 class="pick-title"><a href="book.html?id=nine-days-in-ferrow">Nine Days in Ferrow</a></h3>
-                <p class="pick-author">Sadie Quill</p>
-                <div class="pick-foot">
-                  <span class="price">Còn sách <span>Bìa mềm</span></span>
-                  <button type="button" class="btn-add" data-add="nine-days-in-ferrow" data-format="pb" aria-label="Thêm Nine Days in Ferrow, paperback, to danh sách muốn mượn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v4M10 14h4"/></svg><span class="btn-add-label">Thêm</span></button>
-                </div>
-              </article>
-            </div>
-            <div class="col">
-              <article class="pick reveal reveal-d1">
-                <a class="pick-cover" href="book.html?id=the-badger-who-borrowed-books" tabindex="-1" aria-hidden="true"><div data-cover="the-badger-who-borrowed-books" class="cover cover--arch " data-f="black" style="--bg:#f3d98b;--fg:#2f4a3a;--ac:#2f4a3a;--ts:9.87cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-title"><span>The</span> <span>Badger</span> <span>Who</span> <span>Borrowed</span> <span>Books</span></span><span class="cover-author">Milo Pennington</span></span></div></a>
-                <div class="note">
-                  <p class="note-text">&ldquo;Hãy đọc ở hoạt động cuối tuần; hàng chục trẻ em lắng nghe đến tĩnh lặng. Một cuốn truyện đọc trước giờ ngủ rất hay.&rdquo;</p>
-                  <p class="note-sig"><span>&mdash; Mags</span> <small>Chuyên gia sách thiếu nhi</small></p>
-                </div>
-                <h3 class="pick-title"><a href="book.html?id=the-badger-who-borrowed-books">The Badger Who Borrowed Books</a></h3>
-                <p class="pick-author">Milo Pennington</p>
-                <div class="pick-foot">
-                  <span class="price">Còn sách <span>Bìa mềm</span></span>
-                  <button type="button" class="btn-add" data-add="the-badger-who-borrowed-books" data-format="pb" aria-label="Thêm The Badger Who Borrowed Books, paperback, to danh sách muốn mượn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v4M10 14h4"/></svg><span class="btn-add-label">Thêm</span></button>
-                </div>
-              </article>
-            </div>
-            <div class="col">
-              <article class="pick reveal">
-                <a class="pick-cover" href="book.html?id=the-hedgerow-year" tabindex="-1" aria-hidden="true"><div data-cover="the-hedgerow-year" class="cover cover--blob " data-f="serif" style="--bg:#e7dfc6;--fg:#2f3a28;--ac:#5d6e52;--ts:13.00cqi;--a2:#8fa183;--a3:#c4553a;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-title"><span>The</span> <span>Hedgerow</span> <span>Year</span></span><span class="cover-author">Tobias Greenhalgh</span></span></div></a>
-                <div class="note">
-                  <p class="note-text">&ldquo;Một hàng rào cây, một trăm hai tháng, nay tôi dừng lại trước từng bụi mâm xôi trên đường đi làm. Cuốn sách thay đổi đời tôi một cách yên tĩnh.&rdquo;</p>
-                  <p class="note-sig"><span>&mdash; Theo</span> <small>Thơ và thiên nhiên</small></p>
-                </div>
-                <h3 class="pick-title"><a href="book.html?id=the-hedgerow-year">The Hedgerow Year</a></h3>
-                <p class="pick-author">Tobias Greenhalgh</p>
-                <div class="pick-foot">
-                  <span class="price">Còn sách <span>Bìa mềm</span></span>
-                  <button type="button" class="btn-add" data-add="the-hedgerow-year" data-format="pb" aria-label="Thêm The Hedgerow Year, paperback, to danh sách muốn mượn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v4M10 14h4"/></svg><span class="btn-add-label">Thêm</span></button>
-                </div>
-              </article>
-            </div>
-            <div class="col">
-              <article class="pick reveal reveal-d1">
-                <a class="pick-cover" href="book.html?id=pickled-potted-preserved" tabindex="-1" aria-hidden="true"><div data-cover="pickled-potted-preserved" class="cover cover--awning " data-f="black" style="--bg:#f4ead5;--fg:#3b1d14;--ac:#d9604a;--ts:10.82cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Công thức</span><span class="cover-title"><span>Pickled,</span> <span>Potted,</span> <span>Preserved</span></span><span class="cover-author">Agnes Mulroney</span></span></div></a>
-                <div class="note">
-                  <p class="note-text">&ldquo;Món mứt mận trang 88 đã đáng để đọc cuốn này. Từ tháng Tám, bếp nhà tôi luôn thơm mùi giấm.&rdquo;</p>
-                  <p class="note-sig"><span>&mdash; Ines</span> <small>Lịch sử và ẩm thực</small></p>
-                </div>
-                <h3 class="pick-title"><a href="book.html?id=pickled-potted-preserved">Pickled, Potted, Preserved</a></h3>
-                <p class="pick-author">Agnes Mulroney</p>
-                <div class="pick-foot">
-                  <span class="price">Còn sách <span>Bìa cứng</span></span>
-                  <button type="button" class="btn-add" data-add="pickled-potted-preserved" data-format="hb" aria-label="Thêm Pickled, Potted, Preserved, hardback, to danh sách muốn mượn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v4M10 14h4"/></svg><span class="btn-add-label">Thêm</span></button>
-                </div>
-              </article>
-            </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ============================ EVENTS ============================ -->
-    <section class="section section--paper2" id="events" aria-labelledaria-label="events-title">
+    <section class="section" id="events" aria-labelledaria-label="events-title">
       <div class="container">
         <div class="section-head section-head--row reveal">
           <div>
@@ -513,7 +416,6 @@
                 </dl>
                 <div class="club-actions">
                   <button type="button" class="btn btn-paper" data-add="the-lantern-keepers" data-format="pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v4M10 14h4"/></svg> Thêm cuốn sách vào danh sách<span class="visually-hidden"> (bìa mềm)</span></button>
-                  <a class="btn btn-outline-paper" href="#newsletter">Tham gia câu lạc bộ</a>
                 </div>
                 <details class="club-questions">
                   <summary>Câu hỏi thảo luận <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -530,7 +432,7 @@
             <h3 class="club-next-title">Sắp tới</h3>
             <ol class="club-next">
               <li><div data-cover="what-the-river-kept" class="cover cover--waves " data-f="italic" style="--bg:#2f4a3a;--fg:#f1e6cf;--ac:#9cc3d5;--ts:13.00cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Tiểu thuyết</span><span class="cover-title"><span>What</span> <span>the</span> <span>River</span> <span>Kept</span></span><span class="cover-author">Elspeth Maro</span></span></div><span><span class="club-next-month">Tháng 11</span><a href="book.html?id=what-the-river-kept">What the River Kept</a></span></li>
-              <li><div data-cover="nine-days-in-ferrow" class="cover cover--bigtype " data-f="black" style="--bg:#1c1a19;--fg:#f3ead8;--ac:#d7372f;--ts:16.23cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Trinh thám</span><span class="cover-title"><span>Nine</span> <span>Days</span> <span>in</span> <span>Ferrow</span></span><span class="cover-author">Sadie Quill</span></span></div><span><span class="club-next-month">Tháng 12</span><a href="book.html?id=nine-days-in-ferrow">Nine Days in Ferrow</a></span></li>
+              <li><div data-cover="nine-days-in-ferrow" class="cover cover--bigtype " data-f="black" style="--bg:#1c1a19;--fg:#f3ead8;--ac:#d7372f;--ts:16.23cqi;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Khác</span><span class="cover-title"><span>Nine</span> <span>Days</span> <span>in</span> <span>Ferrow</span></span><span class="cover-author">Sadie Quill</span></span></div><span><span class="club-next-month">Tháng 12</span><a href="book.html?id=nine-days-in-ferrow">Nine Days in Ferrow</a></span></li>
               <li><div data-cover="orbit-of-small-things" class="cover cover--orbit " data-f="wide" style="--bg:#141a33;--fg:#efe8ff;--ac:#f2c14e;--ts:11.00cqi;--a2:#9aa7d9;" aria-hidden="true"><span class="cover-art"></span><span class="cover-text"><span class="cover-kicker">Tiểu thuyết</span><span class="cover-title"><span>Orbit</span> <span>of</span> <span>Small</span> <span>Things</span></span><span class="cover-author">Kenji Harlowe</span></span></div><span><span class="club-next-month">Tháng 1</span><a href="book.html?id=orbit-of-small-things">Orbit of Small Things</a></span></li>
             </ol>
           </div>
@@ -538,164 +440,6 @@
       </div>
     </section>
 
-    <!-- ============================ NEWSLETTER ============================ -->
-    <section class="section section--paper2" id="newsletter" aria-labelledaria-label="letter-title">
-      <div class="container">
-        <div class="letter reveal">
-          <div class="letter-stamp" aria-hidden="true"><span><svg  viewBox="0 0 44 44" aria-hidden="true">
-            <rect width="44" height="44" rx="12" fill="none"/>
-            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
-              <path d="M22 27.3v7"/>
-              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
-            </g>
-            <g fill="#a9bb9c">
-              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
-              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
-              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
-              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
-              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
-            </g>
-          </svg><em>Bản tin</em></span></div>
-          <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-6">
-              <p class="eyebrow">Bản tin thư viện</p>
-              <h2 id="letter-title">Tài liệu mới, sự kiện và chia sẻ từ thủ thư mỗi tuần.</h2>
-              <p>Bản email ngắn gởi định kỳ do thủ thư phụ trách viết. Đây là nơi đầu tiên công bố ấn bản ký tặng và vé tham dự sự kiện.</p>
-              <ul class="letter-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Xem trước ấn bản ký tặng và ấn bản đặc biệt</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Đặt chỗ sự kiện trước khi công bố rộng rãi</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Một gợi ý đọc cùng lời bình chi tiết từ thủ thư</li>
-              </ul>
-            </div>
-            <div class="col-lg-6">
-              <form class="letter-form" data-validate aria-labelledaria-label="letter-title">
-                <div class="form-fields">
-                  <div class="row g-3">
-                    <div class="col-sm-5">
-                      <label class="form-label" for="nl-name">Tên <span class="text-soft fw-normal">(không bắt buộc)</span></label>
-                      <input class="form-control" id="nl-name" name="name" type="text" autocomplete="given-name" data-name-field>
-                    </div>
-                    <div class="col-sm-7">
-                      <label class="form-label" for="nl-email">Địa chỉ email</label>
-                      <input class="form-control" id="nl-email" name="email" type="email" autocomplete="email" required aria-describedaria-label="nl-email-error" data-msg-required="Vui lòng nhập địa chỉ email.">
-                      <span class="form-error" id="nl-email-error" data-error-for="nl-email"></span>
-                    </div>
-                    <div class="col-12">
-                      <fieldset class="interest-list">
-                        <legend>Tôi thường đọc</legend>
-                        <label class="chip-check"><input type="checkbox" name="interest" value="fiction" checked><span>Văn học</span></label>
-                        <label class="chip-check"><input type="checkbox" name="interest" value="crime"><span>Trinh thám</span></label>
-                        <label class="chip-check"><input type="checkbox" name="interest" value="poetry"><span>Thơ</span></label>
-                        <label class="chip-check"><input type="checkbox" name="interest" value="events"><span>Tin tức & Sự kiện</span></label>
-                      </fieldset>
-                    </div>
-                    <div class="col-12">
-                      <button class="btn btn-primary btn-lg w-100" type="submit">Đăng ký <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-                      <p class="form-fine">Một email mỗi tuần. Có thể hủy đăng ký bất cứ lúc nào.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-success" data-success hidden tabindex="-1" role="status">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>
-                  <h3>Bạn đã được thêm vào danh sách<span data-success-name></span>.</h3>
-                  <p>Hãy chờ bản tin vào cuối tuần. Nếu chưa nhận được đến thứ Bảy, vui lòng kiểm tra thư mục thư rác.</p>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ VISIT ============================ -->
-    <section class="section" id="visit" aria-labelledaria-label="visit-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Giới thiệu thư viện</p>
-          <h2 class="section-title" id="visit-title">Ba tầng tại đường Wren</h2>
-          <p class="section-lead">Văn học và tài liệu mới ở tầng trệt, sách thiếu nhi ở tầng hầm và phòng đọc ở tầng trên cùng.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <div class="visit-card reveal">
-              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> Thời gian hoạt động</h3>
-              <p class="open-status" data-open-status>Thứ 2 – Thứ 6: 9:00 – 19:00</p>
-              <table class="hours" data-hours>
-                <tbody>
-                  <tr data-day="1" data-open="9" data-close="19"><th scope="row">Thứ 2</th><td>9:00&ndash;19:00</td></tr>
-                  <tr data-day="2" data-open="9" data-close="19"><th scope="row">Thứ 3</th><td>9:00&ndash;19:00</td></tr>
-                  <tr data-day="3" data-open="9" data-close="19"><th scope="row">Thứ 4</th><td>9:00&ndash;19:00</td></tr>
-                  <tr data-day="4" data-open="9" data-close="21"><th scope="row">Thứ 5</th><td>9:00&ndash;19:00</td></tr>
-                  <tr data-day="5" data-open="9" data-close="19"><th scope="row">Thứ 6</th><td>9:00&ndash;19:00</td></tr>
-                  <tr data-day="6" data-open="9" data-close="19"><th scope="row">Thứ 7</th><td>9:00&ndash;19:00</td></tr>
-                  <tr data-day="0" data-open="11" data-close="17"><th scope="row">Chủ Nhật</th><td>11:00&ndash;17:00</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="visit-card reveal reveal-d1">
-              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 5 4h14l1.5 5M4.5 9v11h15V9M3.5 9h17M9.5 20v-6h5v6"/></svg> Địa chỉ</h3>
-              <ul class="contact-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><strong>Địa chỉ</strong>Thư viện số</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.6l1.9 4.6-2.4 1.5a11 11 0 0 0 4.8 4.8l1.5-2.4L19 14.4V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span><strong>Điện thoại</strong><a href="tel:+15550142270">(555) 014-2270</a></span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span><strong>Email</strong><a href="mailto:hello@example.com">hello@example.com</a></span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 18v2.5M16 18v2.5"/><path d="M8.5 14.5h.01M15.5 14.5h.01" stroke-width="2.4"/></svg><span><strong>Đi đến thư viện</strong>Có thể đến bằng xe buýt số 12 và 31. Bãi đỗ xe đối diện miễn phí sau 18:00.</span></li>
-              </ul>
-            </div>
-          </div>
-          <div class="col-lg-4">
-            <div class="visit-card map-card reveal reveal-d2">
-              <svg class="map" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledaria-label="map-title map-desc">
-              <title id="map-title">Bản đồ khu vực đường Wren và khu vực xung quanh thư viện</title>
-              <desc id="map-desc">Thư viện số nằm trên đường Wren tại góc phố Market Row, đối diện bãi đỗ xe và cách trạm xe buýt Canal Lane hai phút đi bộ.</desc>
-              <rect width="400" height="300" fill="#efe6d3"/>
-              <g fill="#e2d3b8">
-                <rect x="12" y="12" width="120" height="96" rx="6"/><rect x="176" y="12" width="96" height="96" rx="6"/><rect x="306" y="12" width="84" height="96" rx="6"/>
-                <rect x="12" y="152" width="120" height="70" rx="6"/><rect x="306" y="152" width="84" height="136" rx="6"/>
-              </g>
-              <rect x="176" y="152" width="96" height="70" rx="6" fill="#cfdcc4"/>
-              <g fill="#a9bb9c"><circle cx="189" cy="166" r="7"/><circle cx="260" cy="168" r="8"/><circle cx="187" cy="206" r="6"/><circle cx="261" cy="207" r="7"/><circle cx="224" cy="192" r="8"/></g>
-              <path d="M-10 262 C 80 240, 150 290, 240 262 S 360 240, 410 256" fill="none" stroke="#b9ccd6" stroke-width="18" stroke-linecap="round"/>
-              <g fill="none" stroke="#fbf7ee" stroke-linecap="round">
-                <path d="M0 130H400" stroke-width="22"/>
-                <path d="M154 0V240" stroke-width="18"/>
-                <path d="M289 0V300" stroke-width="14"/>
-                <path d="M0 240H300" stroke-width="12"/>
-              </g>
-              <g font-family="Instrument Sans, sans-serif" font-size="10" font-weight="700" fill="#6b5d52" letter-spacing="1.5">
-                <text x="172" y="134">WREN STREET</text>
-                <text x="150" y="60" transform="rotate(-90 150 60)" text-anchor="middle">MARKET ROW</text>
-                <text x="190" y="244">CANAL LANE</text>
-                <text x="224" y="176" font-size="8" fill="#4e6245" text-anchor="middle">ST. ANNE&#8217;S</text>
-                <text x="224" y="208" font-size="8" fill="#4e6245" text-anchor="middle">GARDENS</text>
-              </g>
-              <g>
-                <rect x="190" y="36" width="60" height="44" rx="6" fill="#fbf7ee" stroke="#cbb89a"/>
-                <text x="220" y="64" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="700" fill="#28406e">P</text>
-                <circle cx="96" cy="240" r="9" fill="#28406e"/>
-                <text x="96" y="244" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="700" fill="#fff">B</text>
-              </g>
-              <g transform="translate(118 150)">
-                <ellipse cx="0" cy="2" rx="9" ry="3" fill="rgba(0,0,0,.18)"/>
-                <path d="M0 0c-7-8-13-14-13-21a13 13 0 0 1 26 0c0 7-6 13-13 21Z" fill="#7b1e2c"/>
-                <circle cx="0" cy="-21" r="5" fill="#f5eee1"/>
-              </g>
-              <g transform="translate(40 168)">
-                <rect width="96" height="24" rx="12" fill="#1f1a17"/>
-                <text x="48" y="16" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#f5eee1">Thư viện số</text>
-              </g>
-            </svg>
-              <div class="map-foot">
-                <span>Góc đường Wren và phố Market Row</span>
-                <a class="link-arrow" href="https://maps.google.com/?q=14+Wren+Street" target="_blank" rel="noopener">Chỉ đường <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ============================ RESERVE A SEAT (modal) ============================ -->
@@ -774,31 +518,33 @@
             </a>
           </div>
           <div class="footer-col">
-            <h2>Tìm sách</h2>
-            <ul class="footer-links">
-              <li><a href="shop.html">Tất cả sách</a></li>
-              <li><a href="#new">Sách mới nhập</a></li>
-              <li><a href="shop.html?picks=1">Thủ thư giới thiệu</a></li>
-              <li><a href="shop.html?genre=other">Khác</a></li>
-              <li><a href="shop.html?stock=1">Còn sách</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
             <h2>Thư viện</h2>
             <ul class="footer-links">
               <li><a href="#events">Tin tức & Sự kiện</a></li>
               <li><a href="#book-club">Câu lạc bộ đọc sách</a></li>
-              <li><a href="#newsletter">Bản tin thư viện</a></li>
-              <li><a href="#visit">Giờ mở cửa</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h2>Địa chỉ</h2>
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
             <address class="footer-address">
               Thư viện số<br>
               <a href="tel:+15550142270">(555) 014-2270</a><br>
-              <a href="mailto:hello@example.com">hello@example.com</a><br>
-              Thứ 2 – Thứ 6: 9:00 – 19:00
+              <a href="mailto:hello@example.com">hello@example.com</a>
             </address>
           </div>
         </div>
@@ -829,8 +575,8 @@
           <g fill="#93a687"><ellipse cx="56" cy="66" rx="5" ry="2" transform="rotate(-30 56 66)"/><ellipse cx="66" cy="63" rx="5" ry="2" transform="rotate(25 66 63)"/><ellipse cx="57" cy="74" rx="4.6" ry="1.9" transform="rotate(-25 57 74)"/><ellipse cx="67.5" cy="72" rx="4.4" ry="1.8" transform="rotate(30 67.5 72)"/></g>
         </svg>
         <h3>Danh sách sách muốn mượn đang trống</h3>
-        <p>Hãy bắt đầu từ gợi ý của thủ thư.</p>
-        <a class="btn btn-primary" href="shop.html?picks=1">Xem sách thủ thư giới thiệu</a>
+        <p>Hãy bắt đầu bằng cách tra cứu sách trong danh mục.</p>
+        <a class="btn btn-primary" href="shop.html">Xem danh mục sách</a>
       </div>
     </div>
     <div class="cart-footer" data-cart-footer hidden>

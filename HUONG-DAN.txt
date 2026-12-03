@@ -1,0 +1,35 @@
+QUAN TRỌNG: các file trong gói này KHÔNG chạy một mình. Chúng phải nằm trong thư mục dự án,
+cùng chỗ với index.html, css/style.css, js/data.js, js/store.js, js/main.js. Nếu mở dang-nhap.html
+từ thư mục giải nén của gói này thì trang sẽ thiếu giao diện và đăng nhập không chuyển trang được
+(bản v2 sẽ hiện cảnh báo thay vì im lặng).
+
+ĐĂNG NHẬP VÀ QUÊN MẬT KHẨU – HƯỚNG DẪN ĐƯA VÀO KHO (nhánh nhanh-A)
+
+1. Giải nén file zip này ra một thư mục tạm.
+2. Mở kho trên github.dev (vào trang kho, chọn nhánh nhanh-A, nhấn phím "."), rồi kéo thả:
+   - dang-nhap.html và quen-mat-khau.html  -> thư mục gốc của kho
+   - thư mục css/pages  -> vào thư mục css  (tạo css/pages/auth.css)
+   - thư mục js/pages và js/services -> vào thư mục js
+   Chỉ THÊM file mới, không có file nào ghi đè lên file cũ.
+3. Sửa index.html đúng 2 dòng: trong khối <ul class="navbar-nav mx-lg-auto">,
+   dán hai dòng sau ngay trước thẻ đóng </ul>:
+
+   <li class="nav-item ms-lg-3"><a class="nav-link" href="dang-nhap.html">Đăng nhập</a></li>
+   <li class="nav-item"><a class="nav-link" href="dang-ky.html">Đăng ký</a></li>
+
+4. Mở Source Control, ghi lời nhắn "Thêm đăng nhập và quên mật khẩu", bấm Commit & Push
+   (chỉ đẩy lên nhanh-A, không đẩy lên main).
+5. Kiểm tra bằng Live Server: mở dang-nhap.html và quen-mat-khau.html.
+
+TÀI KHOẢN THỬ (dữ liệu mẫu trong js/data.js, mật khẩu giả)
+   Bạn đọc          a.tv@student.school.edu.vn   Docgia@123   -> index.html
+   Bạn đọc (khóa mượn) c.pv@student.school.edu.vn Docgia@123
+   Thủ thư          hoa.nt@school.edu.vn         Thuthu@123   -> thu-thu.html
+   Quản trị viên    admin@school.edu.vn          Admin@123    -> admin.html
+   Chờ kích hoạt    d.vt@student.school.edu.vn   Docgia@123   -> báo chưa kích hoạt
+   Số điện thoại thử cho quên mật khẩu: 0900000101
+
+LƯU Ý
+   - Bản mẫu không gửi email hoặc SMS thật: mã xác thực hiển thị trên màn hình (khung "MÔ PHỎNG").
+   - Nút Đăng nhập bằng Google chỉ có giao diện, đang vô hiệu hóa.
+   - thu-thu.html, admin.html, dang-ky.html chưa có: các liên kết sẽ báo 404 cho tới khi người phụ trách tạo.

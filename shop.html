@@ -23,7 +23,7 @@
   <header class="site-header" data-header>
     <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
       <div class="container">
-        <a class="brand" href="index.html" aria-label="Thư viện số, home">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
           <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
             <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
             <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -46,11 +46,7 @@
         </a>
 
         <div class="header-actions order-lg-last">
-          <button class="cart-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart" aria-label="Mở danh sách sách muốn mượn" data-cart-button>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-            <span class="cart-count is-empty" data-cart-count aria-hidden="true">0</span>
-          </button>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
             <span class="toggler-bar"></span>
             <span class="toggler-bar"></span>
             <span class="toggler-bar"></span>
@@ -59,29 +55,28 @@
 
         <div class="collapse navbar-collapse" id="main-nav">
           <ul class="navbar-nav mx-lg-auto">
-            <li class="nav-item"><a class="nav-link" href="shop.html" aria-current="page">Tìm sách</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
             <li class="nav-item"><a class="nav-link" href="index.html#new">Sách mới nhập</a></li>
             <li class="nav-item"><a class="nav-link" href="index.html#events">Tin tức & Sự kiện</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#book-club">Câu lạc bộ đọc sách</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#visit">Giới thiệu</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#events">Câu lạc bộ đọc sách</a></li>
+            <li class="nav-item"><a class="nav-link" href="ve-chung-toi.html">Về chúng tôi</a></li>
           </ul>
-          <form class="nav-search" action="shop.html" method="get" role="search">
-            <label class="visually-hidden" for="nav-q">Tìm sách</label>
-            <input id="nav-q" name="q" type="search" placeholder="Tên sách hoặc tác giả" autocomplete="off">
-            <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-          </form>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
         </div>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <section class="page-head" aria-labelledaria-label="shop-title">
+    <section class="page-head" aria-labelledby="shop-title">
       <div class="container">
         <nav aria-label="Breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Tìm sách</li>
+            <li class="breadcrumb-item active" aria-current="page">Tra cứu</li>
           </ol>
         </nav>
         <h1 id="shop-title">Tra cứu tài liệu</h1>
@@ -97,7 +92,7 @@
     <div class="container shop-layout">
       <div class="row gx-xl-5 gy-4">
         <div class="col-lg-3">
-          <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filters" aria-labelledaria-label="filters-title">
+          <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filters" aria-labelledby="filters-title">
             <div class="offcanvas-header">
               <h2 class="offcanvas-title h4 d-lg-none" id="filters-title">Lọc tài liệu</h2>
               <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#filters" aria-label="Close filters"></button>
@@ -133,7 +128,7 @@
                   <button type="button" class="btn btn-primary w-100" data-bs-dismiss="offcanvas" data-bs-target="#filters" data-show-results>Hiển thị kết quả</button>
                 </div>
               </form>
-              <aside class="shop-help" aria-labelledaria-label="help-title">
+              <aside class="shop-help" aria-labelledby="help-title">
                 <h2 id="help-title">Không tìm thấy tài liệu?</h2>
                 <p>Liên hệ thủ thư để được hỗ trợ tìm tài liệu phù hợp.</p>
                 <a class="link-arrow" href="tel:+15550142270">Liên hệ thủ thư <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -196,7 +191,7 @@
       <div class="container">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="index.html" aria-label="Thư viện số, home">
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
               <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
             <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
             <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -217,46 +212,47 @@
                 <span class="brand-sub">Thư viện</span>
               </span>
             </a>
-            <p class="footer-about">Thư viện số phục vụ học tập, giảng dạy, nghiên cứu và đọc mở rộng.</p>
-          </div>
-          <div class="footer-col">
-            <h2>Tìm sách</h2>
-            <ul class="footer-links">
-              <li><a href="shop.html">Tất cả sách</a></li>
-              <li><a href="index.html#new">Sách mới nhập</a></li>
-              <li><a href="shop.html?genre=other">Khác</a></li>
-              <li><a href="shop.html?stock=1">Còn sách</a></li>
-            </ul>
           </div>
           <div class="footer-col">
             <h2>Thư viện</h2>
             <ul class="footer-links">
               <li><a href="index.html#events">Tin tức & Sự kiện</a></li>
               <li><a href="index.html#book-club">Câu lạc bộ đọc sách</a></li>
-              <li><a href="index.html#newsletter">Bản tin thư viện</a></li>
-              <li><a href="index.html#visit">Giờ mở cửa</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h2>Địa chỉ</h2>
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
             <address class="footer-address">
               Thư viện số<br>
               <a href="tel:+15550142270">(555) 014-2270</a><br>
-              <a href="mailto:hello@example.com">hello@example.com</a><br>
-              Thứ Hai – Thứ Sáu: 7:00 – 17:00
+              <a href="mailto:hello@example.com">hello@example.com</a>
             </address>
           </div>
         </div>
         <div class="footer-bottom">
           <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
-          <p class="m-0">Thiết kế mẫu: <a href="https://uicookies.com/">Thư viện template</a></p>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- ============================ BASKET DRAWER ============================ -->
-  <div class="offcanvas offcanvas-end cart-drawer" tabindex="-1" id="cart" aria-labelledaria-label="cart-title">
+  <div class="offcanvas offcanvas-end cart-drawer" tabindex="-1" id="cart" aria-labelledby="cart-title">
     <div class="offcanvas-header">
       <h2 class="offcanvas-title" id="cart-title" tabindex="-1">Sách muốn mượn <span data-cart-heading-count></span></h2>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close danh sách muốn mượn"></button>
@@ -275,8 +271,8 @@
           <g fill="#93a687"><ellipse cx="56" cy="66" rx="5" ry="2" transform="rotate(-30 56 66)"/><ellipse cx="66" cy="63" rx="5" ry="2" transform="rotate(25 66 63)"/><ellipse cx="57" cy="74" rx="4.6" ry="1.9" transform="rotate(-25 57 74)"/><ellipse cx="67.5" cy="72" rx="4.4" ry="1.8" transform="rotate(30 67.5 72)"/></g>
         </svg>
         <h3>Danh sách sách muốn mượn đang trống</h3>
-        <p>Hãy bắt đầu từ gợi ý của thủ thư.</p>
-        <a class="btn btn-primary" href="shop.html?picks=1">Xem sách thủ thư giới thiệu</a>
+        <p>Hãy bắt đầu bằng cách tra cứu sách trong danh mục.</p>
+        <a class="btn btn-primary" href="shop.html">Xem danh mục sách</a>
       </div>
     </div>
     <div class="cart-footer" data-cart-footer hidden>
