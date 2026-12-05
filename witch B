@@ -1,0 +1,24 @@
+* [33m330697c[m[33m ([m[1;31morigin/nhanh-C[m[33m, [m[1;31morigin/nhanh-A[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mnhanh-C[m[33m, [m[1;32mnhanh-A[m[33m)[m Cập nhật thanh điều hướng thư viện
+[31m|[m * [33m8503adc[m Agent host session e67cfed1-e5b6-4fa4-a6df-fb7525230fc7 - turn 2
+[31m|[m * [33mb059850[m Agent host session e67cfed1-e5b6-4fa4-a6df-fb7525230fc7 - turn 2 start
+[31m|[m * [33m93d9ed5[m Agent host session e67cfed1-e5b6-4fa4-a6df-fb7525230fc7 - turn 1
+[31m|[m * [33meab0b99[m Agent host session e67cfed1-e5b6-4fa4-a6df-fb7525230fc7 - turn 1 start
+[31m|[m  [32m\[m 
+[31m|[m   * [33m10f95a7[m Agent host session e67cfed1-e5b6-4fa4-a6df-fb7525230fc7 - baseline checkpoint
+[31m|[m * [33me35191a[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mnhanh-B[m[33m, [m[1;31morigin/nhanh-B[m[33m)[m merge
+[31m|[m *   [33m5599626[m Merge remote-tracking branch 'origin/nhanh-A' into nhanh-B
+[31m|[m [34m|[m[31m\[m  
+[31m|[m [34m|[m[31m/[m  
+[31m|[m[31m/[m[34m|[m   
+* [34m|[m [33m9c5474d[m dang nhạp dang ky da
+* [34m|[m [33m93d706e[m sửa
+* [34m|[m [33m8433d8f[m dang nhap dăng ký
+[35m|[m * [33m8eb0066[m feat(book): nối trang chi tiết sách với LibraryServices (nhanh-B)
+[35m|[m * [33m6e63c4c[m feat(shop): nối trang tìm kiếm với LibraryServices (nhanh-B)
+[35m|[m * [33me554e98[m feat(services): thêm khối tìm sách, chi tiết sách, đăng ký (nhanh-B)
+[35m|[m [35m|[m * [33mf68453b[m Agent host session 35995d14-a633-47d9-beef-41204648ee11 - turn 1
+[35m|[m [35m|[m * [33m59bcf3f[m Agent host session 35995d14-a633-47d9-beef-41204648ee11 - turn 1 start
+[35m|[m [35m|[m * [33m4d2e8e5[m Agent host session 35995d14-a633-47d9-beef-41204648ee11 - baseline checkpoint
+[35m|[m [35m|[m   * [33m05ac98f[m Agent host session e09b4b97-6ede-4b70-9637-dc82b5a4ad4e - baseline checkpoint
+[35m|[m [35m|[m     * [33m5d4838b[m Agent host session 27f2d1ba-99aa-4fce-ba3a-2be82d72e58b - baseline checkpoint
+[35m|[m [35m|[m * [33med1bde7[m Agent host session 0c25677c-b780-4062-8149-de01a374f65f - turn 11
