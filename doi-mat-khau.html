@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đổi mật khẩu – Thư viện số</title>
+<meta name="description" content="Đổi mật khẩu tài khoản bạn đọc.">
+<meta name="theme-color" content="#f5eee1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/auth.css">
+<link rel="stylesheet" href="css/pages/tai-khoan.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+<header class="site-header" data-header>
+  <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+          <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+            <path d="M22 27.3v7"/>
+            <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+          </g>
+          <g fill="#a9bb9c">
+            <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+            <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+            <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+            <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+            <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+          </g>
+        </svg>
+        <span><span class="brand-name">Thư viện số</span><span class="brand-sub">Thư viện</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+        <span class="toggler-bar"></span>
+        <span class="toggler-bar"></span>
+        <span class="toggler-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav mx-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+          <li class="nav-item"><a class="nav-link" href="dang-ky-the.html">Thẻ thư viện</a></li>
+          <li class="nav-item"><a class="nav-link" href="ho-so.html">Hồ sơ cá nhân</a></li>
+        </ul>
+        <div class="header-auth" aria-label="Tài khoản">
+          <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+          <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="auth-page account-page">
+  <section class="section">
+    <div class="container">
+      <div class="account-wrap">
+        <div class="account-head">
+          <p class="eyebrow">Tài khoản</p>
+          <h1 class="account-title" tabindex="-1">Đổi mật khẩu</h1>
+          <p class="account-lead">Nhập mật khẩu hiện tại và chọn mật khẩu mới cho tài khoản của bạn.</p>
+        </div>
+        <section class="account-card" aria-labelledby="pw-title">
+          <h2 class="account-h2" id="pw-title">Thông tin mật khẩu</h2>
+          <div class="auth-alert" id="pw-alert" role="alert" hidden></div>
+          <form id="pw-form" novalidate>
+            <div class="row g-3">
+              <div class="col-md-4"><div class="mb-3">
+                <label class="form-label" for="pw-current">Mật khẩu hiện tại</label>
+                <div class="auth-pass">
+                  <input class="form-control" id="pw-current" type="password" autocomplete="current-password" required aria-describedby="pw-current-error">
+                  <button type="button" class="auth-toggle" aria-controls="pw-current" aria-pressed="false" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+                </div>
+                <span class="form-error" id="pw-current-error"></span>
+              </div></div>
+              <div class="col-md-4"><div class="mb-3">
+                <label class="form-label" for="pw-next">Mật khẩu mới</label>
+                <div class="auth-pass">
+                  <input class="form-control" id="pw-next" type="password" autocomplete="new-password" required aria-describedby="pw-next-error">
+                  <button type="button" class="auth-toggle" aria-controls="pw-next" aria-pressed="false" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+                </div>
+                <span class="form-error" id="pw-next-error"></span>
+              </div></div>
+              <div class="col-md-4"><div class="mb-3">
+                <label class="form-label" for="pw-confirm">Nhập lại mật khẩu mới</label>
+                <div class="auth-pass">
+                  <input class="form-control" id="pw-confirm" type="password" autocomplete="new-password" required aria-describedby="pw-confirm-error">
+                  <button type="button" class="auth-toggle" aria-controls="pw-confirm" aria-pressed="false" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+                </div>
+                <span class="form-error" id="pw-confirm-error"></span>
+              </div></div>
+            </div>
+            <p class="form-fine mt-0 mb-3">Mật khẩu mới từ 8 ký tự, gồm cả chữ và số.</p>
+            <button class="btn btn-primary" type="submit">Đổi mật khẩu</button>
+            <a class="btn btn-outline-ink ms-2" href="ho-so.html">Quay lại hồ sơ</a>
+          </form>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services/ho-so.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account-nav.js"></script>
+<script src="js/pages/doi-mat-khau.js"></script>
+</body>
+</html>

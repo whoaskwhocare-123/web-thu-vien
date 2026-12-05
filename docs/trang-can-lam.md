@@ -37,7 +37,8 @@ Mỗi dòng: tên file, lấy khung từ trang nào của template, thành phầ
 | File | Thành phần |
 |---|---|
 | `dang-ky-the.html` | Form bổ sung thông tin, nêu phí 20.000đ, trạng thái yêu cầu thẻ (mục 9) |
-| `ho-so.html` | Thông tin cá nhân, đổi mật khẩu, thẻ thư viện kèm mã QR giả |
+| `ho-so.html` | Thông tin cá nhân, liên kết đổi mật khẩu, thẻ thư viện kèm mã QR giả |
+| `doi-mat-khau.html` | Đổi mật khẩu, xác nhận mật khẩu mới (mục 1) |
 | `sach-dang-muon.html` | Sách đang mượn và hạn trả, nút Gia hạn (mục 6), yêu cầu đang chờ nhận (mục 4), lịch sử mượn trả |
 | `vi-pham.html` | Số lỗi n/3, danh sách khoản phạt, hạn nộp, hướng dẫn nộp tại quầy hoặc QR (mục 8) |
 | `thong-bao.html` | Danh sách thông báo của tôi (mục 10) |

@@ -1,0 +1,20 @@
+HỒ SƠ CÁ NHÂN VÀ ĐĂNG KÝ THẺ THƯ VIỆN - HƯỚNG DẪN ĐƯA VÀO KHO
+
+Giải nén vào ĐÚNG thư mục gốc của dự án (cùng chỗ với index.html). Chỉ THÊM file mới, không ghi đè file cũ:
+  dang-ky-the.html            trang đăng ký thẻ và xem trạng thái yêu cầu
+  ho-so.html                  trang hồ sơ: sửa họ tên, số điện thoại; đổi mật khẩu; xem thẻ
+  css/pages/tai-khoan.css
+  js/services/ho-so.js        nghiệp vụ (HoSo.requestCard, updateProfile, changePassword...)
+  js/account-nav.js           đổi Đăng ký/Đăng nhập thành menu tên người dùng khi đã đăng nhập
+  js/pages/dang-ky-the.js
+  js/pages/ho-so.js
+
+Sửa tay 1 chỗ trong các trang CŨ (không bắt buộc):
+  - Menu "Dịch vụ > Thẻ thư viện" đang trỏ dang-ky.html (đó là đăng ký TÀI KHOẢN). Đổi thành dang-ky-the.html.
+  - Để menu hiện tên người dùng ở các trang khác, thêm trước </body>:
+      <script src="js/data.js"></script><script src="js/store.js"></script><script src="js/account-nav.js"></script>
+
+Thử nhanh: đăng nhập a.tv@student.school.edu.vn / Docgia@123 rồi mở ho-so.html.
+Muốn thử form đăng ký thẻ: đăng ký tài khoản mới, kích hoạt, đăng nhập, mở dang-ky-the.html.
+Muốn thử các trạng thái: sửa trường status của thẻ trong localStorage (khóa thuvien_db_v1),
+thêm approvedAt khi đặt "Chờ nhận thẻ" (quá 7 ngày sẽ tự hủy theo mục 9 của docs/quy-tac.md).

@@ -1,0 +1,136 @@
+/* Kiểu riêng cho các trang bạn đọc đã đăng nhập: dang-ky-the.html, ho-so.html.
+   Mọi quy tắc nằm trong .account-page nên không ảnh hưởng trang khác.
+   Dùng lại .auth-alert, .form-error, .form-fine, .auth-pass, .auth-toggle từ css/pages/auth.css
+   (auth.css đã giới hạn trong .auth-page, nên các trang này mang cả hai lớp auth-page và account-page). */
+.account-page .account-wrap { max-width: 880px; margin: 0 auto; }
+.account-page .account-wrap--wide { max-width: 1080px; }
+.account-page .account-head { margin-bottom: 1.75rem; }
+.account-page .account-title {
+  margin: .25rem 0 .5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--ink);
+}
+.account-page .account-title:focus { outline: none; }
+.account-page .account-lead { margin: 0; color: var(--ink-3); max-width: 60ch; }
+
+.account-page .account-grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .account-page .account-grid--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+.account-page .account-card {
+  padding: 1.5rem 1.4rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+@media (min-width: 576px) { .account-page .account-card { padding: 1.9rem 2rem; } }
+.account-page .account-h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+.account-page .account-note { margin: 1rem 0; color: var(--ink-2); }
+.account-page .account-fee {
+  margin: 0 0 1.25rem;
+  padding: .7rem 1rem;
+  background: var(--primary-tint);
+  border-radius: var(--radius-sm);
+  color: var(--primary-2);
+  font-weight: 600;
+}
+.account-page .card-request-form {
+  display: grid;
+  gap: 0 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.account-page .card-request-form > .mb-3,
+.account-page .card-request-form > .mb-4 { min-width: 0; }
+.account-page .card-request-form .mb-3,
+.account-page .card-request-form .mb-4 { margin-bottom: 1rem !important; }
+.account-page .card-request-submit,
+.account-page .card-request-note { grid-column: 1 / -1; }
+.account-page .card-request-note { margin: 0; }
+.account-page .password-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.account-page .password-link-card .account-h2 { margin: 0; }
+.account-page .password-link-card p { margin: 0 auto 0 0; color: var(--ink-3); }
+
+@media (min-width: 576px) {
+  .account-page .card-request-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .account-page .card-request-form .form-row-2 { display: contents; }
+}
+@media (min-width: 900px) {
+  .account-page .card-request-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+  .account-page .password-link-card { align-items: flex-start; flex-direction: column; }
+}
+
+/* Danh sách nhãn - giá trị */
+.account-page .account-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .45rem 1.25rem; margin: 0; }
+.account-page .account-dl dt { color: var(--ink-3); font-weight: 500; }
+.account-page .account-dl dd { margin: 0; color: var(--ink); font-weight: 600; word-break: break-word; }
+@media (max-width: 420px) {
+  .account-page .account-dl { grid-template-columns: 1fr; gap: 0; }
+  .account-page .account-dl dd { margin-bottom: .6rem; }
+}
+
+/* Biểu mẫu */
+.account-page .form-row-2 { display: grid; gap: 0 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 576px) { .account-page .form-row-2 { grid-template-columns: 1fr 1fr; } }
+.account-page .form-control[readonly] { background: var(--paper-2); color: var(--ink-3); cursor: not-allowed; }
+.account-page .photo-preview {
+  display: block; width: 96px; height: 96px; margin-top: .6rem;
+  object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line);
+}
+.account-page .auth-alert { margin-bottom: 1rem; }
+.account-page form.is-locked { opacity: .6; }
+.account-page .locked-note {
+  margin: 0 0 1rem; padding: .75rem 1rem;
+  background: var(--paper-2); border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm); font-weight: 600; color: var(--ink-2);
+}
+
+/* Nhãn trạng thái thẻ */
+.account-page .card-badge {
+  display: inline-block; padding: .2rem .8rem; border-radius: 999px;
+  font-size: .85rem; font-weight: 700; border: 1px solid transparent; white-space: nowrap;
+}
+.account-page .card-badge--review { background: var(--paper-3); color: var(--ink-2); border-color: var(--line-2); }
+.account-page .card-badge--wait { background: #f7ecd2; color: #7a5410; border-color: #e6d2a0; }
+.account-page .card-badge--ok { background: var(--sage-tint); color: var(--sage-2); border-color: #c9d6bd; }
+.account-page .card-badge--bad { background: #fbe9e7; color: #b3261e; border-color: #f2c4bf; }
+.account-page .account-badge-row { margin: 0 0 1rem; }
+
+/* Ba bước làm thẻ */
+.account-page .card-steps { display: grid; gap: .6rem; margin: 0 0 .5rem; padding: 0; list-style: none; counter-reset: step; }
+.account-page .card-steps li {
+  position: relative; padding: .7rem 1rem .7rem 3rem;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--paper); counter-increment: step; color: var(--ink-3);
+}
+.account-page .card-steps li::before {
+  content: counter(step); position: absolute; left: .85rem; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--paper-3); color: var(--ink-2); font-weight: 700; font-size: .85rem;
+}
+.account-page .card-steps li.is-done { color: var(--sage-2); background: var(--sage-tint); border-color: #c9d6bd; }
+.account-page .card-steps li.is-done::before { content: "✓"; background: var(--sage-2); color: #fff; }
+.account-page .card-steps li.is-current { color: var(--ink); background: var(--primary-tint); border-color: #e6c6bd; }
+.account-page .card-steps li.is-current::before { background: var(--primary); color: #fff; }
+.account-page .card-step-name { display: block; font-weight: 700; }
+.account-page .card-step-note { display: block; font-size: .85rem; }
+
+/* Thẻ thư viện và mã QR giả */
+.account-page .card-view { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.account-page .card-qr { display: grid; justify-items: center; gap: .35rem; }
+.account-page .qr { width: 128px; height: 128px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); }
+.account-page .card-qr-note { font-size: .75rem; color: var(--ink-3); }

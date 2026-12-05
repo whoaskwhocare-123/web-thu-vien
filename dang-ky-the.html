@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký thẻ thư viện – Thư viện số</title>
+<meta name="description" content="Gửi yêu cầu cấp thẻ thư viện và theo dõi trạng thái xử lý.">
+<meta name="theme-color" content="#f5eee1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/auth.css">
+<link rel="stylesheet" href="css/pages/tai-khoan.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+          <span>
+            <span class="brand-name">Thư viện số</span>
+            <span class="brand-sub">Thư viện</span>
+          </span>
+        </a>
+
+        <div class="header-actions order-lg-last">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Thanh toán phạt</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#events">Danh sách tin</a></li>
+                <li><a class="dropdown-item" href="index.html#events">Bài viết</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="docs/quy-tac.md">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="ve-chung-toi.html">Về thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Giờ mở cửa, vị trí</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Liên hệ</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+<main id="main" class="auth-page account-page">
+<section class="section">
+<div class="container">
+<div class="account-wrap account-wrap--wide">
+<div class="account-head">
+<p class="eyebrow">Thẻ thư viện</p>
+<h1 class="account-title" tabindex="-1">Đăng ký thẻ thư viện</h1>
+<p class="account-lead">Cần có thẻ đang hoạt động để mượn sách. Gửi yêu cầu tại đây, thủ thư duyệt rồi bạn đến quầy nhận thẻ.</p>
+</div>
+
+<div class="auth-alert" id="ct-alert" role="alert" hidden></div>
+
+<div class="account-grid">
+<section class="account-card card-application" aria-labelledby="ct-form-title">
+<h2 class="account-h2" id="ct-form-title">Thông tin đăng ký</h2>
+<p class="account-fee">Phí làm thẻ: <span id="ct-fee">20.000đ</span>, nộp khi nhận thẻ tại quầy.</p>
+<p class="locked-note" id="ct-locked" role="status" hidden></p>
+<button class="btn btn-outline-ink mb-3" id="ct-status-open" type="button" data-bs-toggle="modal" data-bs-target="#ct-status-modal" hidden>Xem trạng thái thẻ</button>
+
+<form id="ct-form" class="card-request-form" novalidate>
+<div class="mb-3">
+<label class="form-label" for="ct-name">Họ và tên</label>
+<input class="form-control" id="ct-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="ct-name-error">
+<span class="form-error" id="ct-name-error"></span>
+</div>
+
+<div class="form-row-2">
+<div class="mb-3">
+<label class="form-label" for="ct-birthDate">Ngày sinh</label>
+<input class="form-control" id="ct-birthDate" name="birthDate" type="date" min="1920-01-01" autocomplete="bday" required aria-describedby="ct-birthDate-error">
+<span class="form-error" id="ct-birthDate-error"></span>
+</div>
+<div class="mb-3">
+<label class="form-label" for="ct-gender">Giới tính</label>
+<select class="form-select" id="ct-gender" name="gender" required aria-describedby="ct-gender-error">
+<option value="">Chọn giới tính</option>
+<option value="Nam">Nam</option>
+<option value="Nữ">Nữ</option>
+<option value="Khác">Khác</option>
+</select>
+<span class="form-error" id="ct-gender-error"></span>
+</div>
+</div>
+
+<div class="mb-3">
+<label class="form-label" for="ct-hometown">Quê quán</label>
+<input class="form-control" id="ct-hometown" name="hometown" type="text" maxlength="100" autocomplete="address-level1" placeholder="Ví dụ: Nam Định" required aria-describedby="ct-hometown-error">
+<span class="form-error" id="ct-hometown-error"></span>
+</div>
+
+<div class="mb-3">
+<label class="form-label" for="ct-phone">Số điện thoại</label>
+<input class="form-control" id="ct-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0900000000" required aria-describedby="ct-phone-error">
+<span class="form-error" id="ct-phone-error"></span>
+</div>
+
+<div class="form-row-2">
+<div class="mb-3">
+<label class="form-label" for="ct-readerType">Loại bạn đọc</label>
+<select class="form-select" id="ct-readerType" name="readerType" required aria-describedby="ct-readerType-error">
+<option value="">Chọn loại bạn đọc</option>
+<option value="Sinh viên">Sinh viên</option>
+<option value="Giảng viên">Giảng viên</option>
+</select>
+<span class="form-error" id="ct-readerType-error"></span>
+</div>
+<div class="mb-3">
+<label class="form-label" for="ct-studentCode">Mã sinh viên / giảng viên</label>
+<input class="form-control" id="ct-studentCode" name="studentCode" type="text" maxlength="30" autocomplete="off" required aria-describedby="ct-studentCode-error">
+<span class="form-error" id="ct-studentCode-error"></span>
+</div>
+</div>
+
+<div class="mb-4">
+<label class="form-label" for="ct-photo">Ảnh thẻ <span class="text-muted">(không bắt buộc)</span></label>
+<input class="form-control" id="ct-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="ct-photo-hint ct-photo-error">
+<span class="form-fine" id="ct-photo-hint">JPG, PNG hoặc WebP, tối đa 5 MB. Ảnh được thu nhỏ trước khi lưu.</span>
+<span class="form-error" id="ct-photo-error"></span>
+<img class="photo-preview" id="ct-photo-preview" alt="Ảnh thẻ đã chọn" hidden>
+</div>
+
+<button class="btn btn-primary btn-lg card-request-submit" type="submit">Gửi yêu cầu đăng ký thẻ</button>
+<p class="form-fine card-request-note">Khi gửi, thẻ chuyển sang trạng thái Chờ duyệt. Bản mẫu không gửi thông báo thật.</p>
+</form>
+</section>
+
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<div class="modal fade" id="ct-status-modal" tabindex="-1" aria-labelledby="ct-status-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="ct-status-title">Trạng thái yêu cầu thẻ</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+      </div>
+      <div class="modal-body" id="ct-status"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+    <div class="footer-shelf" aria-hidden="true">
+      <div class="spines" data-spines></div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid" id="visit">
+          <div>
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+              <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+              <span>
+                <span class="brand-name">Thư viện số</span>
+                <span class="brand-sub">Thư viện</span>
+              </span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h2>Thư viện</h2>
+            <ul class="footer-links">
+              <li><a href="index.html#events">Tin tức & Sự kiện</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
+            <address class="footer-address">
+              Thư viện số<br>
+              <a href="tel:+15550142270">(555) 014-2270</a><br>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services/ho-so.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account-nav.js"></script>
+<script src="js/pages/dang-ky-the.js"></script>
+</body>
+</html>
