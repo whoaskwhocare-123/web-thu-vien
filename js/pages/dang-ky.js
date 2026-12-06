@@ -3,7 +3,12 @@
 
   var card = document.querySelector("[data-auth-card]");
   var registerForm = document.getElementById("register-form");
-  if (!card || !registerForm || !window.TaiKhoan) return;
+  if (!window.TaiKhoan) return;
+
+  if (!card || !registerForm) {
+    initStandaloneRegistration();
+    return;
+  }
   window.__registerReady = true;
 
   var panels = document.querySelectorAll("[data-auth-panel]");
@@ -84,8 +89,8 @@
   }
 
   function showDemo(demo) {
-    demoBox.hidden = !demo;
-    demoCode.textContent = demo ? demo.code : "";
+    demoBox.hidden = true;
+    demoCode.textContent = "";
   }
 
   function startCountdown(seconds) {
@@ -103,13 +108,13 @@
     }, 1000);
   }
 
-  registerForm.addEventListener("submit", function (event) {
+  registerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     clearAlert();
 
     if (!activation.hidden) {
       setError(codeInput, "");
-      var activationResult = TaiKhoan.activate(pendingEmail, codeInput.value);
+      var activationResult = await TaiKhoan.activate(pendingEmail, codeInput.value);
       if (!activationResult.ok) {
         setError(codeInput, activationResult.msg);
         codeInput.focus();
@@ -123,7 +128,7 @@
 
     if (success.hidden === false) return;
     clearFieldErrors();
-    var result = TaiKhoan.register(nameInput.value, emailInput.value, passwordInput.value, confirmInput.value);
+    var result = await TaiKhoan.register(nameInput.value, emailInput.value, passwordInput.value, confirmInput.value);
     if (!result.ok) {
       var invalidInput = {
         name: nameInput,
@@ -140,28 +145,34 @@
       return;
     }
 
+    if (!result.data.needsConfirmation) {
+      details.hidden = true;
+      success.hidden = false;
+      return;
+    }
+
     pendingEmail = result.data.email;
     activationEmail.textContent = pendingEmail;
-    showDemo(result.data.demo);
+    showDemo(null);
     details.hidden = true;
     activation.hidden = false;
     codeInput.value = "";
-    startCountdown(result.data.wait);
+    startCountdown(60);
     codeInput.focus();
   });
 
-  resendButton.addEventListener("click", function () {
+  resendButton.addEventListener("click", async function () {
     clearAlert();
     setError(codeInput, "");
-    var result = TaiKhoan.requestCode(pendingEmail, "activate");
+    var result = await TaiKhoan.requestCode(pendingEmail, "activate");
     if (!result.ok) {
       showAlert("error", result.msg);
-      if (result.wait) startCountdown(result.wait);
+      if (result.data && result.data.wait) startCountdown(result.data.wait);
       return;
     }
-    showDemo(result.demo);
-    startCountdown(result.wait);
-    showAlert("success", "Đã tạo mã kích hoạt mới.");
+    showDemo(null);
+    startCountdown(result.data.wait);
+    showAlert("success", result.msg);
   });
 
   backButton.addEventListener("click", function () {
@@ -175,4 +186,142 @@
 
   var search = new URLSearchParams(window.location.search);
   setMode(search.get("mode") === "register" ? "register" : "login", false);
+
+  function initStandaloneRegistration() {
+    var form = document.getElementById("rg-form");
+    if (!form) return;
+    window.__registerReady = true;
+    var name = document.getElementById("rg-name");
+    var email = document.getElementById("rg-email");
+    var password = document.getElementById("rg-pass");
+    var confirm = document.getElementById("rg-pass2");
+    var studentCode = document.getElementById("rg-code");
+    var activationEmail = document.getElementById("ac-email");
+    var code = document.getElementById("ac-code");
+    var activationForm = document.getElementById("ac-verify");
+    var sendForm = document.getElementById("ac-send");
+    var done = document.getElementById("rg-done");
+    var alertBox = document.getElementById("rg-alert");
+    var pendingEmail = "";
+    var timer = null;
+
+    function errorFor(input, message) {
+      var error = document.getElementById(input.id + "-error");
+      if (error) error.textContent = message || "";
+      input.classList.toggle("is-invalid", !!message);
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+    function alert(type, message) {
+      alertBox.className = "auth-alert auth-alert--" + type;
+      alertBox.textContent = message;
+      alertBox.hidden = false;
+    }
+    function clearAlert() { alertBox.hidden = true; alertBox.textContent = ""; }
+    function showActivation(value) {
+      pendingEmail = value;
+      document.getElementById("ac-sent").textContent =
+        "Mã xác thực đã được gửi đến " + pendingEmail + ". Hãy kiểm tra hộp thư và nhập mã 6 chữ số.";
+      activationForm.hidden = false;
+      sendForm.hidden = true;
+      form.hidden = true;
+      code.value = "";
+      code.focus();
+    }
+    function startCountdown(seconds) {
+      window.clearInterval(timer);
+      var remaining = seconds;
+      var resend = document.getElementById("ac-resend");
+      function update() {
+        resend.disabled = remaining > 0;
+        resend.textContent = remaining > 0 ? "Gửi lại mã (" + remaining + " giây)" : "Gửi lại mã";
+      }
+      update();
+      timer = window.setInterval(function () {
+        remaining -= 1;
+        update();
+        if (remaining <= 0) window.clearInterval(timer);
+      }, 1000);
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      clearAlert();
+      [name, email, password, confirm, studentCode].forEach(function (input) { errorFor(input, ""); });
+      var result = await TaiKhoan.register(name.value, email.value, password.value, confirm.value, studentCode.value);
+      if (!result.ok) {
+        var invalid = { name: name, email: email, password: password, confirm: confirm }[result.field];
+        if (invalid) {
+          errorFor(invalid, result.msg);
+          invalid.focus();
+        } else alert("error", result.msg);
+        return;
+      }
+      if (!result.data.needsConfirmation) {
+        form.hidden = true;
+        done.hidden = false;
+        return;
+      }
+      showActivation(result.data.email);
+      startCountdown(60);
+    });
+
+    sendForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      clearAlert();
+      errorFor(activationEmail, "");
+      var result = await TaiKhoan.requestCode(activationEmail.value, "activate");
+      if (!result.ok) {
+        errorFor(activationEmail, result.msg);
+        activationEmail.focus();
+        return;
+      }
+      showActivation(activationEmail.value.trim().toLowerCase());
+      startCountdown(result.data.wait);
+    });
+
+    activationForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      clearAlert();
+      errorFor(code, "");
+      var result = await TaiKhoan.activate(pendingEmail, code.value);
+      if (!result.ok) {
+        errorFor(code, result.msg);
+        code.focus();
+        return;
+      }
+      window.clearInterval(timer);
+      activationForm.hidden = true;
+      done.hidden = false;
+    });
+
+    document.getElementById("ac-resend").addEventListener("click", async function () {
+      clearAlert();
+      var result = await TaiKhoan.requestCode(pendingEmail, "activate");
+      if (!result.ok) {
+        alert("error", result.msg);
+        return;
+      }
+      startCountdown(result.data.wait);
+      alert("success", result.msg);
+    });
+
+    document.getElementById("rg-to-activate").addEventListener("click", function () {
+      form.hidden = true;
+      activationForm.hidden = true;
+      sendForm.hidden = false;
+      activationEmail.focus();
+    });
+    document.getElementById("ac-back-register").addEventListener("click", function () {
+      sendForm.hidden = true;
+      form.hidden = false;
+      name.focus();
+    });
+    document.getElementById("ac-back").addEventListener("click", function () {
+      window.clearInterval(timer);
+      activationForm.hidden = true;
+      sendForm.hidden = false;
+      activationEmail.value = pendingEmail;
+      activationEmail.focus();
+    });
+  }
 })();

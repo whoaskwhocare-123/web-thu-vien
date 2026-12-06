@@ -115,7 +115,7 @@
 <span class="form-error" id="fp-ident-error"></span>
 </div>
 <button class="btn btn-primary btn-lg w-100" type="submit">Gửi mã xác thực</button>
-<p class="form-fine">Bản mẫu: hệ thống không gửi email hoặc SMS thật.</p>
+<p class="form-fine">Mã demo chỉ hiện khi chế độ demo được bật ở Edge Function.</p>
 <p class="auth-switch"><a href="dang-nhap.html">Quay lại đăng nhập</a></p>
 </form>
 
@@ -123,8 +123,8 @@
 <form id="fp-step2" novalidate hidden aria-labelledby="fp-title" onsubmit="if(!window.__forgotReady){event.preventDefault();alert('Chưa tải được các tệp script của trang (js/data.js, js/store.js, js/pages). Hãy kiểm tra đường dẫn thư mục và mở trang bằng Live Server.');}">
 <p class="auth-lead" id="fp-sent"></p>
 <div class="auth-demo" id="fp-demo" role="status" hidden>
-<span class="auth-demo-label">MÔ PHỎNG (BẢN MẪU)</span>
-Hệ thống chưa gửi email hoặc SMS thật. Mã xác thực của bạn là:
+<span class="auth-demo-label">MÃ XÁC THỰC DEMO – EMAIL/SMS CHƯA ĐƯỢC GỬI THẬT</span>
+Mã xác thực của bạn là:
 <strong class="auth-demo-code" id="fp-demo-code"></strong>
 <p class="auth-demo-meta" id="fp-demo-meta"></p>
 </div>
@@ -249,6 +249,8 @@ Hệ thống chưa gửi email hoặc SMS thật. Mã xác thực của bạn l�
   </footer>
 
 <script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
 <script src="js/services/tai-khoan.js"></script>

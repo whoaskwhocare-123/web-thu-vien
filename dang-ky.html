@@ -167,14 +167,8 @@
 <!-- Bước 2: nhập mã kích hoạt -->
 <form id="ac-verify" novalidate hidden aria-labelledby="rg-title" onsubmit="if(!window.__registerReady){event.preventDefault();alert('Chưa tải được các tệp script của trang (js/data.js, js/store.js, js/pages). Hãy kiểm tra đường dẫn thư mục và mở trang bằng Live Server.');}">
 <p class="auth-lead" id="ac-sent"></p>
-<div class="auth-demo" id="rg-demo" role="status" hidden>
-<span class="auth-demo-label">MÔ PHỎNG (BẢN MẪU)</span>
-Hệ thống chưa gửi email thật. Mã kích hoạt của bạn là:
-<strong class="auth-demo-code" id="rg-demo-code"></strong>
-<p class="auth-demo-meta" id="rg-demo-meta"></p>
-</div>
 <div class="mb-3">
-<label class="form-label" for="ac-code">Mã kích hoạt (6 chữ số)</label>
+<label class="form-label" for="ac-code">Mã xác thực từ email (6 chữ số)</label>
 <input class="form-control" id="ac-code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required aria-describedby="ac-code-error">
 <span class="form-error" id="ac-code-error"></span>
 </div>
@@ -267,10 +261,13 @@ Hệ thống chưa gửi email thật. Mã kích hoạt của bạn là:
   </footer>
 
 <script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
 <script src="js/services/tai-khoan.js"></script>
 <script src="js/main.js"></script>
+<script src="js/password-toggle.js"></script>
 <script src="js/pages/dang-ky.js"></script>
 </body>
 </html>

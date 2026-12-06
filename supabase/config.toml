@@ -1,0 +1,2 @@
+[functions.password-otp]
+verify_jwt = false

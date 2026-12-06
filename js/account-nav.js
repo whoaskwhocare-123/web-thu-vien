@@ -4,7 +4,9 @@
 (function () {
   "use strict";
 
-  var user = window.Auth && window.Auth.current();
+  if (!window.Auth) return;
+  window.Auth.ready.then(function () {
+  var user = window.Auth.current();
   if (!user) return;
 
   var list = document.querySelector("#main-nav .navbar-nav");
@@ -35,14 +37,17 @@
     esc(user.name) + "</button>" +
     '<ul class="dropdown-menu dropdown-menu-end">' +
     '<li><a class="dropdown-item" href="ho-so.html"' + current("ho-so.html") + ">Hồ sơ cá nhân</a></li>" +
+    '<li><a class="dropdown-item" href="doi-mat-khau.html"' + current("doi-mat-khau.html") + ">Đổi mật khẩu</a></li>" +
     '<li><a class="dropdown-item" href="dang-ky-the.html"' + current("dang-ky-the.html") + ">Thẻ thư viện của tôi</a></li>" +
     '<li><hr class="dropdown-divider"></li>' +
     '<li><button class="dropdown-item" type="button" data-logout>Đăng xuất</button></li>' +
     "</ul>";
   list.appendChild(li);
 
-  li.querySelector("[data-logout]").addEventListener("click", function () {
-    window.Auth.logout();
+  li.querySelector("[data-logout]").addEventListener("click", async function () {
+    var result = await window.Auth.logout();
+    if (!result.ok) window.alert(result.msg);
     window.location.href = "index.html";
+  });
   });
 })();

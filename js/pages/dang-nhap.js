@@ -1,9 +1,9 @@
-/* Trang đăng nhập: giao diện dùng Auth (js/store.js) cho nghiệp vụ xác thực. */
+/* Trang đăng nhập: xác thực qua Supabase Auth. */
 (function () {
   "use strict";
   var form = document.getElementById("login-form");
   if (!form || !window.Auth) return;
-  window.__authReady = true; // báo cho form biết script đã nạp đủ (xem thuộc tính onsubmit trong dang-nhap.html)
+  window.__authReady = true;
 
   var email = document.getElementById("login-email");
   var pass = document.getElementById("login-password");
@@ -18,60 +18,76 @@
     alertBox.hidden = false;
   }
   function clearAlert() { alertBox.hidden = true; alertBox.textContent = ""; }
-  function mark(el, on) {
-    el.classList.toggle("is-invalid", on);
-    el.setAttribute("aria-invalid", on ? "true" : "false");
+  function mark(element, invalid) {
+    element.classList.toggle("is-invalid", invalid);
+    element.setAttribute("aria-invalid", invalid ? "true" : "false");
+  }
+  function destination(fallback) {
+    var next = new URLSearchParams(window.location.search).get("next");
+    if (!next) return fallback;
+    try {
+      var target = new URL(next, window.location.href);
+      if (target.origin === window.location.origin) return target.href;
+    } catch (error) {
+      return fallback;
+    }
+    return fallback;
   }
 
-  // Đã đăng nhập sẵn
-  var current = Auth.current();
-  if (current && loggedBox) {
-    loggedBox.querySelector("[data-logged-name]").textContent = "Bạn đang đăng nhập với tài khoản " + current.name + ".";
-    loggedBox.querySelector("[data-home]").setAttribute("href", Auth.homeFor(current.role));
-    loggedBox.querySelector("[data-logout]").addEventListener("click", function () {
-      Auth.logout();
-      window.location.reload();
+  window.Auth.ready.then(function () {
+    if (window.Auth.getInitializationError()) {
+      showAlert("error", "Không thể khôi phục phiên đăng nhập từ Supabase. Vui lòng kiểm tra kết nối và đăng nhập lại.");
+    }
+    var current = window.Auth.current();
+    if (!current || !loggedBox) return;
+    loggedBox.querySelector("[data-logged-name]").textContent =
+      "Bạn đang đăng nhập với tài khoản " + current.name + ".";
+    loggedBox.querySelector("[data-home]").setAttribute("href", window.Auth.homeFor(current.role));
+    loggedBox.querySelector("[data-logout]").addEventListener("click", async function () {
+      var logout = await window.Auth.logout();
+      if (!logout.ok) showAlert("error", logout.msg);
+      else window.location.reload();
     });
     loggedBox.hidden = false;
+  });
+
+  if (!window.Supabase.isConfigured()) {
+    showAlert("info", "Trang chưa kết nối Supabase. Hãy điền project URL và anon/publishable key trong js/supabase-config.js.");
   }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
     clearAlert();
     mark(email, false);
     mark(pass, false);
     forgot.classList.remove("is-highlight");
-
-    var res = Auth.login(email.value, pass.value);
-    if (!res.ok) {
-      showAlert("error", res.msg);
-      if (!email.value.trim() || !pass.value) {
-        mark(email, !email.value.trim());
-        mark(pass, !pass.value);
-        (!email.value.trim() ? email : pass).focus();
-      } else {
-        if (/không đúng/.test(res.msg)) {
-          mark(email, true);
-          mark(pass, true);
-          forgot.classList.add("is-highlight");
-        }
-        pass.value = "";
-        pass.focus();
-      }
+    if (!email.value.trim() || !pass.value) {
+      showAlert("error", "Vui lòng nhập đầy đủ email và mật khẩu.");
+      mark(email, !email.value.trim());
+      mark(pass, !pass.value);
+      (!email.value.trim() ? email : pass).focus();
       return;
     }
 
-    // Tài khoản đang dùng mật khẩu tạm: phải đặt mật khẩu mới trước khi vào hệ thống
-    if (res.mustChangePassword) {
-      Auth.logout();
+    submitBtn.disabled = true;
+    var response = await window.Auth.login(email.value, pass.value);
+    submitBtn.disabled = false;
+    if (!response.ok) {
+      showAlert("error", response.msg);
+      if (/không đúng/.test(response.msg)) {
+        mark(email, true);
+        mark(pass, true);
+        forgot.classList.add("is-highlight");
+      }
       pass.value = "";
-      forgot.classList.add("is-highlight");
-      showAlert("info", "Bạn đang dùng mật khẩu tạm nên cần đặt mật khẩu mới trước khi tiếp tục. Hãy chọn “Quên mật khẩu” để đặt mật khẩu mới.");
+      pass.focus();
       return;
     }
 
     showAlert("success", "Đăng nhập thành công. Đang chuyển trang…");
     submitBtn.disabled = true;
-    window.setTimeout(function () { window.location.href = res.home; }, 600);
+    window.setTimeout(function () {
+      window.location.href = destination(response.home);
+    }, 600);
   });
 })();

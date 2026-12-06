@@ -7,6 +7,7 @@
   var Store = window.Store;
 
   // Trang chỉ dành cho bạn đọc đã đăng nhập
+  window.Auth.ready.then(function () {
   var user = window.Auth.requireRole([window.CONST.ROLE.READER], "dang-nhap.html");
   if (!user) return;
 
@@ -108,8 +109,8 @@
     $("ct-locked").hidden = false;
   }
 
-  function refresh() {
-    var st = window.HoSo.getCardState();
+  async function refresh() {
+    var st = await window.HoSo.getCardState();
     if (!st.ok) { showAlert("error", st.msg); return; }
     $("ct-fee").textContent = Store.fmtMoney(st.data.settings.cardFee);
     renderStatus(st.data.card);
@@ -150,11 +151,11 @@
     reader.readAsDataURL(file);
   });
 
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
     clearAlert();
     clearErrors();
-    var res = window.HoSo.requestCard({
+    var res = await window.HoSo.requestCard({
       name: $("ct-name").value,
       birthDate: $("ct-birthDate").value,
       gender: $("ct-gender").value,
@@ -176,4 +177,5 @@
   });
 
   refresh();
+  });
 })();

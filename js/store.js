@@ -1,111 +1,175 @@
-/* Lớp truy cập dữ liệu của bản mẫu. Các trang chỉ gọi Store và Auth, không đọc localStorage trực tiếp.
-   Khi làm backend thật, chỉ cần thay phần bên trong các hàm này bằng lệnh gọi API. */
+/* Kho dữ liệu nghiệp vụ thư viện (local) và xác thực Supabase. */
 (function () {
+  "use strict";
   var KEY = "thuvien_db_v1";
-  var SESSION = "thuvien_session_v1";
+  var LEGACY_AUTH_KEYS = ["thuvien_session_v1", "thuvien_codes_v1", "thuvien_throttle_v1"];
   var C = window.CONST;
+  var currentUser = null;
+  var initializationError = null;
 
-  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  function forgetLegacyAuth() {
+    LEGACY_AUTH_KEYS.forEach(function (key) { localStorage.removeItem(key); });
+  }
 
   var Store = {
     load: function () {
-      try {
-        var raw = localStorage.getItem(KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) { console.error("Không đọc được dữ liệu", e); }
       var db = clone(window.SEED);
-      Store.save(db);
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        Object.keys(saved).forEach(function (key) {
+          if (key !== "users" && key !== "activationCodes") db[key] = saved[key];
+        });
+        if (Object.prototype.hasOwnProperty.call(saved, "users") ||
+            Object.prototype.hasOwnProperty.call(saved, "activationCodes")) {
+          Store.save(db);
+        }
+      } else {
+        Store.save(db);
+      }
+      db.users = clone(window.SEED.users || []);
+      forgetLegacyAuth();
       return db;
     },
     save: function (db) {
-      try { localStorage.setItem(KEY, JSON.stringify(db)); }
-      catch (e) { console.error("Không lưu được dữ liệu", e); }
+      var safe = clone(db);
+      delete safe.users;
+      delete safe.activationCodes;
+      localStorage.setItem(KEY, JSON.stringify(safe));
     },
-    // Đưa dữ liệu về như ban đầu (dùng cho nút "khôi phục dữ liệu mẫu")
     reset: function () {
-      try { localStorage.removeItem(KEY); localStorage.removeItem(SESSION); }
-      catch (e) { console.error(e); }
+      localStorage.removeItem(KEY);
+      forgetLegacyAuth();
+      if (window.Supabase) window.Supabase.clearSession();
+      currentUser = null;
     },
-    // Sinh mã mới, ví dụ nextId(db.loans, "L", 3) -> "L007"
     nextId: function (list, prefix, pad) {
       var max = 0;
-      list.forEach(function (x) {
-        var n = parseInt(String(x.id).replace(prefix, ""), 10);
+      (list || []).forEach(function (item) {
+        var n = parseInt(String(item.id).replace(prefix, ""), 10);
         if (!isNaN(n) && n > max) max = n;
       });
       return prefix + String(max + 1).padStart(pad || 3, "0");
     },
-    // Phiếu đang mượn mà quá hạn trả
     isOverdue: function (loan) {
       return loan.status === C.LOAN_STATUS.BORROWING && new Date(loan.dueDate) < new Date();
     },
     fmtDate: function (iso) {
       if (!iso) return "";
-      var t = new Date(iso);
-      return String(t.getDate()).padStart(2, "0") + "/" + String(t.getMonth() + 1).padStart(2, "0") + "/" + t.getFullYear();
+      var date = new Date(iso);
+      return String(date.getDate()).padStart(2, "0") + "/" +
+        String(date.getMonth() + 1).padStart(2, "0") + "/" + date.getFullYear();
     },
-    fmtMoney: function (n) { return Number(n || 0).toLocaleString("vi-VN") + "đ"; }
+    fmtMoney: function (amount) { return Number(amount || 0).toLocaleString("vi-VN") + "đ"; }
   };
 
+  function profileForApp(profile) {
+    if (!profile) return null;
+    return {
+      id: profile.id,
+      name: profile.full_name,
+      email: profile.email,
+      phone: profile.phone || "",
+      role: profile.role,
+      status: profile.status,
+      createdAt: profile.created_at,
+      birthDate: profile.birth_date || "",
+      gender: profile.gender || "",
+      hometown: profile.hometown || "",
+      readerType: profile.reader_type || "",
+      studentCode: profile.student_code || "",
+      cardPhotoPath: profile.card_photo_path || ""
+    };
+  }
+
+  function authError(error) {
+    var message = String(error && error.message || "");
+    var normalized = message.toLowerCase();
+    if (normalized.indexOf("email not confirmed") !== -1 ||
+        normalized.indexOf("email_not_confirmed") !== -1) {
+      return "Tài khoản chưa được kích hoạt. Vui lòng kiểm tra email để xác nhận.";
+    }
+    if (normalized.indexOf("invalid login credentials") !== -1 ||
+        normalized.indexOf("invalid_credentials") !== -1) {
+      return "Email hoặc mật khẩu không đúng.";
+    }
+    if (normalized.indexOf("chưa cấu hình supabase") !== -1) return message;
+    return message || "Không thể kết nối dịch vụ tài khoản. Vui lòng thử lại.";
+  }
+
   var Auth = {
-    // Trang chủ theo vai trò sau khi đăng nhập
     homeFor: function (role) {
       if (role === C.ROLE.ADMIN) return "admin.html";
       if (role === C.ROLE.LIBRARIAN) return "thu-thu.html";
       return "index.html";
     },
-    current: function () {
-      try {
-        var s = JSON.parse(localStorage.getItem(SESSION) || "null");
-        if (!s) return null;
-        var u = Store.load().users.find(function (x) { return x.id === s.userId; });
-        return u && u.status === C.USER_STATUS.ACTIVE ? u : null;
-      } catch (e) { return null; }
+    current: function () { return currentUser; },
+    refresh: async function () {
+      var profile = await window.Supabase.getCurrentProfile();
+      currentUser = profileForApp(profile);
+      return currentUser;
     },
-    login: function (email, password) {
+    updateCurrent: function (profile) {
+      currentUser = profileForApp(profile);
+      return currentUser;
+    },
+    getInitializationError: function () { return initializationError; },
+    login: async function (email, password) {
       email = String(email || "").trim().toLowerCase();
       if (!email || !password) return { ok: false, msg: "Vui lòng nhập đầy đủ email và mật khẩu." };
-      var db = Store.load();
-      var s = db.settings;
-      var u = db.users.find(function (x) { return x.email.toLowerCase() === email; });
-
-      if (u && u.lockedUntil && new Date(u.lockedUntil) > new Date()) {
-        var m = Math.ceil((new Date(u.lockedUntil) - new Date()) / 60000);
-        return { ok: false, msg: "Tài khoản bị khóa tạm, vui lòng thử lại sau " + m + " phút." };
-      }
-      if (!u || u.password !== password) {
-        if (u) {
-          u.failedLogins = (u.failedLogins || 0) + 1;
-          if (u.failedLogins >= s.maxLoginFails) {
-            u.lockedUntil = new Date(Date.now() + s.lockMinutes * 60000).toISOString();
-            u.failedLogins = 0;
-          }
-          Store.save(db);
+      try {
+        await window.Supabase.signInWithPassword(email, password);
+        var user = await Auth.refresh();
+        if (!user) return { ok: false, msg: "Email hoặc mật khẩu không đúng." };
+        if (user.status === C.USER_STATUS.PENDING) {
+          await Auth.logout();
+          return { ok: false, msg: "Tài khoản chưa được kích hoạt. Vui lòng xác nhận email." };
         }
-        return { ok: false, msg: "Email hoặc mật khẩu không đúng." };
+        if (user.status !== C.USER_STATUS.ACTIVE) {
+          await Auth.logout();
+          return { ok: false, msg: "Tài khoản không thể đăng nhập. Vui lòng liên hệ thư viện." };
+        }
+        return { ok: true, user: user, home: Auth.homeFor(user.role), mustChangePassword: false };
+      } catch (error) {
+        currentUser = null;
+        return { ok: false, msg: authError(error) };
       }
-      u.failedLogins = 0;
-      u.lockedUntil = null;
-      Store.save(db);
-      if (u.status === C.USER_STATUS.PENDING) return { ok: false, msg: "Tài khoản chưa được kích hoạt. Vui lòng nhập mã xác thực." };
-      if (u.status !== C.USER_STATUS.ACTIVE) return { ok: false, msg: "Tài khoản không thể đăng nhập. Vui lòng liên hệ thư viện." };
-
-      try { localStorage.setItem(SESSION, JSON.stringify({ userId: u.id, at: Date.now() })); } catch (e) { console.error(e); }
-      return { ok: true, user: u, home: Auth.homeFor(u.role), mustChangePassword: !!u.mustChangePassword };
     },
-    logout: function () {
-      try { localStorage.removeItem(SESSION); } catch (e) { console.error(e); }
+    logout: async function () {
+      try {
+        await window.Supabase.signOut();
+        return { ok: true, msg: "Đã đăng xuất." };
+      } catch (error) {
+        return { ok: false, msg: authError(error) };
+      } finally {
+        currentUser = null;
+      }
     },
-    // Dùng đầu mỗi trang cần đăng nhập. Sai vai trò thì chuyển về trang đăng nhập.
     requireRole: function (roles, loginPage) {
-      var u = Auth.current();
-      if (!u || roles.indexOf(u.role) === -1) {
+      var user = Auth.current();
+      if (!user || roles.indexOf(user.role) === -1 || user.status !== C.USER_STATUS.ACTIVE) {
         window.location.href = loginPage || "dang-nhap.html";
         return null;
       }
-      return u;
+      return user;
     }
   };
+
+  if (window.Supabase && window.Supabase.isConfigured()) {
+    Auth.ready = Promise.resolve()
+      .then(function () {
+        window.Supabase.consumeAuthCallback();
+        return Auth.refresh();
+      })
+      .catch(function (error) {
+        initializationError = error;
+        currentUser = null;
+        return null;
+      });
+  } else {
+    Auth.ready = Promise.resolve(null);
+  }
 
   window.Store = Store;
   window.Auth = Auth;

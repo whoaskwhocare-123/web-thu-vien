@@ -136,14 +136,8 @@
 
 <div data-register-activation hidden>
 <p class="auth-lead">Nhập mã 6 chữ số để kích hoạt tài khoản: <strong data-activation-email></strong></p>
-<div class="auth-demo" data-activation-demo role="status" hidden>
-<span class="auth-demo-label">MÃ XÁC THỰC BẢN MẪU</span>
-Mã kích hoạt của bạn:
-<strong class="auth-demo-code" data-activation-code></strong>
-<p class="auth-demo-meta">Mã có hiệu lực trong 10 phút.</p>
-</div>
 <div class="mb-3">
-<label class="form-label" for="register-code">Mã kích hoạt (6 chữ số)</label>
+<label class="form-label" for="register-code">Mã xác thực từ email (6 chữ số)</label>
 <input class="form-control" id="register-code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required aria-describedby="register-code-error">
 <span class="form-error" id="register-code-error"></span>
 </div>
@@ -251,6 +245,8 @@ Mã kích hoạt của bạn:
   </footer>
 
 <script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
 <script src="js/services/tai-khoan.js"></script>

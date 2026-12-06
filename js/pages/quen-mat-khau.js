@@ -1,6 +1,5 @@
 /* Trang quên mật khẩu (quen-mat-khau.html): 3 bước nhập email/SĐT → nhập mã → đặt mật khẩu mới.
-   Chỉ xử lý giao diện, nghiệp vụ nằm trong TaiKhoan (js/services/tai-khoan.js).
-   Bản mẫu KHÔNG gửi email hoặc SMS thật; mã được hiển thị trên màn hình để demo. */
+   Chỉ xử lý giao diện, nghiệp vụ nằm trong TaiKhoan (js/services/tai-khoan.js). */
 (function () {
   "use strict";
   if (!window.TaiKhoan) return;
@@ -69,34 +68,34 @@
   }
 
   // Bước 1: gửi mã
-  steps[1].addEventListener("submit", function (e) {
+  steps[1].addEventListener("submit", async function (e) {
     e.preventDefault();
     clearAlert();
     setError(identInput, "");
-    var res = TaiKhoan.requestCode(identInput.value);
+    var res = await TaiKhoan.requestCode(identInput.value);
     if (!res.ok) { setError(identInput, res.msg); identInput.focus(); return; }
     ident = identInput.value.trim();
     ticket = null;
     codeInput.value = "";
     sentNote.textContent = res.msg;
-    showDemo(res.demo);
+    showDemo(res.data.demo);
     go(2);
-    startCountdown(res.wait);
+    startCountdown(res.data.wait);
   });
 
   // Gửi lại mã
-  resendBtn.addEventListener("click", function () {
+  resendBtn.addEventListener("click", async function () {
     clearAlert();
-    var res = TaiKhoan.requestCode(ident);
+    var res = await TaiKhoan.requestCode(ident);
     if (!res.ok) {
       showAlert("error", res.msg);
-      if (res.wait) startCountdown(res.wait);
+      if (res.data && res.data.wait) startCountdown(res.data.wait);
       return;
     }
     codeInput.value = "";
     setError(codeInput, "");
-    showDemo(res.demo);
-    startCountdown(res.wait);
+    showDemo(res.data.demo);
+    startCountdown(res.data.wait);
     showAlert("info", "Đã gửi lại mã. Mã cũ không còn hiệu lực.");
   });
 
@@ -108,13 +107,13 @@
   });
 
   // Bước 2: kiểm tra mã
-  steps[2].addEventListener("submit", function (e) {
+  steps[2].addEventListener("submit", async function (e) {
     e.preventDefault();
     clearAlert();
     setError(codeInput, "");
-    var res = TaiKhoan.verifyCode(ident, codeInput.value);
+    var res = await TaiKhoan.verifyCode(ident, codeInput.value);
     if (!res.ok) { setError(codeInput, res.msg); codeInput.focus(); return; }
-    ticket = res.ticket;
+    ticket = res.data.ticket;
     window.clearInterval(timer);
     showDemo(null);
     passInput.value = "";
@@ -123,12 +122,12 @@
   });
 
   // Bước 3: đặt mật khẩu mới
-  steps[3].addEventListener("submit", function (e) {
+  steps[3].addEventListener("submit", async function (e) {
     e.preventDefault();
     clearAlert();
     setError(passInput, "");
     setError(pass2Input, "");
-    var res = TaiKhoan.resetPassword(ticket, passInput.value, pass2Input.value);
+    var res = await TaiKhoan.resetPassword(ticket, passInput.value, pass2Input.value);
     if (!res.ok) {
       if (res.field === "password") { setError(passInput, res.msg); passInput.focus(); return; }
       if (res.field === "confirm") { setError(pass2Input, res.msg); pass2Input.focus(); return; }

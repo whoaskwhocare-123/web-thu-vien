@@ -6,6 +6,7 @@
   if (!window.HoSo || !window.Auth) return;
   var Store = window.Store;
 
+  window.Auth.ready.then(function () {
   var user = window.Auth.requireRole([window.CONST.ROLE.READER], "dang-nhap.html");
   if (!user) return;
 
@@ -94,19 +95,19 @@
       (c.status === "Chờ duyệt" || c.status === "Chờ nhận thẻ" ? '<a class="btn btn-outline-ink" href="dang-ky-the.html">Xem trạng thái yêu cầu</a>' : "");
   }
 
-  function load() {
-    var res = window.HoSo.getProfile();
+  async function load() {
+    var res = await window.HoSo.getProfile();
     if (!res.ok) { showAlert($("pf-alert"), "error", res.msg); return; }
     renderProfile(res.data);
     renderCard(res.data);
   }
 
   /* ----- Sửa họ tên, số điện thoại ----- */
-  $("pf-form").addEventListener("submit", function (e) {
+  $("pf-form").addEventListener("submit", async function (e) {
     e.preventDefault();
     $("pf-alert").hidden = true;
     setError("pf", "name", ""); setError("pf", "phone", "");
-    var res = window.HoSo.updateProfile({ name: $("pf-name").value, phone: $("pf-phone").value });
+    var res = await window.HoSo.updateProfile({ name: $("pf-name").value, phone: $("pf-phone").value });
     if (!res.ok) {
       var er = (res.data && res.data.errors) || {};
       setError("pf", "name", er.name); setError("pf", "phone", er.phone);
@@ -121,4 +122,5 @@
   });
 
   load();
+  });
 })();

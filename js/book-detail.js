@@ -165,7 +165,8 @@
       : "Đang được mượn");
     borrowButton.type = "button";
     borrowButton.disabled = !hasAvailableCopy;
-    borrowButton.addEventListener("click", function () {
+    borrowButton.addEventListener("click", async function () {
+      if (window.Auth && window.Auth.ready) await window.Auth.ready;
       if (!window.Auth || !window.Auth.current()) {
         var returnPath = "book.html?id=" + encodeURIComponent(title.id);
         window.location.href = "dang-nhap.html?next=" + encodeURIComponent(returnPath);

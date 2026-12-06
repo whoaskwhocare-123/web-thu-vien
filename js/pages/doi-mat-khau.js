@@ -3,6 +3,7 @@
   "use strict";
 
   if (!window.HoSo || !window.Auth) return;
+  window.Auth.ready.then(function () {
   var user = window.Auth.requireRole([window.CONST.ROLE.READER], "dang-nhap.html");
   if (!user) return;
 
@@ -35,11 +36,11 @@
     });
   });
 
-  $("pw-form").addEventListener("submit", function (event) {
+  $("pw-form").addEventListener("submit", async function (event) {
     event.preventDefault();
     $("pw-alert").hidden = true;
     ["current", "next", "confirm"].forEach(function (name) { setError(name, ""); });
-    var result = window.HoSo.changePassword({
+    var result = await window.HoSo.changePassword({
       current: $("pw-current").value,
       next: $("pw-next").value,
       confirm: $("pw-confirm").value
@@ -52,5 +53,6 @@
     }
     $("pw-form").reset();
     showAlert("success", result.msg);
+  });
   });
 })();

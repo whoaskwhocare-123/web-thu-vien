@@ -1,6 +1,5 @@
-/* Dữ liệu mẫu cho bản mô phỏng. TOÀN BỘ là dữ liệu GIẢ.
-   Mật khẩu để dạng chữ thường chỉ vì đây là bản mẫu; bản thật phải mã hóa.
-   Đổi tên miền email, ảnh bìa và nội dung cho đúng với trường của bạn. */
+/* Dữ liệu nghiệp vụ thư viện mẫu. Các hồ sơ bên dưới chỉ dùng làm dữ liệu liên kết
+   cho nghiệp vụ demo, không phải tài khoản đăng nhập và không được lưu vào localStorage. */
 (function () {
   // Trả về chuỗi ISO lệch so với hôm nay (offset ngày, giờ, phút)
   function d(offsetDays, hh, mm) {
@@ -35,13 +34,13 @@
     },
 
     users: [
-      { id: "AD001", name: "Quản trị viên", email: "admin@school.edu.vn", phone: "0900000001", password: "Admin@123", role: "admin", status: "Hoạt động", createdAt: d(-200), failedLogins: 0, lockedUntil: null, mustChangePassword: false },
-      { id: "TT001", name: "Nguyễn Thị Hoa", email: "hoa.nt@school.edu.vn", phone: "0900000002", password: "Thuthu@123", role: "thuthu", status: "Hoạt động", createdAt: d(-180), failedLogins: 0, lockedUntil: null, mustChangePassword: false },
-      { id: "DG00101", name: "Trần Văn A", email: "a.tv@student.school.edu.vn", phone: "0900000101", password: "Docgia@123", role: "bandoc", readerType: "Sinh viên", studentCode: "SV001", status: "Hoạt động", createdAt: d(-120), failedLogins: 0, lockedUntil: null, borrowLocked: false },
-      { id: "DG00102", name: "Lê Thị B", email: "b.lt@school.edu.vn", phone: "0900000102", password: "Docgia@123", role: "bandoc", readerType: "Giảng viên", studentCode: "GV001", status: "Hoạt động", createdAt: d(-110), failedLogins: 0, lockedUntil: null, borrowLocked: false },
-      { id: "DG00103", name: "Phạm Văn C", email: "c.pv@student.school.edu.vn", phone: "0900000103", password: "Docgia@123", role: "bandoc", readerType: "Sinh viên", studentCode: "SV002", status: "Hoạt động", createdAt: d(-100), failedLogins: 0, lockedUntil: null, borrowLocked: true, borrowLockReason: "Đủ 3 lỗi trả trễ" },
-      { id: "DG00104", name: "Võ Thị D", email: "d.vt@student.school.edu.vn", phone: "0900000104", password: "Docgia@123", role: "bandoc", readerType: "Sinh viên", studentCode: "SV003", status: "Chờ kích hoạt", createdAt: d(-1), failedLogins: 0, lockedUntil: null, activationCode: "123456" },
-      { id: "DG00105", name: "Đặng Văn E", email: "e.dv@student.school.edu.vn", phone: "0900000105", password: "Docgia@123", role: "bandoc", readerType: "Sinh viên", studentCode: "SV004", status: "Hoạt động", createdAt: d(-3), failedLogins: 0, lockedUntil: null, borrowLocked: false }
+      { id: "AD001", name: "Quản trị viên", email: "admin@school.edu.vn", phone: "0900000001", role: "admin", status: "Hoạt động", createdAt: d(-200) },
+      { id: "TT001", name: "Nguyễn Thị Hoa", email: "hoa.nt@school.edu.vn", phone: "0900000002", role: "thuthu", status: "Hoạt động", createdAt: d(-180) },
+      { id: "DG00101", name: "Trần Văn A", email: "a.tv@student.school.edu.vn", phone: "0900000101", role: "bandoc", readerType: "Sinh viên", studentCode: "SV001", status: "Hoạt động", createdAt: d(-120), borrowLocked: false },
+      { id: "DG00102", name: "Lê Thị B", email: "b.lt@school.edu.vn", phone: "0900000102", role: "bandoc", readerType: "Giảng viên", studentCode: "GV001", status: "Hoạt động", createdAt: d(-110), borrowLocked: false },
+      { id: "DG00103", name: "Phạm Văn C", email: "c.pv@student.school.edu.vn", phone: "0900000103", role: "bandoc", readerType: "Sinh viên", studentCode: "SV002", status: "Hoạt động", createdAt: d(-100), borrowLocked: true, borrowLockReason: "Đủ 3 lỗi trả trễ" },
+      { id: "DG00104", name: "Võ Thị D", email: "d.vt@student.school.edu.vn", phone: "0900000104", role: "bandoc", readerType: "Sinh viên", studentCode: "SV003", status: "Chờ kích hoạt", createdAt: d(-1) },
+      { id: "DG00105", name: "Đặng Văn E", email: "e.dv@school.edu.vn", phone: "0900000105", role: "bandoc", readerType: "Sinh viên", studentCode: "SV004", status: "Hoạt động", createdAt: d(-3), borrowLocked: false }
     ],
 
     cards: [
