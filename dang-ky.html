@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký – Thư viện số</title>
+<meta name="description" content="Đăng ký tài khoản bạn đọc Thư viện số bằng email của trường và kích hoạt bằng mã xác thực.">
+<meta name="theme-color" content="#f5eee1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/auth.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+          <span>
+            <span class="brand-name">Thư viện số</span>
+            <span class="brand-sub">Thư viện</span>
+          </span>
+        </a>
+
+        <div class="header-actions order-lg-last">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Thanh toán phạt</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#events">Danh sách tin</a></li>
+                <li><a class="dropdown-item" href="index.html#events">Bài viết</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="docs/quy-tac.md">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="ve-chung-toi.html">Về thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Giờ mở cửa, vị trí</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Liên hệ</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+<main id="main" class="auth-page">
+<section class="section">
+<div class="container">
+<div class="auth-card">
+<p class="eyebrow">Tài khoản</p>
+<h1 class="auth-title" id="rg-title" tabindex="-1">Đăng ký</h1>
+<ol class="auth-steps" data-steps aria-hidden="true"><li class="is-current"></li><li></li><li></li></ol>
+
+<div class="auth-alert" id="rg-alert" role="alert" hidden></div>
+
+<!-- Bước 1: nhập thông tin đăng ký -->
+<form id="rg-form" novalidate aria-labelledby="rg-title" onsubmit="if(!window.__registerReady){event.preventDefault();alert('Chưa tải được các tệp script của trang (js/data.js, js/store.js, js/pages). Hãy kiểm tra đường dẫn thư mục và mở trang bằng Live Server.');}">
+<p class="auth-lead">Tạo tài khoản bạn đọc bằng email của trường để mượn sách và gia hạn trực tuyến.</p>
+<div class="mb-3">
+<label class="form-label" for="rg-name">Họ và tên</label>
+<input class="form-control" id="rg-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="rg-name-error">
+<span class="form-error" id="rg-name-error"></span>
+</div>
+<div class="mb-3">
+<label class="form-label" for="rg-email">Email</label>
+<input class="form-control" id="rg-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@truong.edu.vn" required aria-describedby="rg-email-error">
+<span class="form-error" id="rg-email-error"></span>
+</div>
+<div class="mb-3">
+<label class="form-label" for="rg-pass">Mật khẩu</label>
+<div class="auth-pass">
+<input class="form-control" id="rg-pass" name="password" type="password" autocomplete="new-password" required aria-describedby="rg-pass-hint rg-pass-error">
+<button type="button" class="auth-toggle" aria-label="Hiện mật khẩu" aria-controls="rg-pass" aria-pressed="false">
+<svg data-eye-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg data-eye-closed viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path d="M3 21 21 3"/></svg>
+</button>
+</div>
+<span class="form-fine" id="rg-pass-hint">Ít nhất 8 ký tự, gồm cả chữ và số.</span>
+<span class="form-error" id="rg-pass-error"></span>
+</div>
+<div class="mb-3">
+<label class="form-label" for="rg-pass2">Xác nhận mật khẩu</label>
+<div class="auth-pass">
+<input class="form-control" id="rg-pass2" name="confirm" type="password" autocomplete="new-password" required aria-describedby="rg-pass2-error">
+<button type="button" class="auth-toggle" aria-label="Hiện mật khẩu" aria-controls="rg-pass2" aria-pressed="false">
+<svg data-eye-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg data-eye-closed viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path d="M3 21 21 3"/></svg>
+</button>
+</div>
+<span class="form-error" id="rg-pass2-error"></span>
+</div>
+<div class="mb-4">
+<label class="form-label" for="rg-code">Mã sinh viên / giảng viên <span class="text-muted">(không bắt buộc)</span></label>
+<input class="form-control" id="rg-code" name="studentCode" type="text" maxlength="30" autocomplete="off" aria-describedby="rg-code-error">
+<span class="form-error" id="rg-code-error"></span>
+</div>
+<button class="btn btn-primary btn-lg w-100" type="submit">Đăng ký</button>
+<p class="form-fine">Bản mẫu: hệ thống không gửi email thật.</p>
+
+<div class="auth-divider"><span>hoặc</span></div>
+<button type="button" class="btn btn-outline-ink w-100" disabled aria-describedby="rg-google-note">Đăng ký bằng Google</button>
+<p class="form-fine" id="rg-google-note">Chức năng này chưa được kết nối trong bản mẫu.</p>
+
+<p class="auth-switch">Đã có tài khoản? <a href="dang-nhap.html">Đăng nhập</a></p>
+<p class="auth-switch mt-2"><button type="button" class="auth-link-btn" id="rg-to-activate">Đã đăng ký nhưng chưa kích hoạt? Nhập mã kích hoạt</button></p>
+</form>
+
+<!-- Gửi mã kích hoạt cho tài khoản đang chờ -->
+<form id="ac-send" novalidate hidden aria-labelledby="rg-title" onsubmit="if(!window.__registerReady){event.preventDefault();alert('Chưa tải được các tệp script của trang (js/data.js, js/store.js, js/pages). Hãy kiểm tra đường dẫn thư mục và mở trang bằng Live Server.');}">
+<p class="auth-lead">Nhập email đã đăng ký. Hệ thống sẽ gửi mã kích hoạt gồm 6 chữ số nếu tài khoản đang chờ kích hoạt.</p>
+<div class="mb-3">
+<label class="form-label" for="ac-email">Email</label>
+<input class="form-control" id="ac-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="ac-email-error">
+<span class="form-error" id="ac-email-error"></span>
+</div>
+<button class="btn btn-primary btn-lg w-100" type="submit">Gửi mã kích hoạt</button>
+<p class="auth-switch"><button type="button" class="auth-link-btn" id="ac-back-register">Quay lại đăng ký</button></p>
+</form>
+
+<!-- Bước 2: nhập mã kích hoạt -->
+<form id="ac-verify" novalidate hidden aria-labelledby="rg-title" onsubmit="if(!window.__registerReady){event.preventDefault();alert('Chưa tải được các tệp script của trang (js/data.js, js/store.js, js/pages). Hãy kiểm tra đường dẫn thư mục và mở trang bằng Live Server.');}">
+<p class="auth-lead" id="ac-sent"></p>
+<div class="mb-3">
+<label class="form-label" for="ac-code">Mã xác thực từ email (6 chữ số)</label>
+<input class="form-control" id="ac-code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required aria-describedby="ac-code-error">
+<span class="form-error" id="ac-code-error"></span>
+</div>
+<button class="btn btn-primary btn-lg w-100" type="submit">Kích hoạt tài khoản</button>
+<div class="auth-actions">
+<button class="btn btn-outline-ink" type="button" id="ac-resend" disabled>Gửi lại mã</button>
+<button class="auth-link-btn" type="button" id="ac-back">Quay lại</button>
+</div>
+</form>
+
+<!-- Hoàn tất -->
+<div id="rg-done" class="auth-done" role="status" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>
+<h2 class="auth-title" id="rg-done-title" tabindex="-1">Đã kích hoạt tài khoản</h2>
+<p class="auth-lead">Bạn có thể đăng nhập ngay. Để mượn sách, hãy đăng ký thẻ thư viện.</p>
+<a class="btn btn-primary btn-lg w-100" href="dang-nhap.html">Đăng nhập</a>
+<a class="btn btn-outline-ink btn-lg w-100 mt-2" href="dang-ky-the.html">Đăng ký thẻ thư viện</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+    <div class="footer-shelf" aria-hidden="true">
+      <div class="spines" data-spines></div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid" id="visit">
+          <div>
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+              <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+              <span>
+                <span class="brand-name">Thư viện số</span>
+                <span class="brand-sub">Thư viện</span>
+              </span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h2>Thư viện</h2>
+            <ul class="footer-links">
+              <li><a href="index.html#events">Tin tức & Sự kiện</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
+            <address class="footer-address">
+              Thư viện số<br>
+              <a href="tel:+15550142270">(555) 014-2270</a><br>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services/tai-khoan.js"></script>
+<script src="js/main.js"></script>
+<script src="js/password-toggle.js"></script>
+<script src="js/pages/dang-ky.js"></script>
+</body>
+</html>

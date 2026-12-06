@@ -26,16 +26,6 @@
     alertBox.hidden = false;
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll(".auth-toggle"), function (btn) {
-    btn.addEventListener("click", function () {
-      var input = $(btn.getAttribute("aria-controls"));
-      var show = input.type === "password";
-      input.type = show ? "text" : "password";
-      btn.textContent = show ? "Ẩn" : "Hiện";
-      btn.setAttribute("aria-pressed", show ? "true" : "false");
-    });
-  });
-
   $("pw-form").addEventListener("submit", async function (event) {
     event.preventDefault();
     $("pw-alert").hidden = true;
