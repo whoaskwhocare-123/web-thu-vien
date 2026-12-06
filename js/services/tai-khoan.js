@@ -17,9 +17,15 @@
   function validPassword(password) {
     return typeof password === "string" && password.length >= 8 && /[A-Za-zÀ-ỹ]/.test(password) && /\d/.test(password);
   }
+  function isInvalidEmailError(error) {
+    return /email address .+ is invalid|invalid email/i.test(String(error && error.message || ""));
+  }
   function authMessage(error) {
     var message = String(error && error.message || "");
     var lower = message.toLowerCase();
+    if (isInvalidEmailError(error)) {
+      return "Supabase không chấp nhận địa chỉ email này. Vui lòng kiểm tra lại email và thử lại.";
+    }
     if (lower.indexOf("user already registered") !== -1 ||
         lower.indexOf("already been registered") !== -1 ||
         lower.indexOf("user_already_exists") !== -1) return "Email này đã được đăng ký.";
@@ -27,7 +33,7 @@
     if (lower.indexOf("fetch") !== -1 || lower.indexOf("network") !== -1) {
       return "Không kết nối được Supabase. Vui lòng kiểm tra mạng và cấu hình project.";
     }
-    return message || "Không thể xử lý yêu cầu. Vui lòng thử lại.";
+    return "Supabase không thể xử lý yêu cầu. Vui lòng thử lại.";
   }
 
   var TaiKhoan = {
@@ -71,7 +77,11 @@
           confirmed ? "Tài khoản đã được tạo và kích hoạt." : "Đã tạo tài khoản. Vui lòng nhập mã xác thực gửi đến email.",
           { email: email, needsConfirmation: !confirmed });
       } catch (error) {
-        return result(false, authMessage(error), null, /already registered|already been registered|user_already_exists/i.test(String(error.message)) ? "email" : "");
+        console.error("Lỗi Supabase khi đăng ký:", error);
+        var lowerError = String(error && error.message || "").toLowerCase();
+        var emailError = isInvalidEmailError(error) ||
+          /already registered|already been registered|user_already_exists/.test(lowerError);
+        return result(false, authMessage(error), null, emailError ? "email" : "");
       }
     },
 
