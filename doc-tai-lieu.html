@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đọc tài liệu số — Thư viện số</title>
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/doc-tai-lieu.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
+  <header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+          <span>
+            <span class="brand-name">Thư viện số</span>
+            <span class="brand-sub">Thư viện</span>
+          </span>
+        </a>
+
+        <div class="header-actions order-lg-last">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Thanh toán phạt</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#events">Danh sách tin</a></li>
+                <li><a class="dropdown-item" href="index.html#events">Bài viết</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="docs/quy-tac.md">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="ve-chung-toi.html">Về thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Giờ mở cửa, vị trí</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Liên hệ</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="dtl-page">
+    <div class="container">
+      <section class="dtl-hero" aria-labelledby="dtl-title">
+        <span class="dtl-eyebrow">Kho học liệu điện tử</span>
+        <h1 id="dtl-title" class="dtl-title">Đọc tài liệu số</h1>
+        <p class="dtl-lead">
+          Tài liệu số nội bộ dành cho bạn đọc đã đăng nhập tài khoản thư viện. Chọn tài liệu để xem nội dung và bản PDF nhúng.
+        </p>
+      </section>
+
+      <section id="dtl-auth-gate" class="dtl-gate" aria-labelledby="dtl-gate-title">
+        <h2 id="dtl-gate-title" class="dtl-gate-title">Yêu cầu đăng nhập để xem tài liệu số</h2>
+        <p class="dtl-gate-desc">
+          Vui lòng đăng nhập bằng tài khoản bạn đọc của thư viện để truy cập danh sách tài liệu số, đọc nội dung và xem file PDF nhúng.
+        </p>
+        <a class="dtl-login-btn" href="dang-nhap.html">Đăng nhập ngay</a>
+      </section>
+
+      <section id="dtl-workspace" class="dtl-workspace" hidden aria-label="Trình đọc tài liệu số">
+        <div class="dtl-list-card">
+          <h2 class="dtl-panel-title">Danh sách tài liệu số</h2>
+          <div class="dtl-doc-list" id="dtl-doc-list"></div>
+        </div>
+
+        <div class="dtl-viewer-card">
+          <h2 class="dtl-panel-title" id="dtl-viewer-title">Nội dung &amp; PDF nhúng</h2>
+          <div class="dtl-doc-content">
+            <h3 id="dtl-doc-heading">Chọn một tài liệu</h3>
+            <p id="dtl-doc-summary"></p>
+          </div>
+          <iframe id="dtl-pdf-frame" class="dtl-pdf-frame" title="Trình xem PDF tài liệu số"></iframe>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shelf" aria-hidden="true">
+      <div class="spines" data-spines></div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid" id="visit">
+          <div>
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+              <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+                <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+                  <path d="M22 27.3v7"/>
+                  <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+                </g>
+                <g fill="#a9bb9c">
+                  <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+                  <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+                  <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+                  <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+                  <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+                </g>
+              </svg>
+              <span>
+                <span class="brand-name">Thư viện số</span>
+                <span class="brand-sub">Thư viện</span>
+              </span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h2>Thư viện</h2>
+            <ul class="footer-links">
+              <li><a href="index.html#events">Tin tức &amp; Sự kiện</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
+            <address class="footer-address">
+              Thư viện số<br>
+              <a href="tel:+15550142270">(555) 014-2270</a><br>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/account-nav.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var gate = document.getElementById('dtl-auth-gate');
+      var workspace = document.getElementById('dtl-workspace');
+      var listEl = document.getElementById('dtl-doc-list');
+      var headingEl = document.getElementById('dtl-doc-heading');
+      var summaryEl = document.getElementById('dtl-doc-summary');
+      var frameEl = document.getElementById('dtl-pdf-frame');
+
+      var samplePdf =
+        'data:application/pdf;charset=utf-8,' +
+        encodeURIComponent(
+          '%PDF-1.1\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/MediaBox[0 0 595 842]/Parent 2 0 R/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>endobj\n4 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\n5 0 obj<</Length 68>>stream\nBT /F1 18 Tf 50 760 Td (Thu vien so - Tai lieu so mau (PDF)) Tj ET\nendstream\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000309 00000 n \ntrailer<</Size 6/Root 1 0 R>>\nstartxref\n427\n%%EOF'
+        );
+
+      var docs = [
+        {
+          id: 'doc-1',
+          title: 'Giáo trình Nhập môn Lập trình',
+          meta: 'Khoa CNTT • 120 trang • PDF',
+          summary:
+            'Nội dung chính: Biến, kiểu dữ liệu, cấu trúc rẽ nhánh, vòng lặp, hàm và mảng cơ bản kèm bài tập thực hành.',
+          pdfUrl: samplePdf
+        },
+        {
+          id: 'doc-2',
+          title: 'Tài liệu Hướng dẫn Nghiên cứu Khoa học',
+          meta: 'Phòng Đào tạo • 64 trang • PDF',
+          summary:
+            'Nội dung chính: Cách xác định đề tài, tổng quan tài liệu, phương pháp nghiên cứu và quy chuẩn trích dẫn.',
+          pdfUrl: samplePdf
+        },
+        {
+          id: 'doc-3',
+          title: 'Kỹ năng Tra cứu Học liệu Số',
+          meta: 'Thư viện số • 38 trang • PDF',
+          summary:
+            'Nội dung chính: Hướng dẫn tìm kiếm nâng cao theo từ khóa, tác giả, ISBN và quản lý danh mục tài liệu tham khảo.',
+          pdfUrl: samplePdf
+        }
+      ];
+
+      function selectDoc(doc) {
+        if (headingEl) headingEl.textContent = doc.title;
+        if (summaryEl) summaryEl.textContent = doc.summary;
+        if (frameEl) frameEl.src = doc.pdfUrl;
+        Array.prototype.forEach.call(listEl.querySelectorAll('.dtl-doc-btn'), function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-doc-id') === doc.id);
+        });
+      }
+
+      function renderDocs() {
+        if (!listEl) return;
+        listEl.innerHTML = '';
+        docs.forEach(function (doc) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dtl-doc-btn';
+          btn.setAttribute('data-doc-id', doc.id);
+          btn.innerHTML =
+            '<span class="dtl-doc-name"></span><span class="dtl-doc-meta"></span>';
+          btn.querySelector('.dtl-doc-name').textContent = doc.title;
+          btn.querySelector('.dtl-doc-meta').textContent = doc.meta;
+          btn.addEventListener('click', function () {
+            selectDoc(doc);
+          });
+          listEl.appendChild(btn);
+        });
+        if (docs.length) selectDoc(docs[0]);
+      }
+
+      function initAuth() {
+        if (!window.Auth || !window.Auth.ready) {
+          if (gate) gate.hidden = false;
+          if (workspace) workspace.hidden = true;
+          return;
+        }
+        window.Auth.ready.then(function () {
+          var user = window.Auth.current();
+          if (!user) {
+            if (gate) gate.hidden = false;
+            if (workspace) workspace.hidden = true;
+            return;
+          }
+          if (gate) gate.hidden = true;
+          if (workspace) workspace.hidden = false;
+          renderDocs();
+        });
+      }
+
+      initAuth();
+    })();
+  </script>
+</body>
+</html>

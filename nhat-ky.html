@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhật ký hệ thống — Thư viện số</title>
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/nhat-ky.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
+  <header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+          <span>
+            <span class="brand-name">Thư viện số</span>
+            <span class="brand-sub">Thư viện</span>
+          </span>
+        </a>
+
+        <div class="header-actions order-lg-last">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Thanh toán phạt</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#events">Danh sách tin</a></li>
+                <li><a class="dropdown-item" href="index.html#events">Bài viết</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="docs/quy-tac.md">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="ve-chung-toi.html">Về thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Giờ mở cửa, vị trí</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Liên hệ</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="nk-page">
+    <div class="container">
+      <section class="nk-hero" aria-labelledby="nk-title">
+        <span class="nk-eyebrow">Quản trị hệ thống (Bản mô phỏng)</span>
+        <h1 id="nk-title" class="nk-title">Nhật ký thao tác</h1>
+        <p class="nk-lead">
+          Admin xem lịch sử thao tác trên hệ thống (chỉ xem, không được chỉnh sửa hoặc xóa). Dữ liệu hiển thị là dữ liệu mẫu phía frontend.
+        </p>
+      </section>
+
+      <section class="nk-filters" aria-label="Bộ lọc nhật ký">
+        <div>
+          <label class="nk-label" for="nk-date">Ngày</label>
+          <input class="nk-input" id="nk-date" type="date">
+        </div>
+        <div>
+          <label class="nk-label" for="nk-user">Người dùng</label>
+          <input class="nk-input" id="nk-user" type="text" placeholder="Tìm theo tên hoặc email">
+        </div>
+        <div>
+          <label class="nk-label" for="nk-role">Vai trò</label>
+          <select class="nk-select" id="nk-role">
+            <option value="">Tất cả vai trò</option>
+            <option value="Bạn đọc">Bạn đọc</option>
+            <option value="Thủ thư">Thủ thư</option>
+            <option value="Quản trị viên">Quản trị viên</option>
+          </select>
+        </div>
+        <div>
+          <label class="nk-label" for="nk-action">Loại thao tác</label>
+          <select class="nk-select" id="nk-action">
+            <option value="">Tất cả thao tác</option>
+            <option value="Đăng nhập">Đăng nhập</option>
+            <option value="Mượn sách">Mượn sách</option>
+            <option value="Trả sách">Trả sách</option>
+            <option value="Duyệt thẻ">Duyệt thẻ</option>
+            <option value="Khóa tài khoản">Khóa tài khoản</option>
+            <option value="Thay đổi tham số">Thay đổi tham số</option>
+          </select>
+        </div>
+        <div>
+          <button id="nk-reset" class="nk-reset-btn" type="button">Đặt lại bộ lọc</button>
+        </div>
+      </section>
+
+      <section class="nk-table-wrap" aria-label="Bảng nhật ký thao tác">
+        <table class="nk-table">
+          <thead>
+            <tr>
+              <th scope="col">Thời gian</th>
+              <th scope="col">Người dùng</th>
+              <th scope="col">Vai trò</th>
+              <th scope="col">Loại thao tác</th>
+              <th scope="col">Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="nk-tbody">
+            <tr data-date="2026-12-06" data-user="nguyenvana@school.edu.vn" data-role="Bạn đọc" data-action="Đăng nhập">
+              <td>2026-12-06 08:15</td>
+              <td>nguyenvana@school.edu.vn</td>
+              <td>Bạn đọc</td>
+              <td><span class="nk-badge">Đăng nhập</span></td>
+              <td>Đăng nhập thành công vào cổng bạn đọc</td>
+            </tr>
+            <tr data-date="2026-12-06" data-user="thuthu01@school.edu.vn" data-role="Thủ thư" data-action="Mượn sách">
+              <td>2026-12-06 09:05</td>
+              <td>thuthu01@school.edu.vn</td>
+              <td>Thủ thư</td>
+              <td><span class="nk-badge">Mượn sách</span></td>
+              <td>Xác nhận giao sách mã BK-0142 cho bạn đọc SV0012</td>
+            </tr>
+            <tr data-date="2026-12-05" data-user="thuthu01@school.edu.vn" data-role="Thủ thư" data-action="Trả sách">
+              <td>2026-12-05 15:40</td>
+              <td>thuthu01@school.edu.vn</td>
+              <td>Thủ thư</td>
+              <td><span class="nk-badge">Trả sách</span></td>
+              <td>Tiếp nhận trả sách mã BK-0089, tình trạng: Tốt</td>
+            </tr>
+            <tr data-date="2026-12-05" data-user="thuthu02@school.edu.vn" data-role="Thủ thư" data-action="Duyệt thẻ">
+              <td>2026-12-05 11:20</td>
+              <td>thuthu02@school.edu.vn</td>
+              <td>Thủ thư</td>
+              <td><span class="nk-badge">Duyệt thẻ</span></td>
+              <td>Duyệt đăng ký thẻ thư viện cho bạn đọc SV0045</td>
+            </tr>
+            <tr data-date="2026-12-04" data-user="admin@school.edu.vn" data-role="Quản trị viên" data-action="Khóa tài khoản">
+              <td>2026-12-04 16:10</td>
+              <td>admin@school.edu.vn</td>
+              <td>Quản trị viên</td>
+              <td><span class="nk-badge">Khóa tài khoản</span></td>
+              <td>Khóa tài khoản SV0031 do đủ 3 lỗi vi phạm</td>
+            </tr>
+            <tr data-date="2026-12-03" data-user="admin@school.edu.vn" data-role="Quản trị viên" data-action="Thay đổi tham số">
+              <td>2026-12-03 10:00</td>
+              <td>admin@school.edu.vn</td>
+              <td>Quản trị viên</td>
+              <td><span class="nk-badge">Thay đổi tham số</span></td>
+              <td>Cập nhật thời hạn mượn mặc định thành 30 ngày</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="nk-empty" class="nk-empty" hidden>Không có bản ghi nhật ký nào khớp bộ lọc.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shelf" aria-hidden="true">
+      <div class="spines" data-spines></div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid" id="visit">
+          <div>
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+              <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+                <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+                  <path d="M22 27.3v7"/>
+                  <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+                </g>
+                <g fill="#a9bb9c">
+                  <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+                  <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+                  <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+                  <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+                  <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+                </g>
+              </svg>
+              <span>
+                <span class="brand-name">Thư viện số</span>
+                <span class="brand-sub">Thư viện</span>
+              </span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h2>Thư viện</h2>
+            <ul class="footer-links">
+              <li><a href="index.html#events">Tin tức &amp; Sự kiện</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
+            <address class="footer-address">
+              Thư viện số<br>
+              <a href="tel:+15550142270">(555) 014-2270</a><br>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var dateEl = document.getElementById('nk-date');
+      var userEl = document.getElementById('nk-user');
+      var roleEl = document.getElementById('nk-role');
+      var actionEl = document.getElementById('nk-action');
+      var resetEl = document.getElementById('nk-reset');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#nk-tbody tr'));
+      var emptyEl = document.getElementById('nk-empty');
+
+      function applyFilter() {
+        var d = dateEl.value;
+        var u = userEl.value.trim().toLowerCase();
+        var r = roleEl.value;
+        var a = actionEl.value;
+        var visible = 0;
+
+        rows.forEach(function (row) {
+          var matchDate = !d || row.getAttribute('data-date') === d;
+          var matchUser = !u || row.getAttribute('data-user').toLowerCase().indexOf(u) !== -1;
+          var matchRole = !r || row.getAttribute('data-role') === r;
+          var matchAction = !a || row.getAttribute('data-action') === a;
+          var ok = matchDate && matchUser && matchRole && matchAction;
+          row.hidden = !ok;
+          if (ok) visible += 1;
+        });
+
+        if (emptyEl) emptyEl.hidden = visible > 0;
+      }
+
+      [dateEl, roleEl, actionEl].forEach(function (el) {
+        if (el) el.addEventListener('change', applyFilter);
+      });
+      if (userEl) userEl.addEventListener('input', applyFilter);
+      if (resetEl) {
+        resetEl.addEventListener('click', function () {
+          dateEl.value = '';
+          userEl.value = '';
+          roleEl.value = '';
+          actionEl.value = '';
+          applyFilter();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

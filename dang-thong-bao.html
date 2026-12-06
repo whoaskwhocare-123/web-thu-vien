@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng thông báo — Thư viện số</title>
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/dang-thong-bao.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
+  <header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+          <span>
+            <span class="brand-name">Thư viện số</span>
+            <span class="brand-sub">Thư viện</span>
+          </span>
+        </a>
+
+        <div class="header-actions order-lg-last">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Thanh toán phạt</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#events">Danh sách tin</a></li>
+                <li><a class="dropdown-item" href="index.html#events">Bài viết</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="docs/quy-tac.md">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="ve-chung-toi.html">Về thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Giờ mở cửa, vị trí</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Liên hệ</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="dtb-page">
+    <div class="container">
+      <section class="dtb-hero" aria-labelledby="dtb-title">
+        <span class="dtb-eyebrow">Nghiệp vụ Thủ thư (Bản mô phỏng)</span>
+        <h1 id="dtb-title" class="dtb-title">Đăng &amp; Quản lý thông báo</h1>
+        <p class="dtb-lead">
+          Thủ thư có thể soạn, đăng, sửa hoặc xóa tin. Tin mới sẽ tự động hiển thị trên trang chủ và trang tin tức (lưu trên trình duyệt).
+        </p>
+      </section>
+
+      <div class="dtb-grid">
+        <section class="dtb-card" aria-labelledby="dtb-form-title">
+          <h2 id="dtb-form-title" class="dtb-card-title">Soạn thông báo</h2>
+          <form id="dtb-form">
+            <input type="hidden" id="dtb-edit-id">
+            <div class="dtb-form-group">
+              <label class="dtb-label" for="dtb-input-title">Tiêu đề</label>
+              <input class="dtb-input" id="dtb-input-title" type="text" placeholder="Nhập tiêu đề thông báo" required>
+            </div>
+            <div class="dtb-form-group">
+              <label class="dtb-label" for="dtb-input-type">Loại tin</label>
+              <select class="dtb-select" id="dtb-input-type">
+                <option value="thong-bao">Thông báo</option>
+                <option value="sach-moi">Sách mới</option>
+                <option value="su-kien">Sự kiện</option>
+                <option value="bao-tri">Bảo trì</option>
+              </select>
+            </div>
+            <div class="dtb-form-group">
+              <label class="dtb-label" for="dtb-input-content">Nội dung</label>
+              <textarea class="dtb-textarea" id="dtb-input-content" rows="4" placeholder="Nhập nội dung thông báo..." required></textarea>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button id="dtb-submit-btn" class="dtb-btn dtb-btn--primary" type="submit">Đăng thông báo</button>
+              <button id="dtb-cancel-btn" class="dtb-btn dtb-btn--secondary" type="button" hidden>Hủy sửa</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="dtb-card" aria-labelledby="dtb-list-title">
+          <h2 id="dtb-list-title" class="dtb-card-title">Danh sách tin đã đăng</h2>
+          <div id="dtb-list" class="dtb-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shelf" aria-hidden="true">
+      <div class="spines" data-spines></div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid" id="visit">
+          <div>
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+              <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+                <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+                  <path d="M22 27.3v7"/>
+                  <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+                </g>
+                <g fill="#a9bb9c">
+                  <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+                  <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+                  <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+                  <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+                  <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+                </g>
+              </svg>
+              <span>
+                <span class="brand-name">Thư viện số</span>
+                <span class="brand-sub">Thư viện</span>
+              </span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h2>Thư viện</h2>
+            <ul class="footer-links">
+              <li><a href="index.html#events">Tin tức &amp; Sự kiện</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
+            <address class="footer-address">
+              Thư viện số<br>
+              <a href="tel:+15550142270">(555) 014-2270</a><br>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var STORAGE_KEY = 'tvs_news_posts';
+      var LABELS = {
+        'thong-bao': 'Thông báo',
+        'sach-moi': 'Sách mới',
+        'su-kien': 'Sự kiện',
+        'bao-tri': 'Bảo trì'
+      };
+
+      var form = document.getElementById('dtb-form');
+      var editIdEl = document.getElementById('dtb-edit-id');
+      var titleEl = document.getElementById('dtb-input-title');
+      var typeEl = document.getElementById('dtb-input-type');
+      var contentEl = document.getElementById('dtb-input-content');
+      var submitBtn = document.getElementById('dtb-submit-btn');
+      var cancelBtn = document.getElementById('dtb-cancel-btn');
+      var listEl = document.getElementById('dtb-list');
+
+      function loadPosts() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function savePosts(posts) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        } catch (e) {}
+      }
+
+      function resetForm() {
+        editIdEl.value = '';
+        form.reset();
+        submitBtn.textContent = 'Đăng thông báo';
+        cancelBtn.hidden = true;
+      }
+
+      function render() {
+        var posts = loadPosts();
+        listEl.innerHTML = '';
+        if (!posts.length) {
+          listEl.innerHTML = '<p class="m-0 text-muted">Chưa có tin mới nào được đăng.</p>';
+          return;
+        }
+        posts.forEach(function (post) {
+          var item = document.createElement('article');
+          item.className = 'dtb-item';
+          item.innerHTML =
+            '<div class="dtb-item-meta">' +
+            '<span class="dtb-badge"></span>' +
+            '<span></span>' +
+            '</div>' +
+            '<h3 class="dtb-item-title"></h3>' +
+            '<p class="dtb-item-desc"></p>' +
+            '<div class="dtb-item-actions">' +
+            '<button type="button" class="dtb-btn dtb-btn--secondary" data-edit>Sửa</button>' +
+            '<button type="button" class="dtb-btn dtb-btn--danger" data-del>Xóa</button>' +
+            '</div>';
+
+          item.querySelector('.dtb-badge').textContent = LABELS[post.category] || 'Thông báo';
+          item.querySelector('.dtb-item-meta span:last-child').textContent = post.date;
+          item.querySelector('.dtb-item-title').textContent = post.title;
+          item.querySelector('.dtb-item-desc').textContent = post.content;
+
+          item.querySelector('[data-edit]').addEventListener('click', function () {
+            editIdEl.value = post.id;
+            titleEl.value = post.title;
+            typeEl.value = post.category;
+            contentEl.value = post.content;
+            submitBtn.textContent = 'Lưu thay đổi';
+            cancelBtn.hidden = false;
+          });
+
+          item.querySelector('[data-del]').addEventListener('click', function () {
+            var next = loadPosts().filter(function (p) { return p.id !== post.id; });
+            savePosts(next);
+            if (editIdEl.value === post.id) resetForm();
+            render();
+          });
+
+          listEl.appendChild(item);
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var posts = loadPosts();
+        var id = editIdEl.value;
+        var today = new Date().toISOString().slice(0, 10);
+
+        if (id) {
+          posts = posts.map(function (p) {
+            if (p.id !== id) return p;
+            return {
+              id: p.id,
+              title: titleEl.value.trim(),
+              category: typeEl.value,
+              content: contentEl.value.trim(),
+              date: p.date
+            };
+          });
+        } else {
+          posts.unshift({
+            id: 'post-' + Date.now(),
+            title: titleEl.value.trim(),
+            category: typeEl.value,
+            content: contentEl.value.trim(),
+            date: today
+          });
+        }
+
+        savePosts(posts);
+        resetForm();
+        render();
+      });
+
+      cancelBtn.addEventListener('click', resetForm);
+      render();
+    })();
+  </script>
+</body>
+</html>

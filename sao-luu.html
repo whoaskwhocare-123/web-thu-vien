@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sao lưu &amp; Phục hồi — Thư viện số</title>
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/sao-luu.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
+  <header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+          <span>
+            <span class="brand-name">Thư viện số</span>
+            <span class="brand-sub">Thư viện</span>
+          </span>
+        </a>
+
+        <div class="header-actions order-lg-last">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="dang-nhap.html">Thanh toán phạt</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#events">Danh sách tin</a></li>
+                <li><a class="dropdown-item" href="index.html#events">Bài viết</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="docs/quy-tac.md">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="ve-chung-toi.html">Về thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Giờ mở cửa, vị trí</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Liên hệ</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="sl-page">
+    <div class="container">
+      <section class="sl-hero" aria-labelledby="sl-title">
+        <span class="sl-eyebrow">Quản trị hệ thống (Bản mô phỏng)</span>
+        <h1 id="sl-title" class="sl-title">Sao lưu &amp; Phục hồi dữ liệu</h1>
+        <p class="sl-lead">
+          Admin có thể tải xuống dữ liệu JSON, xem các bản sao lưu gần nhất, phục hồi dữ liệu (yêu cầu nhập lại mật khẩu admin) hoặc nạp lại dữ liệu mẫu.
+        </p>
+      </section>
+
+      <div class="sl-notice" role="note">
+        <strong>Lưu ý:</strong> Đây là giao diện mô phỏng phía frontend, chưa kết nối backend hoặc cơ sở dữ liệu thật.
+      </div>
+
+      <div class="sl-grid">
+        <section class="sl-card" aria-labelledby="sl-export-title">
+          <h2 id="sl-export-title" class="sl-card-title">Tải dữ liệu JSON &amp; Nạp mẫu</h2>
+          <p class="sl-card-desc">
+            Xuất dữ liệu mẫu hiện tại ra tệp JSON hoặc nạp lại bộ dữ liệu mẫu ban đầu trên trình duyệt.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <button id="sl-download-json" class="sl-btn sl-btn--primary" type="button">Tải dữ liệu JSON</button>
+            <button id="sl-reset-sample" class="sl-btn sl-btn--secondary" type="button">Nạp lại dữ liệu mẫu</button>
+          </div>
+          <div id="sl-export-status" class="sl-status" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="sl-card" aria-labelledby="sl-restore-title">
+          <h2 id="sl-restore-title" class="sl-card-title">Phục hồi dữ liệu</h2>
+          <p class="sl-card-desc">
+            Chọn tệp sao lưu JSON và nhập lại mật khẩu admin để xác nhận phục hồi.
+          </p>
+          <form id="sl-restore-form">
+            <div class="sl-form-group">
+              <label class="sl-label" for="sl-file">Tệp sao lưu (.json)</label>
+              <input class="sl-input" id="sl-file" type="file" accept=".json,application/json" required>
+            </div>
+            <div class="sl-form-group">
+              <label class="sl-label" for="sl-admin-pass">Nhập lại mật khẩu admin</label>
+              <input class="sl-input" id="sl-admin-pass" type="password" placeholder="Nhập mật khẩu admin để xác nhận" required>
+            </div>
+            <button class="sl-btn sl-btn--primary" type="submit">Phục hồi dữ liệu</button>
+            <div id="sl-restore-status" class="sl-status" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+
+      <section class="sl-card" aria-labelledby="sl-history-title">
+        <h2 id="sl-history-title" class="sl-card-title">Các bản sao lưu gần nhất (dữ liệu mẫu)</h2>
+        <ul class="sl-backup-list">
+          <li class="sl-backup-item">
+            <strong>backup-2026-12-06-0200.json</strong>
+            <span>06/12/2026 02:00 • 1.24 MB • Tự động</span>
+          </li>
+          <li class="sl-backup-item">
+            <strong>backup-2026-12-05-0200.json</strong>
+            <span>05/12/2026 02:00 • 1.22 MB • Tự động</span>
+          </li>
+          <li class="sl-backup-item">
+            <strong>backup-2026-12-03-1015.json</strong>
+            <span>03/12/2026 10:15 • 1.18 MB • Thủ công (Admin)</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shelf" aria-hidden="true">
+      <div class="spines" data-spines></div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid" id="visit">
+          <div>
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+              <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+                <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+                  <path d="M22 27.3v7"/>
+                  <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+                </g>
+                <g fill="#a9bb9c">
+                  <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+                  <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+                  <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+                  <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+                  <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+                </g>
+              </svg>
+              <span>
+                <span class="brand-name">Thư viện số</span>
+                <span class="brand-sub">Thư viện</span>
+              </span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h2>Thư viện</h2>
+            <ul class="footer-links">
+              <li><a href="index.html#events">Tin tức &amp; Sự kiện</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
+            <address class="footer-address">
+              Thư viện số<br>
+              <a href="tel:+15550142270">(555) 014-2270</a><br>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var downloadBtn = document.getElementById('sl-download-json');
+      var resetBtn = document.getElementById('sl-reset-sample');
+      var exportStatus = document.getElementById('sl-export-status');
+      var restoreForm = document.getElementById('sl-restore-form');
+      var restoreStatus = document.getElementById('sl-restore-status');
+      var passInput = document.getElementById('sl-admin-pass');
+
+      function showStatus(el, msg) {
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-visible');
+      }
+
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', function () {
+          var payload = {
+            exportedAt: new Date().toISOString(),
+            mode: 'demo-frontend',
+            note: 'Du lieu mau thu vien so'
+          };
+          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'thu-vien-so-backup-demo.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showStatus(exportStatus, 'Đã tải xuống tệp JSON mô phỏng (thu-vien-so-backup-demo.json).');
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          showStatus(exportStatus, 'Đã nạp lại dữ liệu mẫu trên giao diện (mô phỏng, chưa tác động CSDL thật).');
+        });
+      }
+
+      if (restoreForm) {
+        restoreForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!passInput || !passInput.value.trim()) return;
+          showStatus(
+            restoreStatus,
+            'Đã xác nhận mật khẩu admin và mô phỏng phục hồi dữ liệu. Lưu ý: chưa kết nối backend thật.'
+          );
+          restoreForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
