@@ -127,17 +127,11 @@
     return "Hết bản";
   }
 
-  function renderCopies(root, title) {
+  function renderCopyState(root, title) {
     var copies = Array.isArray(title.copies) ? title.copies : [];
     var isDigital = !!title.digitalUrl && copies.length === 0;
-    var availableStatus = window.CONST.COPY_STATUS.AVAILABLE;
-    var hasAvailableCopy = copies.some(function (copy) {
-      return copy.status === availableStatus;
-    });
     var statusNode = root.querySelector("[data-book-status]");
-    var actions = root.querySelector("[data-book-actions]");
     var copyList = root.querySelector("[data-copy-list]");
-    var borrowMessage = root.querySelector("[data-borrow-message]");
 
     if (statusNode) {
       statusNode.textContent = displayStatus(title);
@@ -155,8 +149,22 @@
         item.appendChild(element("span", "text-soft", "Vị trí kệ: " + valueOrDash(copy.shelf)));
         copyList.appendChild(item);
       });
-      if (isDigital && copyList.parentElement) copyList.parentElement.hidden = true;
+      if (copyList.parentElement) copyList.parentElement.hidden = isDigital;
     }
+  }
+
+  function renderCopies(root, title) {
+    var copies = Array.isArray(title.copies) ? title.copies : [];
+    var isDigital = !!title.digitalUrl && copies.length === 0;
+    var availableStatus = window.CONST.COPY_STATUS.AVAILABLE;
+    var hasAvailableCopy = copies.some(function (copy) {
+      return copy.status === availableStatus;
+    });
+    var statusNode = root.querySelector("[data-book-status]");
+    var actions = root.querySelector("[data-book-actions]");
+    var borrowMessage = root.querySelector("[data-borrow-message]");
+
+    renderCopyState(root, title);
 
     if (!actions) return;
     actions.replaceChildren();
@@ -168,13 +176,32 @@
       borrowButton.type = "button";
       borrowButton.disabled = !hasAvailableCopy;
       borrowButton.addEventListener("click", async function () {
+        if (borrowButton.disabled) return;
+        var originalLabel = borrowButton.textContent;
+        borrowButton.disabled = true;
+        borrowButton.textContent = "Đang gửi yêu cầu…";
         if (window.Auth && window.Auth.ready) await window.Auth.ready;
-        if (!window.Auth || !window.Auth.current()) {
+        var response = window.LibraryServices.requestBorrow(title.id);
+        if (response.data && response.data.needLogin) {
           var returnPath = "book.html?id=" + encodeURIComponent(title.id);
           window.location.href = "dang-nhap.html?next=" + encodeURIComponent(returnPath);
           return;
         }
-        if (borrowMessage) borrowMessage.textContent = "Chức năng yêu cầu mượn chưa được nối";
+        if (borrowMessage) borrowMessage.textContent = response.msg;
+        if (!response.ok) {
+          borrowButton.disabled = false;
+          borrowButton.textContent = originalLabel;
+          return;
+        }
+
+        borrowButton.textContent = "Đã gửi yêu cầu";
+        var refreshed = window.LibraryServices.getTitleDetail(title.id);
+        if (!refreshed.ok || !refreshed.data) {
+          if (borrowMessage) borrowMessage.textContent += " Không thể tải lại tình trạng bản sách.";
+          return;
+        }
+        title = refreshed.data;
+        renderCopyState(root, title);
       });
       actions.appendChild(borrowButton);
     }

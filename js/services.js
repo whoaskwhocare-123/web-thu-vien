@@ -96,5 +96,94 @@
     });
   }
 
-  window.LibraryServices = { searchBooks: searchBooks, getTitleDetail: getTitleDetail };
+  function requestBorrow(titleId) {
+    var user = window.Auth && window.Auth.current();
+    if (!user) {
+      return result(false, "Vui lòng đăng nhập để yêu cầu mượn sách.", { needLogin: true });
+    }
+    if (user.role !== CONST.ROLE.READER) {
+      return result(false, "Chỉ bạn đọc mới có thể gửi yêu cầu mượn.", null);
+    }
+
+    var db = Store.load();
+    var title = db.titles.find(function (item) { return item.id === titleId; });
+    var availableCopy = db.copies.find(function (copy) {
+      return copy.titleId === titleId && copy.status === CONST.COPY_STATUS.AVAILABLE;
+    });
+    if (!title || !availableCopy) {
+      return result(false, "Hiện không còn bản sách có thể mượn.", null);
+    }
+
+    var now = new Date();
+    var card = db.cards.find(function (item) { return item.userId === user.id; });
+    if (!card) {
+      return result(false, "Bạn chưa có thẻ thư viện.", null);
+    }
+    if (card.status !== CONST.CARD_STATUS.ACTIVE) {
+      var cardMessage = "Thẻ thư viện chưa hoạt động.";
+      if (card.status === CONST.CARD_STATUS.REVIEW) {
+        cardMessage = "Thẻ thư viện đang chờ duyệt.";
+      } else if (card.status === CONST.CARD_STATUS.PICKUP) {
+        cardMessage = "Thẻ thư viện đang chờ nhận.";
+      } else if (card.status === CONST.CARD_STATUS.EXPIRED) {
+        cardMessage = "Thẻ thư viện đã hết hạn.";
+      } else if (card.status === CONST.CARD_STATUS.LOCKED) {
+        cardMessage = "Thẻ thư viện đang bị khóa.";
+      }
+      return result(false, cardMessage, null);
+    }
+    if (card.expiresAt && new Date(card.expiresAt) < now) {
+      return result(false, "Thẻ thư viện đã hết hạn.", null);
+    }
+
+    var storedUser = db.users.find(function (item) { return item.id === user.id; });
+    var borrowLocked = user.borrowLocked === true ||
+      (user.borrowLocked !== false && storedUser && storedUser.borrowLocked === true);
+    if (borrowLocked) {
+      var borrowLockReason = user.borrowLockReason || (storedUser && storedUser.borrowLockReason);
+      return result(false, borrowLockReason
+        ? "Bạn đang bị khóa quyền mượn: " + borrowLockReason
+        : "Bạn đang bị khóa quyền mượn.", null);
+    }
+
+    var loanStatus = CONST.LOAN_STATUS;
+    var activeStatuses = [loanStatus.PENDING, loanStatus.APPROVED, loanStatus.BORROWING];
+    var activeLoanCount = db.loans.filter(function (loan) {
+      return loan.userId === user.id && activeStatuses.indexOf(loan.status) !== -1;
+    }).length;
+    var maxBooks = Number(db.settings.maxBooks);
+    if (activeLoanCount >= maxBooks) {
+      return result(false, "Bạn đã mượn/yêu cầu đủ " + maxBooks + " cuốn.", null);
+    }
+
+    var requestedAt = now.toISOString();
+    var holdUntil = new Date(now.getTime() + Number(db.settings.holdHours) * 60 * 60 * 1000).toISOString();
+    availableCopy.status = CONST.COPY_STATUS.HELD;
+    var loan = {
+      id: Store.nextId(db.loans, "L", 3),
+      userId: user.id,
+      barcode: availableCopy.barcode,
+      status: loanStatus.PENDING,
+      source: "online",
+      requestedAt: requestedAt,
+      holdUntil: holdUntil,
+      renewals: 0
+    };
+    db.loans.push(loan);
+    Store.save(db);
+
+    var holdDate = new Date(holdUntil);
+    var holdTime = String(holdDate.getHours()).padStart(2, "0") + ":" +
+      String(holdDate.getMinutes()).padStart(2, "0");
+    return result(true, "Đã gửi yêu cầu mượn, đang chờ duyệt. Bản sách được giữ đến " +
+      Store.fmtDate(holdUntil) + " " + holdTime, {
+        loanId: loan.id, barcode: loan.barcode, holdUntil: holdUntil
+      });
+  }
+
+  window.LibraryServices = {
+    searchBooks: searchBooks,
+    getTitleDetail: getTitleDetail,
+    requestBorrow: requestBorrow
+  };
 })();
