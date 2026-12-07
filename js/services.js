@@ -181,9 +181,206 @@
       });
   }
 
+  function getMyLoans() {
+    var user = window.Auth && window.Auth.current();
+    if (!user || user.role !== CONST.ROLE.READER) {
+      return result(false, "Vui lòng đăng nhập bằng tài khoản bạn đọc.", { needLogin: true });
+    }
+
+    var db = Store.load();
+    var now = new Date();
+    var hourMs = 60 * 60 * 1000;
+    var dayMs = 24 * hourMs;
+    function loanDetails(loan) {
+      var copy = db.copies.find(function (item) { return item.barcode === loan.barcode; });
+      var title = copy && db.titles.find(function (item) { return item.id === copy.titleId; });
+      return {
+        titleId: copy ? copy.titleId : "",
+        title: title ? title.title : "",
+        authors: title && Array.isArray(title.authors) ? title.authors.slice() : [],
+        barcode: loan.barcode || "",
+        shelf: copy ? copy.shelf || "" : "",
+        loanId: loan.id,
+        status: loan.status
+      };
+    }
+    function dueDayEnd(value) {
+      if (!value) return null;
+      var date = new Date(value);
+      if (isNaN(date.getTime())) return null;
+      date.setHours(23, 59, 0, 0);
+      return date;
+    }
+    function overdueDays(dueDate, returnedAt) {
+      var deadline = dueDayEnd(dueDate);
+      var returned = returnedAt ? new Date(returnedAt) : null;
+      if (!deadline || !returned || isNaN(returned.getTime()) || returned <= deadline) return 0;
+      return Math.ceil((returned.getTime() - deadline.getTime()) / dayMs);
+    }
+
+    var loans = (db.loans || []).filter(function (loan) { return loan.userId === user.id; });
+    var borrowing = loans.filter(function (loan) {
+      return loan.status === CONST.LOAN_STATUS.BORROWING;
+    }).map(function (loan) {
+      var details = loanDetails(loan);
+      var deadline = dueDayEnd(loan.dueDate);
+      var overdue = Store.isOverdue(loan);
+      var renewals = Number(loan.renewals) || 0;
+      var hasPendingRenewal = (db.renewals || []).some(function (renewal) {
+        return renewal.loanId === loan.id && renewal.status === CONST.LOAN_STATUS.PENDING;
+      });
+      details.borrowDate = loan.borrowDate || "";
+      details.dueDate = loan.dueDate || "";
+      details.renewals = renewals;
+      details.overdue = overdue;
+      if (overdue) {
+        details.overdueDays = deadline
+          ? Math.max(1, Math.ceil((now.getTime() - deadline.getTime()) / dayMs))
+          : 0;
+      } else {
+        details.daysLeft = deadline
+          ? Math.max(0, Math.ceil((deadline.getTime() - now.getTime()) / dayMs))
+          : 0;
+      }
+      details.canRenewCount = renewals < Number(db.settings.maxRenewals);
+      details.hasPendingRenewal = hasPendingRenewal;
+      return details;
+    });
+    var pending = loans.filter(function (loan) {
+      return loan.status === CONST.LOAN_STATUS.PENDING || loan.status === CONST.LOAN_STATUS.APPROVED;
+    }).map(function (loan) {
+      var details = loanDetails(loan);
+      var holdUntil = loan.holdUntil ? new Date(loan.holdUntil) : null;
+      var expired = !!holdUntil && !isNaN(holdUntil.getTime()) && holdUntil.getTime() < now.getTime();
+      var hoursLeft = null;
+      if (holdUntil && !isNaN(holdUntil.getTime())) {
+        var hourDifference = (holdUntil.getTime() - now.getTime()) / hourMs;
+        hoursLeft = hourDifference < 0
+          ? -Math.ceil(Math.abs(hourDifference))
+          : Math.ceil(hourDifference);
+      }
+      details.requestedAt = loan.requestedAt || "";
+      details.holdUntil = loan.holdUntil || "";
+      details.hoursLeft = hoursLeft;
+      details.expired = expired;
+      return details;
+    });
+    var history = loans.filter(function (loan) {
+      return loan.status === CONST.LOAN_STATUS.RETURNED;
+    }).sort(function (a, b) {
+      return new Date(b.returnedAt || 0).getTime() - new Date(a.returnedAt || 0).getTime();
+    }).map(function (loan) {
+      var details = loanDetails(loan);
+      details.borrowDate = loan.borrowDate || "";
+      details.dueDate = loan.dueDate || "";
+      details.returnedAt = loan.returnedAt || "";
+      details.lateDays = overdueDays(loan.dueDate, loan.returnedAt);
+      return details;
+    });
+
+    return result(true, "Đã tải danh sách sách của bạn.", {
+      borrowing: borrowing, pending: pending, history: history
+    });
+  }
+
+  function cancelBorrowRequest(loanId) {
+    var user = window.Auth && window.Auth.current();
+    if (!user || user.role !== CONST.ROLE.READER) {
+      return result(false, "Vui lòng đăng nhập bằng tài khoản bạn đọc.", { needLogin: true });
+    }
+
+    var db = Store.load();
+    var loan = (db.loans || []).find(function (item) {
+      return item.id === loanId && item.userId === user.id;
+    });
+    if (!loan || (loan.status !== CONST.LOAN_STATUS.PENDING &&
+        loan.status !== CONST.LOAN_STATUS.APPROVED)) {
+      return result(false, "Không tìm thấy yêu cầu đang chờ của bạn hoặc yêu cầu không thể hủy.", null);
+    }
+
+    loan.status = CONST.LOAN_STATUS.CANCELLED;
+    var copy = (db.copies || []).find(function (item) { return item.barcode === loan.barcode; });
+    if (copy && copy.status === CONST.COPY_STATUS.HELD) {
+      copy.status = CONST.COPY_STATUS.AVAILABLE;
+    }
+    Store.save(db);
+    return result(true, "Đã hủy yêu cầu mượn sách.", { loanId: loan.id });
+  }
+
+  function requestRenewal(loanId) {
+    var user = window.Auth && window.Auth.current();
+    if (!user || user.role !== CONST.ROLE.READER) {
+      return result(false, "Vui lòng đăng nhập bằng tài khoản bạn đọc.", { needLogin: true });
+    }
+
+    var db = Store.load();
+    var loan = (db.loans || []).find(function (item) {
+      return item.id === loanId && item.userId === user.id &&
+        item.status === CONST.LOAN_STATUS.BORROWING;
+    });
+    if (!loan) {
+      return result(false, "Không tìm thấy phiếu mượn đang mượn của bạn.", null);
+    }
+
+    var storedUser = (db.users || []).find(function (item) { return item.id === user.id; });
+    var borrowLocked = user.borrowLocked === true ||
+      (user.borrowLocked !== false && storedUser && storedUser.borrowLocked === true);
+    if (borrowLocked) {
+      var lockReason = user.borrowLockReason || (storedUser && storedUser.borrowLockReason);
+      return result(false, lockReason
+        ? "Bạn đang bị khóa quyền mượn: " + lockReason
+        : "Bạn đang bị khóa quyền mượn.", null);
+    }
+    if (Store.isOverdue(loan)) {
+      return result(false, "Sách đã quá hạn trả nên không thể gửi yêu cầu gia hạn.", null);
+    }
+    var renewals = Number(loan.renewals) || 0;
+    if (renewals >= Number(db.settings.maxRenewals)) {
+      return result(false, "Phiếu mượn đã hết số lần gia hạn cho phép.", null);
+    }
+
+    var copy = (db.copies || []).find(function (item) { return item.barcode === loan.barcode; });
+    var hasReservation = (db.reservations || []).some(function (reservation) {
+      return copy && reservation.titleId === copy.titleId && reservation.status === "Đang chờ";
+    });
+    if (hasReservation) {
+      return result(false, "Đầu sách đang có người đặt trước nên không thể gia hạn.", null);
+    }
+    var hasUnpaidFine = (db.violations || []).some(function (violation) {
+      return violation.userId === user.id &&
+        violation.fineStatus === CONST.FINE_STATUS.UNPAID &&
+        Number(violation.fineAmount) > 0;
+    });
+    if (hasUnpaidFine) {
+      return result(false, "Bạn còn khoản phạt chưa nộp nên không thể gia hạn.", null);
+    }
+    db.renewals = db.renewals || [];
+    var hasPendingRenewal = db.renewals.some(function (renewal) {
+      return renewal.loanId === loan.id && renewal.status === CONST.LOAN_STATUS.PENDING;
+    });
+    if (hasPendingRenewal) {
+      return result(false, "Phiếu mượn đã có đơn gia hạn đang chờ duyệt.", null);
+    }
+
+    var renewal = {
+      id: Store.nextId(db.renewals, "GH", 3),
+      loanId: loan.id,
+      userId: user.id,
+      requestedAt: new Date().toISOString(),
+      days: db.settings.renewDays,
+      status: CONST.LOAN_STATUS.PENDING
+    };
+    db.renewals.push(renewal);
+    Store.save(db);
+    return result(true, "Đã gửi yêu cầu gia hạn, đang chờ thủ thư duyệt.", { renewalId: renewal.id });
+  }
+
   window.LibraryServices = {
     searchBooks: searchBooks,
     getTitleDetail: getTitleDetail,
-    requestBorrow: requestBorrow
+    requestBorrow: requestBorrow,
+    getMyLoans: getMyLoans,
+    cancelBorrowRequest: cancelBorrowRequest,
+    requestRenewal: requestRenewal
   };
 })();
