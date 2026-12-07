@@ -28,6 +28,7 @@
     var pagination = document.querySelector("[data-lib-pagination]");
     var filterBadge = document.querySelector("[data-filter-badge]");
     var genreInputs = Array.prototype.slice.call(form.querySelectorAll('input[name="genre"]'));
+    var typeInputs = Array.prototype.slice.call(form.querySelectorAll('input[name="type"]'));
     var stockInput = form.querySelector('input[name="stock"]');
     var page = 1;
     var timer;
@@ -39,6 +40,11 @@
       if (initialSort) sort.value = initialParams.get("sort");
     }
     if (stockInput) stockInput.checked = initialParams.get("stock") === "1";
+    var requestedType = initialParams.get("type");
+    if (requestedType === "print" || requestedType === "digital") {
+      var initialType = typeInputs.find(function (input) { return input.value === requestedType; });
+      if (initialType) initialType.checked = true;
+    }
     if (initialParams.get("page")) page = Math.max(1, Number(initialParams.get("page")) || 1);
 
     var requestedGenres = (initialParams.get("genre") || "").split(",").filter(Boolean);
@@ -51,6 +57,10 @@
 
     function selectedGenre() {
       return genreInputs.find(function (input) { return input.checked; }) || null;
+    }
+
+    function selectedType() {
+      return typeInputs.find(function (input) { return input.checked; }) || null;
     }
 
     function categoryName(input) {
@@ -74,11 +84,14 @@
       var params = new URLSearchParams(window.location.search);
       var query = search ? search.value.trim() : "";
       var genre = selectedGenre();
+      var type = selectedType();
 
       if (query) params.set("q", query);
       else params.delete("q");
       if (genre) params.set("genre", genre.value);
       else params.delete("genre");
+      if (type) params.set("type", type.value);
+      else params.delete("type");
       if (stockInput && stockInput.checked) params.set("stock", "1");
       else params.delete("stock");
       if (sort && sort.value !== "featured") params.set("sort", sort.value);
@@ -102,14 +115,16 @@
       var list = [];
       var query = search ? search.value.trim() : "";
       var genre = selectedGenre();
+      var type = selectedType();
       if (query) list.push(chip('"' + query + '"', "q", ""));
       if (genre) list.push(chip(categoryName(genre), "genre", genre.value));
+      if (type) list.push(chip(categoryName(type), "type", type.value));
       if (stockInput && stockInput.checked) list.push(chip("Còn sách", "stock", ""));
 
       chips.innerHTML = list.join("");
       chips.hidden = list.length === 0;
       if (filterBadge) {
-        var activeFilters = (genre ? 1 : 0) + (stockInput && stockInput.checked ? 1 : 0);
+        var activeFilters = (genre ? 1 : 0) + (type ? 1 : 0) + (stockInput && stockInput.checked ? 1 : 0);
         filterBadge.textContent = String(activeFilters);
         filterBadge.hidden = activeFilters === 0;
       }
@@ -128,8 +143,8 @@
         var authors = Array.isArray(book.authors) ? book.authors.join(", ") : "";
         var status = book.status === "Tài liệu số"
           ? "Tài liệu số"
-          : (book.status === "Còn sách" ? "Còn sách" : "Hết sách");
-        var statusClass = status === "Hết sách" ? "is-out" : "is-in";
+          : (book.status === "Còn sách" ? "Còn sách (" + book.availableCount + " bản)" : "Hết bản");
+        var statusClass = book.status === "Hết bản" ? "is-out" : "is-in";
 
         return '<div class="col"><article class="book-card">'
           + '<a class="book-card-cover" href="book.html?id=' + encodeURIComponent(book.id) + '" tabindex="-1" aria-hidden="true">'
@@ -190,8 +205,10 @@
 
     function apply() {
       var genre = selectedGenre();
+      var type = selectedType();
       var filters = {
         category: genre ? categoryName(genre) : "",
+        docType: type ? type.value : "",
         availableOnly: !!(stockInput && stockInput.checked),
         pageSize: pageSize
       };
@@ -211,6 +228,7 @@
       if (sort && sort.value !== "featured" && data.total > 0) {
         var allFilters = {
           category: filters.category,
+          docType: filters.docType,
           availableOnly: filters.availableOnly,
           pageSize: data.total
         };
@@ -298,6 +316,10 @@
         if (chipButton.dataset.libChip === "genre") {
           var selected = form.querySelector('input[name="genre"][value="' + CSS.escape(chipButton.dataset.value) + '"]');
           if (selected) selected.checked = false;
+        }
+        if (chipButton.dataset.libChip === "type") {
+          var selectedTypeInput = form.querySelector('input[name="type"][value="' + CSS.escape(chipButton.dataset.value) + '"]');
+          if (selectedTypeInput) selectedTypeInput.checked = false;
         }
         if (chipButton.dataset.libChip === "stock" && stockInput) stockInput.checked = false;
         page = 1;

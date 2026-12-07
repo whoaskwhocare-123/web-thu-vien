@@ -22,18 +22,21 @@
     var q = normalizeText(query);
     var options = filters || {};
     var category = options.category || options.genre || "";
+    var docTypeFilter = options.docType || "";
     var onlyAvailable = !!(options.available || options.availableOnly || options.stock);
     var pageSize = Number(options.pageSize) > 0 ? Math.floor(Number(options.pageSize)) : 12;
     var currentPage = Number(page) > 0 ? Math.floor(Number(page)) : 1;
     var matched = db.titles.filter(function (title) {
       if (category && title.category !== category) return false;
+      var copies = db.copies.filter(function (copy) { return copy.titleId === title.id; });
+      if (docTypeFilter === "print" && copies.length === 0) return false;
+      if (docTypeFilter === "digital" && !title.digitalUrl) return false;
       var haystack = normalizeText([
         title.title, (title.authors || []).join(" "), title.publisher, title.isbn, title.category
       ].join(" "));
       if (q && !q.split(/\s+/).filter(Boolean).every(function (word) {
         return haystack.indexOf(word) !== -1;
       })) return false;
-      var copies = db.copies.filter(function (copy) { return copy.titleId === title.id; });
       if (onlyAvailable) {
         if (copies.length) return copies.some(function (copy) { return copy.status === CONST.COPY_STATUS.AVAILABLE; });
         if (!title.digitalUrl) return false;
@@ -47,13 +50,21 @@
     var start = (currentPage - 1) * pageSize;
     var items = matched.slice(start, start + pageSize).map(function (title) {
       var copies = db.copies.filter(function (copy) { return copy.titleId === title.id; });
-      var available = copies.some(function (copy) { return copy.status === CONST.COPY_STATUS.AVAILABLE; });
-      var digital = !!title.digitalUrl && copies.length === 0;
+      var availableCount = copies.filter(function (copy) {
+        return copy.status === CONST.COPY_STATUS.AVAILABLE;
+      }).length;
+      var hasDigital = !!title.digitalUrl;
+      var docType = copies.length
+        ? (hasDigital ? "Sách in và tài liệu số" : "Sách in")
+        : (hasDigital ? "Tài liệu số" : "Sách in");
+      var status = availableCount > 0
+        ? "Còn sách"
+        : (copies.length === 0 && hasDigital ? "Tài liệu số" : "Hết bản");
       return {
         id: title.id, title: title.title, authors: title.authors || [], publisher: title.publisher,
         isbn: title.isbn, category: title.category, year: title.year, summary: title.summary,
-        cover: title.cover, digitalUrl: title.digitalUrl || null,
-        status: digital ? "Tài liệu số" : (available ? "Còn sách" : "Không còn bản sách")
+        cover: title.cover, digitalUrl: title.digitalUrl || null, availableCount: availableCount,
+        docType: docType, status: status
       };
     });
     return result(true, "Tìm sách thành công.", {
@@ -67,13 +78,21 @@
     if (!title) return result(false, "Không tìm thấy đầu sách.", null);
     var copies = db.copies.filter(function (copy) { return copy.titleId === title.id; })
       .map(function (copy) { return { barcode: copy.barcode, status: copy.status, shelf: copy.shelf }; });
-    var available = copies.some(function (copy) { return copy.status === CONST.COPY_STATUS.AVAILABLE; });
-    var status = title.digitalUrl && copies.length === 0
-      ? "Tài liệu số" : (available ? "Còn sách" : "Không còn bản sách");
+    var availableCount = copies.filter(function (copy) {
+      return copy.status === CONST.COPY_STATUS.AVAILABLE;
+    }).length;
+    var hasDigital = !!title.digitalUrl;
+    var docType = copies.length
+      ? (hasDigital ? "Sách in và tài liệu số" : "Sách in")
+      : (hasDigital ? "Tài liệu số" : "Sách in");
+    var status = availableCount > 0
+      ? "Còn sách"
+      : (copies.length === 0 && hasDigital ? "Tài liệu số" : "Hết bản");
     return result(true, "Lấy chi tiết sách thành công.", {
       id: title.id, title: title.title, authors: title.authors || [], publisher: title.publisher,
       year: title.year, isbn: title.isbn, category: title.category, summary: title.summary,
-      cover: title.cover, copies: copies, status: status, digitalUrl: title.digitalUrl || null
+      cover: title.cover, copies: copies, status: status, availableCount: availableCount,
+      docType: docType, price: Number(title.price) || 0, digitalUrl: title.digitalUrl || null
     });
   }
 

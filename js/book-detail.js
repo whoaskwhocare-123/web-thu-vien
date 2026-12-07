@@ -65,6 +65,11 @@
 
   function renderDetails(root, title) {
     var authors = (title.authors || []).join(", ");
+    var copies = Array.isArray(title.copies) ? title.copies : [];
+    var shelves = [];
+    copies.forEach(function (copy) {
+      if (copy.shelf && shelves.indexOf(copy.shelf) === -1) shelves.push(copy.shelf);
+    });
     var setText = function (selector, value) {
       var node = root.querySelector(selector);
       if (node) node.textContent = valueOrDash(value);
@@ -95,7 +100,10 @@
         ["Nhà xuất bản", title.publisher],
         ["Năm xuất bản", title.year],
         ["ISBN", title.isbn],
-        ["Thể loại", title.category]
+        ["Thể loại", title.category],
+        ["Giá bìa", Number(title.price) > 0 ? window.Store.fmtMoney(title.price) : "—"],
+        ["Loại tài liệu", title.docType],
+        ["Vị trí kệ", shelves.join(", ")]
       ];
       detailsBody.replaceChildren();
       rows.forEach(function (row) {
@@ -113,10 +121,10 @@
     if (description) description.content = valueOrDash(title.summary);
   }
 
-  function displayStatus(status) {
-    if (status === "Tài liệu số") return "Tài liệu số";
-    if (status === "Còn sách") return "Còn sách";
-    return "Hết sách";
+  function displayStatus(title) {
+    if (title.status === "Tài liệu số") return "Tài liệu số";
+    if (title.status === "Còn sách") return "Còn sách (" + title.availableCount + " bản)";
+    return "Hết bản";
   }
 
   function renderCopies(root, title) {
@@ -132,8 +140,8 @@
     var borrowMessage = root.querySelector("[data-borrow-message]");
 
     if (statusNode) {
-      statusNode.textContent = isDigital ? "Tài liệu số" : displayStatus(title.status);
-      statusNode.classList.toggle("is-out", !isDigital && !hasAvailableCopy);
+      statusNode.textContent = displayStatus(title);
+      statusNode.classList.toggle("is-out", title.status === "Hết bản");
     }
 
     if (copyList) {
@@ -153,28 +161,29 @@
     if (!actions) return;
     actions.replaceChildren();
 
-    if (isDigital) {
+    if (!isDigital) {
+      var borrowButton = element("button", "btn btn-primary btn-lg", hasAvailableCopy
+        ? "Yêu cầu mượn"
+        : "Đang được mượn");
+      borrowButton.type = "button";
+      borrowButton.disabled = !hasAvailableCopy;
+      borrowButton.addEventListener("click", async function () {
+        if (window.Auth && window.Auth.ready) await window.Auth.ready;
+        if (!window.Auth || !window.Auth.current()) {
+          var returnPath = "book.html?id=" + encodeURIComponent(title.id);
+          window.location.href = "dang-nhap.html?next=" + encodeURIComponent(returnPath);
+          return;
+        }
+        if (borrowMessage) borrowMessage.textContent = "Chức năng yêu cầu mượn chưa được nối";
+      });
+      actions.appendChild(borrowButton);
+    }
+
+    if (title.digitalUrl) {
       var readLink = element("a", "btn btn-primary btn-lg", "Đọc online");
       readLink.href = title.digitalUrl;
       actions.appendChild(readLink);
-      return;
     }
-
-    var borrowButton = element("button", "btn btn-primary btn-lg", hasAvailableCopy
-      ? "Yêu cầu mượn"
-      : "Đang được mượn");
-    borrowButton.type = "button";
-    borrowButton.disabled = !hasAvailableCopy;
-    borrowButton.addEventListener("click", async function () {
-      if (window.Auth && window.Auth.ready) await window.Auth.ready;
-      if (!window.Auth || !window.Auth.current()) {
-        var returnPath = "book.html?id=" + encodeURIComponent(title.id);
-        window.location.href = "dang-nhap.html?next=" + encodeURIComponent(returnPath);
-        return;
-      }
-      if (borrowMessage) borrowMessage.textContent = "Chức năng yêu cầu mượn chưa được nối";
-    });
-    actions.appendChild(borrowButton);
   }
 
   function renderRelated(root, title) {
@@ -219,8 +228,8 @@
       heading.appendChild(link);
       listItem.appendChild(heading);
       listItem.appendChild(element("p", "shelf-author", (item.authors || []).join(", ")));
-      var status = displayStatus(item.status);
-      var statusClass = status === "Hết sách" ? "book-card-stock is-out" : "book-card-stock is-in";
+      var status = displayStatus(item);
+      var statusClass = item.status === "Hết bản" ? "book-card-stock is-out" : "book-card-stock is-in";
       listItem.appendChild(element("p", statusClass, status));
       list.appendChild(listItem);
     });
