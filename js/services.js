@@ -283,6 +283,88 @@
     });
   }
 
+  function getMyViolations() {
+    var user = window.Auth && window.Auth.current();
+    if (!user || user.role !== CONST.ROLE.READER) {
+      return result(false, "Vui lòng đăng nhập bằng tài khoản bạn đọc.", { needLogin: true });
+    }
+
+    var db = Store.load();
+    var now = new Date();
+    var dayMs = 24 * 60 * 60 * 1000;
+    var strikeValidMonths = Number(db.settings.strikeValidMonths);
+    var maxStrikes = Number(db.settings.maxStrikes);
+
+    function addMonths(date, months) {
+      var adjusted = new Date(date.getTime());
+      var day = adjusted.getDate();
+      adjusted.setDate(1);
+      adjusted.setMonth(adjusted.getMonth() + months);
+      var lastDay = new Date(adjusted.getFullYear(), adjusted.getMonth() + 1, 0).getDate();
+      adjusted.setDate(Math.min(day, lastDay));
+      return adjusted;
+    }
+
+    var items = (db.violations || []).filter(function (violation) {
+      return violation.userId === user.id;
+    }).map(function (violation) {
+      var createdAt = violation.createdAt ? new Date(violation.createdAt) : null;
+      var validCreatedAt = createdAt && !isNaN(createdAt.getTime());
+      var expiresAt = validCreatedAt
+        ? addMonths(createdAt, strikeValidMonths).toISOString()
+        : null;
+      var counted = Number(violation.strike) === 1 && validCreatedAt &&
+        createdAt.getTime() <= now.getTime() &&
+        addMonths(createdAt, strikeValidMonths).getTime() >= now.getTime();
+      var payDueDate = violation.payDueDate || null;
+      var payDue = payDueDate ? new Date(payDueDate) : null;
+      var validPayDue = payDue && !isNaN(payDue.getTime());
+      var fineAmount = Number(violation.fineAmount) || 0;
+      var fineStatus = violation.fineStatus || "";
+
+      return {
+        id: violation.id,
+        type: violation.type || "",
+        createdAt: violation.createdAt || "",
+        strike: violation.strike,
+        counted: !!counted,
+        expiresAt: expiresAt,
+        fineAmount: fineAmount,
+        fineStatus: fineStatus,
+        payDueDate: payDueDate,
+        payOverdue: fineStatus === CONST.FINE_STATUS.UNPAID &&
+          !!validPayDue && payDue.getTime() < now.getTime(),
+        daysToPay: validPayDue
+          ? Math.max(0, Math.ceil((payDue.getTime() - now.getTime()) / dayMs))
+          : null
+      };
+    }).sort(function (a, b) {
+      var aTime = new Date(a.createdAt).getTime();
+      var bTime = new Date(b.createdAt).getTime();
+      return (isNaN(bTime) ? 0 : bTime) - (isNaN(aTime) ? 0 : aTime);
+    });
+
+    var current = items.filter(function (item) { return item.counted; }).length;
+    var storedUser = (db.users || []).find(function (item) { return item.id === user.id; });
+    var borrowLocked = user.borrowLocked === true ||
+      (user.borrowLocked !== false && storedUser && storedUser.borrowLocked === true);
+    var unpaidTotal = items.reduce(function (total, item) {
+      return item.fineStatus === CONST.FINE_STATUS.UNPAID
+        ? total + item.fineAmount
+        : total;
+    }, 0);
+
+    return result(true, "Đã tải danh sách vi phạm của bạn.", {
+      strikes: {
+        current: current,
+        max: maxStrikes,
+        locked: current >= maxStrikes || !!borrowLocked
+      },
+      items: items,
+      unpaidTotal: unpaidTotal
+    });
+  }
+
   function cancelBorrowRequest(loanId) {
     var user = window.Auth && window.Auth.current();
     if (!user || user.role !== CONST.ROLE.READER) {
@@ -380,6 +462,7 @@
     getTitleDetail: getTitleDetail,
     requestBorrow: requestBorrow,
     getMyLoans: getMyLoans,
+    getMyViolations: getMyViolations,
     cancelBorrowRequest: cancelBorrowRequest,
     requestRenewal: requestRenewal
   };
